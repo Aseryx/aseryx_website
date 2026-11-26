@@ -54,7 +54,7 @@ const DatasetsPage = () => {
           </p>
         </div>
 
-        <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid auto-rows-fr gap-6 md:grid-cols-2 xl:grid-cols-3">
           {shown.map((dataset) => (
             <li key={dataset.slug} className="flex">
               <DatasetCard dataset={dataset} />

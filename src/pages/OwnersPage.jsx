@@ -53,7 +53,7 @@ const OwnersPage = () => {
           </p>
         </div>
 
-        <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid auto-rows-fr gap-6 md:grid-cols-2 xl:grid-cols-3">
           {shown.map((owner) => (
             <li key={owner.slug} className="flex">
               <OwnerCard owner={owner} />

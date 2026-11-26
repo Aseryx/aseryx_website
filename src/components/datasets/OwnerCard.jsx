@@ -13,7 +13,7 @@ import { keepHyphenated } from '../../utils/keepHyphenated.jsx';
 const OwnerCard = ({ owner }) => {
   const { slug, name, logo, modalities, datasets } = owner;
   return (
-    <Card as="article" id={slug} className="flex scroll-mt-28 flex-col p-6">
+    <Card as="article" id={slug} className="flex w-full scroll-mt-28 flex-col p-6">
       <div className="flex h-10 items-center">
         <OwnerMark name={name} logo={logo} />
       </div>

@@ -183,7 +183,7 @@ const BuyersPage = () => {
           lede="Owner-approved profiles you can read today. More open as owners finish their review. Each says whether it carries a quality certificate."
           action={<CtaButton action="exploreDatasets" />}
         />
-        <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <ul className="grid auto-rows-fr gap-6 md:grid-cols-2 xl:grid-cols-4">
           {FEATURED.map((dataset) => (
             <li key={dataset.slug} className="flex">
               <DatasetCard dataset={dataset} />
