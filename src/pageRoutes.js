@@ -6,6 +6,7 @@ import lazyPage from './utils/lazyPage.jsx';
 const LandingPage = lazyPage(() => import('./pages/LandingPage'));
 const DatasetsPage = lazyPage(() => import('./pages/DatasetsPage'));
 const DatasetPage = lazyPage(() => import('./pages/DatasetPage'));
+const OwnersPage = lazyPage(() => import('./pages/OwnersPage'));
 const BenchmarksPage = lazyPage(() => import('./pages/BenchmarksPage'));
 const BuyersPage = lazyPage(() => import('./pages/BuyersPage'));
 const AppraisalPage = lazyPage(() => import('./pages/AppraisalPage'));
@@ -21,6 +22,7 @@ export const PAGES = [
   ['/', LandingPage],
   ['/datasets', DatasetsPage],
   ['/datasets/:slug', DatasetPage],
+  ['/owners', OwnersPage],
   ['/benchmarks', BenchmarksPage],
   ['/buyers', BuyersPage],
   ['/appraisal', AppraisalPage],

@@ -4,6 +4,7 @@
  */
 export const PAGES = {
   datasets: { to: '/datasets', label: 'Datasets' },
+  owners: { to: '/owners', label: 'Owners' },
   benchmarks: { to: '/benchmarks', label: 'Benchmarks' },
   scorePreview: { to: '/appraisal', label: 'Score preview' },
   blog: { to: '/blog', label: 'Blog' },

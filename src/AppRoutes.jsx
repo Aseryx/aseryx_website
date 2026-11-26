@@ -22,8 +22,8 @@ export function AppRoutes() {
           <Route key={path} path={path} element={<Page />} />
         ))}
         {BenchmarksMarketMockPage && <Route path="/benchmarks/market-mock" element={<BenchmarksMarketMockPage />} />}
-        {/* Home is the owners' page; old /providers links land there (a 301 in public/_redirects too) */}
-        <Route path="/providers" element={<Navigate to="/" replace />} />
+        {/* Old /providers links land on the owners page (a 301 in public/_redirects too) */}
+        <Route path="/providers" element={<Navigate to="/owners" replace />} />
         <Route path="/404" element={<NotFoundPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
