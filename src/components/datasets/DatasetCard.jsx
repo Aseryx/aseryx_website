@@ -27,7 +27,7 @@ const DatasetCard = ({ dataset }) => {
   const caption = media ?? (profile?.sampleEntry && `“${profile.sampleEntry.quote}”`);
 
   return (
-    <Card as="article" className="group relative flex flex-col overflow-hidden transition-colors duration-150 hover:border-border-hover">
+    <Card as="article" className="group relative flex w-full flex-col overflow-hidden transition-colors duration-150 hover:border-border-hover">
       <div className="relative z-10 border-b border-border-light bg-card p-3">
         <CtaButton
           action="registerInterest"
