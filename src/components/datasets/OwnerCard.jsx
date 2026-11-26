@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import Card from '../common/Card.jsx';
-import OwnerLogo from './OwnerLogo.jsx';
+import OwnerMark from './OwnerMark.jsx';
 import CertificateChip from './CertificateChip.jsx';
 import { keepHyphenated } from '../../utils/keepHyphenated.jsx';
 
 /**
- * One owner's profile: their name and logo where their card has one, what
+ * One owner's profile: their name and mark (their logo, or their initials), what
  * they list by type, and each listed dataset as a link to its profile with
  * whether it carries a quality certificate. The id lets /owners#<slug> open
  * at this card.
@@ -14,8 +14,8 @@ const OwnerCard = ({ owner }) => {
   const { slug, name, logo, modalities, datasets } = owner;
   return (
     <Card as="article" id={slug} className="flex scroll-mt-28 flex-col p-6">
-      <div className="flex min-h-8 items-center">
-        {logo && <OwnerLogo logo={logo} className="h-8" />}
+      <div className="flex h-10 items-center">
+        <OwnerMark name={name} logo={logo} />
       </div>
       <h3 className="mt-4 text-heading-lg text-ink">{name}</h3>
       <p className="mt-2 text-body-sm text-ink-muted">
