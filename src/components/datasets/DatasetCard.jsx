@@ -1,4 +1,5 @@
 import Card from '../common/Card.jsx';
+import CtaButton from '../common/CtaButton.jsx';
 import StretchedLink from '../common/StretchedLink.jsx';
 import CertificateChip from './CertificateChip.jsx';
 import DatasetArt from './DatasetArt.jsx';
@@ -7,6 +8,7 @@ import PendingDot from './PendingDot.jsx';
 import TagList from './TagList.jsx';
 import { MEDIA_CELLS } from './mediaCells.js';
 import { OWNER_PENDING } from '../../data/datasets.js';
+import { buyerAccessFor } from '../../config/tally.js';
 import { keepHyphenated } from '../../utils/keepHyphenated.jsx';
 
 /**
@@ -14,8 +16,10 @@ import { keepHyphenated } from '../../utils/keepHyphenated.jsx';
  * card's top edge (a drawing of what the dataset holds, captioned) with the
  * modality and certificate status on it, then subject and version, title,
  * the owner with their logo where their card has one, a two-line summary,
- * three stats and tags. The whole card is one link (stretched from the
- * title) so it reads as a single stop for keyboard and screen-reader users.
+ * three stats and tags. A bar above the media holds the threshold check
+ * button, lifted above the stretched link. The rest of the card is one link
+ * (stretched from the title) so it reads as a single stop for keyboard and
+ * screen-reader users.
  */
 const DatasetCard = ({ dataset }) => {
   const { slug, title, owner, ownerLogo, modality, subject, version, summary, media, art, profile, stats, tags } = dataset;
@@ -24,6 +28,16 @@ const DatasetCard = ({ dataset }) => {
 
   return (
     <Card as="article" className="group relative flex flex-col overflow-hidden transition-colors duration-150 hover:border-border-hover">
+      <div className="relative z-10 border-b border-border-light bg-card p-3">
+        <CtaButton
+          action="runThresholdCheck"
+          href={buyerAccessFor(slug)}
+          variant="standard"
+          size="sm"
+          className="w-full"
+        />
+      </div>
+
       {/* A column, so the drawing takes the height the caption leaves, at one line or two;
           min-h-0 keeps the slot 16:9 instead of growing to the drawing's own height */}
       <div className="relative flex aspect-video min-h-0 flex-col border-b border-border-light bg-secondary px-4 pb-4 pt-12" style={MEDIA_CELLS}>

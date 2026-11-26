@@ -20,6 +20,7 @@ import { formatDate } from '../utils/formatDate.js';
 import { keepHyphenated } from '../utils/keepHyphenated.jsx';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
 import { metaForDataset } from '../config/pageMeta.js';
+import { buyerAccessFor } from '../config/tally.js';
 import { breadcrumbs, datasetData } from '../config/structuredData.js';
 import JsonLd from '../components/seo/JsonLd.jsx';
 
@@ -281,7 +282,7 @@ const DatasetPage = () => {
         lede="Run a threshold check to see how much of the data meets your conditions, as a count checked against the data, then make an offer."
         actions={
           <>
-            <CtaButton action="runThresholdCheck" />
+            <CtaButton action="runThresholdCheck" href={buyerAccessFor(slug)} />
             <CtaButton action="exploreDatasets" variant="standard" />
           </>
         }
