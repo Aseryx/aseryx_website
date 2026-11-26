@@ -16,8 +16,8 @@ import { keepHyphenated } from '../../utils/keepHyphenated.jsx';
  * card's top edge (a drawing of what the dataset holds, captioned) with the
  * modality and certificate status on it, then subject and version, title,
  * the owner with their logo where their card has one, a two-line summary,
- * three stats and tags. A bar above the media holds the Register interest
- * button, lifted above the stretched link. The rest of the card is one link
+ * three stats and tags, and at the foot a black Register interest button,
+ * lifted above the stretched link. The rest of the card is one link
  * (stretched from the title) so it reads as a single stop for keyboard and
  * screen-reader users.
  */
@@ -28,15 +28,6 @@ const DatasetCard = ({ dataset }) => {
 
   return (
     <Card as="article" className="group relative flex w-full flex-col overflow-hidden transition-colors duration-150 hover:border-border-hover">
-      <div className="relative z-10 border-b border-border-light bg-card p-3">
-        <CtaButton
-          action="registerInterest"
-          href={buyerAccessFor(slug)}
-          size="sm"
-          className="w-full"
-        />
-      </div>
-
       {/* A column, so the drawing takes the height the caption leaves, at one line or two;
           min-h-0 keeps the slot 16:9 instead of growing to the drawing's own height */}
       <div className="relative flex aspect-video min-h-0 flex-col border-b border-border-light bg-secondary px-4 pb-4 pt-12" style={MEDIA_CELLS}>
@@ -85,6 +76,11 @@ const DatasetCard = ({ dataset }) => {
         </dl>
 
         <TagList tags={tags} label="Tags" className="mt-4" />
+
+        {/* Pinned to the card's foot, so the buttons line up across a row */}
+        <div className="relative z-10 mt-auto pt-6">
+          <CtaButton action="registerInterest" href={buyerAccessFor(slug)} variant="primary" className="w-full" />
+        </div>
       </div>
     </Card>
   );
