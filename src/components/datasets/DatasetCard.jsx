@@ -16,7 +16,7 @@ import { keepHyphenated } from '../../utils/keepHyphenated.jsx';
  * card's top edge (a drawing of what the dataset holds, captioned) with the
  * modality and certificate status on it, then subject and version, title,
  * the owner with their logo where their card has one, a two-line summary,
- * three stats and tags. A bar above the media holds the threshold check
+ * three stats and tags. A bar above the media holds the Register interest
  * button, lifted above the stretched link. The rest of the card is one link
  * (stretched from the title) so it reads as a single stop for keyboard and
  * screen-reader users.
@@ -30,9 +30,8 @@ const DatasetCard = ({ dataset }) => {
     <Card as="article" className="group relative flex flex-col overflow-hidden transition-colors duration-150 hover:border-border-hover">
       <div className="relative z-10 border-b border-border-light bg-card p-3">
         <CtaButton
-          action="runThresholdCheck"
+          action="registerInterest"
           href={buyerAccessFor(slug)}
-          variant="standard"
           size="sm"
           className="w-full"
         />
