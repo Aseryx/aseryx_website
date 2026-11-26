@@ -13,6 +13,7 @@ import { BANDS } from '../data/benchmarks.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
 import { PAGE_META } from '../config/pageMeta.js';
 import LoopFrame from '../components/product/LoopFrame.jsx';
+import PrepareDataGuide from '../components/appraisal/PrepareDataGuide.jsx';
 
 // Worst to best, left to right, so a better answer moves the marker right.
 const SCALE = [...BANDS].reverse();
@@ -93,6 +94,11 @@ const AppraisalPage = () => {
       <PageHero
         title="See how ready your dataset is"
         lede="Answer a few questions for a preview of your quality score: what is likely to score well, and what to fix first."
+        actions={
+          <Button href="#prepare" variant="standard">
+            How to prepare your data
+          </Button>
+        }
         aside={<LoopFrame name="appraise" />}
       />
 
@@ -225,6 +231,8 @@ const AppraisalPage = () => {
           </Card>
         </div>
       </Section>
+
+      <PrepareDataGuide />
     </PageLayout>
   );
 };
