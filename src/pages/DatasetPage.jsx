@@ -144,6 +144,10 @@ const DatasetPage = () => {
             ))}
           </p>
           <p className="mx-auto mt-6 max-w-[38rem] text-lede text-ink-secondary">{profile?.lede ?? summary}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <CtaButton action="registerInterest" href={buyerAccessFor(dataset.slug)} />
+            <CtaButton action="runThresholdCheck" href={buyerAccessFor(dataset.slug)} variant="standard" />
+          </div>
 
           {/* Four facts sit in one row; three or six in rows of three */}
           <dl className={`mt-12 grid grid-cols-2 gap-y-10 ${headline.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
