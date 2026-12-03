@@ -21,7 +21,7 @@ import { PAGE_META } from '../config/pageMeta.js';
  * Benchmarks: how we test the quality score. What the score measures, how
  * it lines up with datasets labelled good or dirty before scoring (every miss
  * named), research pairs of the same table before and after cleaning, how
- * every version from v6 to v11 ranked the same datasets and did on the same
+ * every version from 0.6 to 0.13 ranked the same datasets and did on the same
  * tests, a lookup of every dataset on the Dataset Readiness Board with its
  * source, what comes next, how each test is run and what it doesn't show yet,
  * and the dated results. Every version on held-out sets 9 and 8, the files no
@@ -89,6 +89,9 @@ const PAIRS_LOWER = PAIRS.filter((p) => p.gap < 0).length;
 
 const FIRST_V = BOARD_VERSIONS[0].version;
 const LAST_V = BOARD_VERSIONS[BOARD_VERSIONS.length - 1].version;
+// The versions held-out sets 8 and 9, the attack cases and the sample tests were run on together
+const TESTED_VERSIONS = BOARD_VERSIONS.slice(0, 6);
+const LAST_TESTED = TESTED_VERSIONS[TESTED_VERSIONS.length - 1].version;
 const SHIPPED = BOARD_VERSIONS.filter((v) => v.shipped).map((v) => v.version);
 const DEVELOPMENT = BOARD_VERSIONS.filter((v) => !v.shipped).map((v) => v.version);
 const pct = (n) => `${n.toFixed(1).replace(/\.0$/, '')}%`;
@@ -105,7 +108,7 @@ const RUN = [
   },
   {
     label: 'On data it had never seen',
-    text: `Held-out set 9, ${HELDOUT9.good + HELDOUT9.dirty} real exports picked after every version was frozen and labelled before download: no version from ${FIRST_V} to ${LAST_V} met all its marks (below).`,
+    text: `Held-out set 9, ${HELDOUT9.good + HELDOUT9.dirty} real exports picked after every version was frozen and labelled before download: no version from ${FIRST_V} to ${LAST_TESTED} met all its marks (below).`,
   },
 ];
 
@@ -536,14 +539,14 @@ const VersionRanks = () => {
  * One row per test, one column per version, each version's status under its
  * name. A cell in bold met the mark set before scoring, where the row has one.
  */
-const VersionTable = ({ caption, rows }) => (
+const VersionTable = ({ caption, rows, versions = BOARD_VERSIONS }) => (
   <div className="overflow-x-auto">
     <table className="w-full min-w-[48rem] text-left text-body-sm">
       <caption className="sr-only">{caption}</caption>
       <thead>
         <tr className="border-b border-ink">
           <Head>Test</Head>
-          {BOARD_VERSIONS.map((v) => (
+          {versions.map((v) => (
             <th key={v.version} scope="col" className="pb-3 pr-4 text-right font-normal">
               <span className="block text-body-sm font-semibold text-ink">{v.version}</span>
               <span className="block text-table-head uppercase text-ink-muted">{v.status}</span>
@@ -558,9 +561,9 @@ const VersionTable = ({ caption, rows }) => (
               <span className="block text-ink">{r.label}</span>
               {r.detail && <span className="block text-ink-muted">{r.detail}</span>}
             </th>
-            {r.cells.map((cell, c) => (
+            {versions.map((v, c) => [v, r.cells[c] ?? '—', c]).map(([v, cell, c]) => (
               <td
-                key={BOARD_VERSIONS[c].version}
+                key={v.version}
                 className={`py-3 pr-4 text-right tabular-nums ${r.met?.[c] ? 'font-semibold text-ink' : 'text-ink-secondary'}`}
               >
                 {cell}
@@ -644,20 +647,18 @@ const HOW_WE_TEST = [
   {
     id: 'gate',
     title: 'A gate on every change',
-    text: `No change to the score ships until it has run the same gate: its marks on the 439-file corpus beside the live version's, every file whose score moved, all ${
-      ATTACK_CASES.judged[ATTACK_CASES.judged.length - 1]
-    } attack cases, which must pass, and a set of small files whose results must stay the same.`,
+    text: "No change to the score ships until it has run the same gate: its marks on the 439-file corpus beside the live version's, every file whose score moved, the attack cases, which must pass, and a set of small files whose results must stay the same.",
   },
   {
     id: 'proofs',
     title: 'A proof for every score',
-    text: `For ${LAST_V}, every score comes with a proof that it was worked out by the same fixed method. We made and checked one for all ${PROOFS.files} files we tune on and ${PROOFS.goldens} more test files, and each matched the score. Making a proof took a median of ${PROOFS.proveMsMedian} ms and at most ${PROOFS.proveMsMax} ms; checking one took about ${PROOFS.verifyMsMedian} ms, on one machine. The proofs for every file of held-out set 9 are published, so anyone can check them without seeing how the score is worked out. A proof shows the score follows from what was counted in the file, under a method fixed beforehand. It does not show the counting itself was right.`,
+    text: `For ${LAST_V}, every score comes with a proof that it was worked out by the same fixed method. We made and checked one for all ${PROOFS.files} files we tune on, and each matched the score. Making a proof took a median of ${PROOFS.proveMsMedian} ms and at most ${PROOFS.proveMsMax} ms; checking one took about ${PROOFS.verifyMsMedian} ms, on one machine. The ${LAST_TESTED} proofs for every file of held-out set 9 are published, so anyone can check them without seeing how the score is worked out. A proof shows the score follows from what was counted in the file, under a method fixed beforehand. It does not show the counting itself was right.`,
     links: [{ href: `${RESEARCH}/tree/main/heldout9#proofs-for-v11`, label: 'Check the proofs' }],
   },
   {
     id: 'replication',
     title: 'Every version can be run again',
-    text: `We keep what it takes to run every version from ${FIRST_V} to ${LAST_V} as it was when frozen. Running one again gives the scores recorded for it, which is how ${FIRST_V} to v9 could be scored on sets 8 and 9 after the fact.`,
+    text: `We keep what it takes to run every version from ${FIRST_V} to ${LAST_V} as it was when frozen. Running one again gives the scores recorded for it, which is how ${FIRST_V} to 0.9 could be scored on sets 8 and 9 after the fact.`,
   },
   {
     id: 'record',
@@ -671,23 +672,38 @@ const HOW_WE_TEST = [
   {
     id: 'limits',
     title: "What this doesn't show yet",
-    text: `On files no version had seen, none ranks good above dirty clearly better than ${FIRST_V}, and good files are under-rated. A held-out set has about a hundred labelled files, so only large differences are clear. The attack cases grew with the versions. Which wrong cells each version catches and misses is not measured yet, and the next held-out set is not registered yet. The engines aren't public, so others can't yet run the score themselves.`,
+    text: `On files no version had seen, none ranks good above dirty clearly better than ${FIRST_V}, and good files are under-rated. A held-out set has about a hundred labelled files, so only large differences are clear. The attack cases grew with the versions. Which wrong cells each version catches and misses is not measured yet. The engines aren't public, so others can't yet run the score themselves.`,
   },
 ];
 
 // Dated results, newest first
 const RESULTS_LOG = [
   {
+    date: 'Dec 3, 2026',
+    text: `Held-out set 12 registered and timestamped before download, then scored once by ${LAST_V} and 0.12, with every result published beside it.`,
+    links: [{ href: `${RESEARCH}/tree/main/heldout12`, label: 'Held-out set 12 on GitHub' }],
+  },
+  {
+    date: 'Dec 1, 2026',
+    text: `${LAST_V} live in the product: blanks cost their share of the cells, and a second layer, measured in a secure enclave, describes what a table can teach a model about its label. Held-out set 11 scored once by ${LAST_V} and 0.12.`,
+    links: [{ href: `${RESEARCH}/tree/main/heldout11`, label: 'Held-out set 11 on GitHub' }],
+  },
+  {
+    date: 'Nov 24, 2026',
+    text: `0.12 live in the product, scored from the data alone. Held-out set 10 scored once by 0.12 and ${LAST_TESTED}: level.`,
+    links: [{ href: `${RESEARCH}/tree/main/heldout10`, label: 'Held-out set 10 on GitHub' }],
+  },
+  {
     date: 'Nov 10, 2026',
-    text: `Held-out set 9 published in full, with a proof of every ${LAST_V} score that anyone can check.`,
+    text: `Held-out set 9 published in full, with a proof of every ${LAST_TESTED} score that anyone can check.`,
     links: [{ href: `${RESEARCH}/tree/main/heldout9`, label: 'Held-out set 9 on GitHub' }],
   },
   {
     date: 'Nov 9, 2026',
-    text: `Held-out set 9 registered, then scored once by every version from ${FIRST_V} to ${LAST_V}. ${FIRST_V} to v9 scored on the set 8 files that could be rebuilt. Attack cases and sample tests run on every version, and 95% intervals added to every comparison.`,
+    text: `Held-out set 9 registered, then scored once by every version from ${FIRST_V} to ${LAST_TESTED}. ${FIRST_V} to 0.9 scored on the set 8 files that could be rebuilt. Attack cases and sample tests run on every version, and 95% intervals added to every comparison.`,
   },
-  { date: 'Oct 30, 2026', text: `${LAST_V} frozen and live in the product. Held-out set 8 scored once on v10 and ${LAST_V}; neither met all its marks.` },
-  { date: 'Oct 23, 2026', text: `v10 replaced ${FIRST_V} in the product.` },
+  { date: 'Oct 30, 2026', text: `${LAST_TESTED} frozen and live in the product. Held-out set 8 scored once on 0.10 and ${LAST_TESTED}; neither met all its marks.` },
+  { date: 'Oct 23, 2026', text: `0.10 replaced ${FIRST_V} in the product.` },
 ];
 
 /**
@@ -919,24 +935,24 @@ const BenchmarksPage = () => {
           id="heldout9"
           title="Held-out set 9: every version on files none had seen"
           note={`${HELDOUT9.good} known-good, ${HELDOUT9.dirty} known-dirty and ${HELDOUT9.usable} usable real exports (usable files have only small documented defects, are expected to score 70 to 89 and sit outside the marks), ${HELDOUT9.twins} copies of clean files with errors added and ${HELDOUT9.checks} automatic-check cases, picked after every version was frozen, labelled before download and scored once by each. Figures in bold met the mark.`}
-          shown={`${BOARD_VERSIONS.length} versions`}
-          footer={`No version met all five marks. Every version from v7 puts good files at 90 or more where ${FIRST_V} puts none. ${LAST_V} keeps more dirty files under 70 than any version from v7, clearly more than v7, v9 and v10; ${FIRST_V} keeps ${
+          shown={`${TESTED_VERSIONS.length} versions`}
+          footer={`No version met all five marks. Every version from 0.7 puts good files at 90 or more where ${FIRST_V} puts none. ${LAST_TESTED} keeps more dirty files under 70 than any version from 0.7, clearly more than 0.7, 0.9 and 0.10; ${FIRST_V} keeps ${
             HELDOUT9.marks[1].values[0]
           }, because it scores almost every file low. On ranking good above dirty no version is clearly ahead of ${FIRST_V}: they range from ${span(
             HELDOUT9.goodAboveDirtyRange
-          )}, with a margin of about 10 points either way, and the one clear difference is v10 and ${LAST_V} ahead of v9. Only ${LAST_V} has automatic checks, so only it can meet that mark.`}
+          )}, with a margin of about 10 points either way, and the one clear difference is 0.10 and ${LAST_TESTED} ahead of 0.9. Only ${LAST_TESTED} has automatic checks, so only it can meet that mark.`}
         >
-          <VersionTable caption="Every version of the score on held-out set 9" rows={HELDOUT9_ROWS} />
+          <VersionTable caption="Every version of the score on held-out set 9" rows={HELDOUT9_ROWS} versions={TESTED_VERSIONS} />
         </ChartCard>
         <div className="mt-6">
           <ChartCard
             id="intervals"
             title="Held-out set 9: how sure each figure is"
             note="The same marks as shares, each with the range its 95% interval covers. A difference between two versions is clear only when the interval of that difference leaves out zero."
-            shown={`${BOARD_VERSIONS.length} versions`}
-            footer={`The intervals come from drawing the datasets again 10,000 times, a copy with errors added staying with its original. The clear differences: every version from v7 puts more good files at 90 than ${FIRST_V}, and v8 fewer than v7. ${FIRST_V} keeps more dirty files under 70 than v7 to v10, v9 fewer than v8, and ${LAST_V} more than v7, v9 and v10. v10 and ${LAST_V} rank good above dirty higher than v9. v10 and ${LAST_V} keep more clean originals at or above their copies than v8 and v9, and ${FIRST_V} more than v8. No other difference between two versions is clear, and that includes every version against ${FIRST_V} on ranking good above dirty.`}
+            shown={`${TESTED_VERSIONS.length} versions`}
+            footer={`The intervals come from drawing the datasets again 10,000 times, a copy with errors added staying with its original. The clear differences: every version from 0.7 puts more good files at 90 than ${FIRST_V}, and 0.8 fewer than 0.7. ${FIRST_V} keeps more dirty files under 70 than 0.7 to 0.10, 0.9 fewer than 0.8, and ${LAST_TESTED} more than 0.7, 0.9 and 0.10. 0.10 and ${LAST_TESTED} rank good above dirty higher than 0.9. 0.10 and ${LAST_TESTED} keep more clean originals at or above their copies than 0.8 and 0.9, and ${FIRST_V} more than 0.8. No other difference between two versions is clear, and that includes every version against ${FIRST_V} on ranking good above dirty.`}
           >
-            <VersionTable caption="Every version of the score on held-out set 9, with 95% intervals" rows={HELDOUT9_INTERVAL_ROWS} />
+            <VersionTable caption="Every version of the score on held-out set 9, with 95% intervals" rows={HELDOUT9_INTERVAL_ROWS} versions={TESTED_VERSIONS} />
           </ChartCard>
         </div>
         <ul className="mt-6">
@@ -944,24 +960,24 @@ const BenchmarksPage = () => {
             <h3 className="text-heading-lg text-ink">Held-out set 8</h3>
             <p className="mt-2 text-body text-ink-secondary">
               32 known-good and 23 known-dirty real exports in CSV, TSV, JSON and JSONL, from 11 industries and 8 languages,
-              labelled before download and scored once on v11 and v10. v11 met three of its five marks: all 23 dirty files
+              labelled before download and scored once on 0.11 and 0.10. 0.11 met three of its five marks: all 23 dirty files
               scored under 70, no copy with errors added outscored its original, and all 10 automatic-check cases found what
               was written down. It missed two: 9 of 32 good files scored 90 or more (26 needed), and good files ranked above
               dirty ones in {pct(HELDOUT8_REGISTERED.goodAboveDirtyPct)} of pairs (90% needed; 95% interval{' '}
-              {span(HELDOUT8_REGISTERED.goodAboveDirtyInterval)}). v10 missed the same two. Most good files lost points for blanks that
+              {span(HELDOUT8_REGISTERED.goodAboveDirtyInterval)}). 0.10 missed the same two. Most good files lost points for blanks that
               are blank by design, such as optional fields and footnote columns, and for letters in ID and code columns.
             </p>
             <p className="mt-3 text-body text-ink-secondary">
-              v6 to v9, frozen before set 8 existed, were scored later on the {HELDOUT8_REBUILT.files} files that could be
+              0.6 to 0.9, frozen before set 8 existed, were scored later on the {HELDOUT8_REBUILT.files} files that could be
               rebuilt unchanged. They put the good file higher in {span(HELDOUT8_REBUILT.goodAboveDirtyPct.slice(0, 4))} of
-              pairs, against {list(HELDOUT8_REBUILT.goodAboveDirtyPct.slice(4).map(pct))} for v10 and v11. Their reader opens
-              fewer formats: with the 7 files it could not open converted to plain CSV, v7 to v9 reach{' '}
+              pairs, against {list(HELDOUT8_REBUILT.goodAboveDirtyPct.slice(4).map(pct))} for 0.10 and 0.11. Their reader opens
+              fewer formats: with the 7 files it could not open converted to plain CSV, 0.7 to 0.9 reach{' '}
               {span(HELDOUT8_REBUILT.goodAboveDirtyPctConverted.slice(1, 4))}.
             </p>
             <p className="mt-3 text-body text-ink-secondary">
-              With 95% intervals, v6 to v9 cover {span(HELDOUT8_REBUILT.goodAboveDirtyInterval.slice(0, 4).flat())} and v10
-              and v11 cover {span(HELDOUT8_REBUILT.goodAboveDirtyInterval.slice(4).flat())}. v10
-              and v11 rank good above dirty clearly better than v7 to v9 on these {HELDOUT8_REBUILT.files} files, but on the{' '}
+              With 95% intervals, 0.6 to 0.9 cover {span(HELDOUT8_REBUILT.goodAboveDirtyInterval.slice(0, 4).flat())} and 0.10
+              and 0.11 cover {span(HELDOUT8_REBUILT.goodAboveDirtyInterval.slice(4).flat())}. 0.10
+              and 0.11 rank good above dirty clearly better than 0.7 to 0.9 on these {HELDOUT8_REBUILT.files} files, but on the{' '}
               {HELDOUT8_REBUILT.readByAll} files every version can open that gap is no longer clear: most of it comes from opening
               more formats.
             </p>
@@ -1079,9 +1095,9 @@ const BenchmarksPage = () => {
               <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.serious.bg}`} />}>Known dirty</Key>
             </>
           }
-          footer={`${FIRST_V} was the score live before v10. Every version since was tuned on this corpus, so the climb from ${pct(
+          footer={`${FIRST_V} was the score live before 0.10. Every version since was tuned on this corpus, so the climb from ${pct(
             BOARD_VERSIONS[0].goodAboveDirtyPct
-          )} to ${pct(BOARD_VERSIONS[BOARD_VERSIONS.length - 1].goodAboveDirtyPct)} shows fit, not accuracy: on files none of them had seen, every version put the good file higher in ${span(
+          )} to ${pct(BOARD_VERSIONS[BOARD_VERSIONS.length - 1].goodAboveDirtyPct)} shows fit, not accuracy: on files none of them had seen, every version from ${FIRST_V} to ${LAST_TESTED} put the good file higher in ${span(
             HELDOUT9.goodAboveDirtyRange
           )} of pairs (above).`}
         >
@@ -1091,9 +1107,9 @@ const BenchmarksPage = () => {
           <ChartCard
             id="chart-every-test"
             title="Every version on the same tests"
-            note={`The same files for every version. From v8 each version passes more attack cases than the one before, and every version since ${FIRST_V} holds its score better on smaller samples; on files none of them had seen, none ranks good above dirty clearly better than ${FIRST_V}.`}
+            note={`The same files for every version; a dash marks a test a version was not run on. From 0.8 to ${LAST_TESTED} each version passes more attack cases than the one before, and every version since ${FIRST_V} holds its score better on smaller samples; on files none of them had seen, none ranks good above dirty clearly better than ${FIRST_V}.`}
             shown={`${BOARD_VERSIONS.length} versions`}
-            footer={`The attack cases grew with the versions: each was written after a break was found in an earlier version, and ${LAST_V} was frozen on all ${
+            footer={`The attack cases grew with the versions: each was written after a break was found in an earlier version, and ${LAST_TESTED} was frozen on all ${
               ATTACK_CASES.judged[ATTACK_CASES.judged.length - 1]
             }, so that row shows later versions closing breaks found earlier, not a contest on equal terms. With about a hundred labelled files, the share of pairs in order on unseen files is uncertain by about 10 points either way for every version.`}
           >

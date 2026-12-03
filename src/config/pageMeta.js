@@ -36,7 +36,7 @@ export const PAGE_META = {
   '/benchmarks': {
     title: titled('How we test the quality score'),
     description:
-      'How we test the quality score: datasets labelled before scoring, every miss named, and every version from v6 to v11 on files none had seen.',
+      'How we test the quality score: datasets labelled before scoring, every miss named, and every version from 0.6 to 0.13 on files none had seen.',
   },
   '/buyers': {
     title: titled('License AI training data you can check first'),
