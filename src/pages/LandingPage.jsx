@@ -334,7 +334,7 @@ const LandingPage = () => {
         <ul className="grid auto-rows-fr gap-6 md:grid-cols-2 xl:grid-cols-4">
           {FEATURED.map((dataset) => (
             <li key={dataset.slug} className="flex">
-              <DatasetCard dataset={dataset} />
+              <DatasetCard dataset={dataset} interest={false} />
             </li>
           ))}
         </ul>

@@ -16,12 +16,13 @@ import { keepHyphenated } from '../../utils/keepHyphenated.jsx';
  * card's top edge (a drawing of what the dataset holds, captioned) with the
  * modality and certificate status on it, then subject and version, title,
  * the owner with their logo where their card has one, a two-line summary,
- * three stats and tags, and at the foot a black Register interest button,
- * lifted above the stretched link. The rest of the card is one link
+ * three stats and tags, and at the foot, below a divider, a black Register
+ * interest button lifted above the stretched link; interest={false} leaves it
+ * out (the home page's cards). The rest of the card is one link
  * (stretched from the title) so it reads as a single stop for keyboard and
  * screen-reader users.
  */
-const DatasetCard = ({ dataset }) => {
+const DatasetCard = ({ dataset, interest = true }) => {
   const { slug, title, owner, ownerLogo, modality, subject, version, summary, media, art, profile, stats, tags } = dataset;
   // A text dataset's real question, once its owner has approved the profile
   const caption = media ?? (profile?.sampleEntry && `“${profile.sampleEntry.quote}”`);
@@ -77,10 +78,14 @@ const DatasetCard = ({ dataset }) => {
 
         <TagList tags={tags} label="Tags" className="mt-4" />
 
-        {/* Pinned to the card's foot, so the buttons line up across a row */}
-        <div className="relative z-10 mt-auto pt-6">
-          <CtaButton action="registerInterest" href={buyerAccessFor(slug)} variant="primary" className="w-full" />
-        </div>
+        {/* Pinned to the card's foot below a divider, so the buttons line up across a row */}
+        {interest && (
+          <div className="relative z-10 mt-auto pt-6">
+            <div className="border-t border-border-light pt-6">
+              <CtaButton action="registerInterest" href={buyerAccessFor(slug)} variant="primary" className="w-full" />
+            </div>
+          </div>
+        )}
       </div>
     </Card>
   );
