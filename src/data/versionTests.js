@@ -24,28 +24,30 @@ export const HELDOUT9 = {
   twinsWithoutOriginal: 2,
   goodAboveDirtyRange: [54.4, 65.2],
   marks: [
-    { mark: 'Known-good files at 90 or more', needed: '53 of 66', values: [0, 32, 24, 29, 29, 26], met: [false, false, false, false, false, false] },
-    { mark: 'Known-dirty files under 70', needed: '30 of 37', values: [33, 24, 28, 23, 27, 31], met: [true, false, false, false, false, true] },
+    { mark: 'Known-good files at 90 or more', needed: '53 of 66', values: [0, 32, 24, 29, 29, 26, 28, 42], met: [false, false, false, false, false, false, false, false] },
+    { mark: 'Known-dirty files under 70', needed: '30 of 37', values: [33, 24, 28, 23, 27, 31, 34, 22], met: [true, false, false, false, false, true, true, false] },
     {
       mark: 'Good and dirty pairs with the good file higher',
       needed: '90%',
-      values: ['61.8%', '57.8%', '59.5%', '54.4%', '65.2%', '64.8%'],
-      met: [false, false, false, false, false, false],
+      values: ['61.8%', '57.8%', '59.5%', '54.4%', '65.2%', '64.8%', '71.2%', '77.5%'],
+      met: [false, false, false, false, false, false, false, false],
     },
-    { mark: 'Clean originals at or above their copy with errors added', needed: '25 of 27', values: [25, 23, 21, 22, 26, 26], met: [true, false, false, false, true, true] },
-    { mark: 'Automatic-check cases found as written', needed: '10 of 10', values: [0, 0, 0, 0, 0, 10], met: [false, false, false, false, false, true] },
+    { mark: 'Clean originals at or above their copy with errors added', needed: '25 of 27', values: [25, 23, 21, 22, 26, 26, 27, 26], met: [true, false, false, false, true, true, true, true] },
+    { mark: 'Automatic-check cases found as written', needed: '10 of 10', values: [0, 0, 0, 0, 0, 10, 10, 10], met: [false, false, false, false, false, true, true, true] },
   ],
-  // Each mark as a share with its 95% interval, [share, low, high] in percent: 10,000 resamples of the datasets, seed 9
+  // Each mark as a share with its 95% interval, [share, low, high] in percent: 10,000 resamples of the datasets, seed 9.
+  // 0.12 and 0.13 were scored on the same frozen copies on 2026-12-03 (aseryx_benchmarks bootstrap-heldout9-v6-to-v13.json);
+  // a file a version cannot read meets no mark
   intervals: [
-    { mark: 'Known-good files at 90 or more', values: [[0, 0, 0], [48.5, 36.5, 60.3], [36.4, 25.0, 47.9], [43.9, 32.2, 55.9], [43.9, 32.1, 56.1], [39.4, 27.6, 51.4]] },
-    { mark: 'Known-dirty files under 70', values: [[89.2, 78.0, 97.6], [64.9, 48.6, 80.0], [75.7, 61.3, 88.9], [62.2, 46.2, 77.8], [73.0, 58.1, 86.7], [83.8, 71.1, 94.7]] },
+    { mark: 'Known-good files at 90 or more', values: [[0, 0, 0], [48.5, 36.5, 60.3], [36.4, 25.0, 47.9], [43.9, 32.2, 55.9], [43.9, 32.1, 56.1], [39.4, 27.6, 51.4], [42.4, 30.6, 54.3], [63.6, 51.7, 75.0]] },
+    { mark: 'Known-dirty files under 70', values: [[89.2, 78.0, 97.6], [64.9, 48.6, 80.0], [75.7, 61.3, 88.9], [62.2, 46.2, 77.8], [73.0, 58.1, 86.7], [83.8, 71.1, 94.7], [91.9, 81.8, 100], [59.5, 43.2, 75.0]] },
     {
       mark: 'Good and dirty pairs with the good file higher',
-      values: [[61.8, 50.0, 73.3], [57.8, 46.0, 69.4], [59.5, 47.7, 71.1], [54.4, 42.5, 66.6], [65.2, 54.6, 75.4], [64.8, 54.2, 75.1]],
+      values: [[61.8, 50.0, 73.3], [57.8, 46.0, 69.4], [59.5, 47.7, 71.1], [54.4, 42.5, 66.6], [65.2, 54.6, 75.4], [64.8, 54.2, 75.1], [71.2, 61.1, 80.5], [77.5, 67.7, 86.5]],
     },
     {
       mark: 'Clean originals at or above their copy with errors added',
-      values: [[92.6, 81.2, 100], [85.2, 70.8, 96.8], [77.8, 60.7, 92.6], [81.5, 65.4, 95.7], [96.3, 87.5, 100], [96.3, 87.5, 100]],
+      values: [[92.6, 81.2, 100], [85.2, 70.8, 96.8], [77.8, 60.7, 92.6], [81.5, 65.4, 95.7], [96.3, 87.5, 100], [96.3, 87.5, 100], [100, 100, 100], [96.3, 87.5, 100]],
     },
   ],
 };
@@ -79,16 +81,19 @@ export const HELDOUT8_REGISTERED = { files: 101, goodAboveDirtyPct: 80.4, goodAb
  * v11's must-pass attack cases on every version: files built to break the
  * score, each written after a break was found in an earlier version. Counted
  * only where a case reads output the version reports
- * (2026-11-09-attack-cases-by-origin.md).
+ * (2026-11-09-attack-cases-by-origin.md; 0.12 and 0.13 on the same 65 cases,
+ * 2026-12-03). needDeclaration is the must-pass cases that pass a declaration,
+ * which 0.12 and 0.13 do not take.
  */
-export const ATTACK_CASES = { passed: [13, 13, 18, 30, 41, 59], judged: [33, 34, 34, 39, 43, 59] };
+export const ATTACK_CASES = { passed: [13, 13, 18, 30, 41, 59, 51, 50], judged: [33, 34, 34, 39, 43, 59, 59, 59], needDeclaration: 7 };
 
 /**
  * 240 seeded draws of 100 to 10,000 rows from five datasets; a draw holds
  * when it lands in its full file's band and within 5 points of its score.
- * at1000 is the 50 draws of 1,000 rows (2026-11-09-stability-v6-to-v11.md).
+ * at1000 is the 50 draws of 1,000 rows (2026-11-09-stability-v6-to-v11.md;
+ * 0.12 and 0.13 on the same draws, 2026-12-03).
  */
-export const STABILITY = { held: [38, 220, 200, 198, 194, 224], draws: 240, at1000: { held: [8, 50, 50, 48, 49, 50], draws: 50 } };
+export const STABILITY = { held: [38, 220, 200, 198, 194, 224, 224, 203], draws: 240, at1000: { held: [8, 50, 50, 48, 49, 50, 50, 49], draws: 50 } };
 
 /**
  * v11's proofs on the corpus and the golden files: every file proved and

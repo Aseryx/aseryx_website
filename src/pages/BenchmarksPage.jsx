@@ -586,8 +586,8 @@ const EVERY_TEST = [
     cells: BOARD_VERSIONS.map((v) => pct(v.goodAboveDirtyPct)),
   },
   {
-    label: 'Good and dirty pairs in order, on files no version had seen',
-    detail: `Held-out set 9, ${HELDOUT9.good} known-good and ${HELDOUT9.dirty} known-dirty files`,
+    label: 'Good and dirty pairs in order, on held-out set 9',
+    detail: `${HELDOUT9.good} known-good and ${HELDOUT9.dirty} known-dirty files, unseen by ${FIRST_V} to ${LAST_TESTED}; 0.12 and ${LAST_V} were built after it was seen`,
     cells: HELDOUT9.marks[2].values,
   },
   {
@@ -934,25 +934,25 @@ const BenchmarksPage = () => {
         <ChartCard
           id="heldout9"
           title="Held-out set 9: every version on files none had seen"
-          note={`${HELDOUT9.good} known-good, ${HELDOUT9.dirty} known-dirty and ${HELDOUT9.usable} usable real exports (usable files have only small documented defects, are expected to score 70 to 89 and sit outside the marks), ${HELDOUT9.twins} copies of clean files with errors added and ${HELDOUT9.checks} automatic-check cases, picked after every version was frozen, labelled before download and scored once by each. Figures in bold met the mark.`}
-          shown={`${TESTED_VERSIONS.length} versions`}
+          note={`${HELDOUT9.good} known-good, ${HELDOUT9.dirty} known-dirty and ${HELDOUT9.usable} usable real exports (usable files have only small documented defects, are expected to score 70 to 89 and sit outside the marks), ${HELDOUT9.twins} copies of clean files with errors added and ${HELDOUT9.checks} automatic-check cases, picked after ${FIRST_V} to ${LAST_TESTED} were frozen, labelled before download and scored once by each. 0.12 and ${LAST_V} were scored once on the same frozen copies; they were built after the set had been seen, so for them it shows fit. A file a version cannot read meets no mark. Figures in bold met the mark.`}
+          shown={`${BOARD_VERSIONS.length} versions`}
           footer={`No version met all five marks. Every version from 0.7 puts good files at 90 or more where ${FIRST_V} puts none. ${LAST_TESTED} keeps more dirty files under 70 than any version from 0.7, clearly more than 0.7, 0.9 and 0.10; ${FIRST_V} keeps ${
             HELDOUT9.marks[1].values[0]
           }, because it scores almost every file low. On ranking good above dirty no version is clearly ahead of ${FIRST_V}: they range from ${span(
             HELDOUT9.goodAboveDirtyRange
-          )}, with a margin of about 10 points either way, and the one clear difference is 0.10 and ${LAST_TESTED} ahead of 0.9. Only ${LAST_TESTED} has automatic checks, so only it can meet that mark.`}
+          )}, with a margin of about 10 points either way, and the one clear difference is 0.10 and ${LAST_TESTED} ahead of 0.9. Only ${LAST_TESTED} and later have automatic checks, so only they can meet that mark. 0.12 and ${LAST_V}, built after the set was seen, put the good file higher in ${HELDOUT9.marks[2].values[6]} and ${HELDOUT9.marks[2].values[7]} of pairs.`}
         >
-          <VersionTable caption="Every version of the score on held-out set 9" rows={HELDOUT9_ROWS} versions={TESTED_VERSIONS} />
+          <VersionTable caption="Every version of the score on held-out set 9" rows={HELDOUT9_ROWS} />
         </ChartCard>
         <div className="mt-6">
           <ChartCard
             id="intervals"
             title="Held-out set 9: how sure each figure is"
             note="The same marks as shares, each with the range its 95% interval covers. A difference between two versions is clear only when the interval of that difference leaves out zero."
-            shown={`${TESTED_VERSIONS.length} versions`}
+            shown={`${BOARD_VERSIONS.length} versions`}
             footer={`The intervals come from drawing the datasets again 10,000 times, a copy with errors added staying with its original. The clear differences: every version from 0.7 puts more good files at 90 than ${FIRST_V}, and 0.8 fewer than 0.7. ${FIRST_V} keeps more dirty files under 70 than 0.7 to 0.10, 0.9 fewer than 0.8, and ${LAST_TESTED} more than 0.7, 0.9 and 0.10. 0.10 and ${LAST_TESTED} rank good above dirty higher than 0.9. 0.10 and ${LAST_TESTED} keep more clean originals at or above their copies than 0.8 and 0.9, and ${FIRST_V} more than 0.8. No other difference between two versions is clear, and that includes every version against ${FIRST_V} on ranking good above dirty.`}
           >
-            <VersionTable caption="Every version of the score on held-out set 9, with 95% intervals" rows={HELDOUT9_INTERVAL_ROWS} versions={TESTED_VERSIONS} />
+            <VersionTable caption="Every version of the score on held-out set 9, with 95% intervals" rows={HELDOUT9_INTERVAL_ROWS} />
           </ChartCard>
         </div>
         <ul className="mt-6">
@@ -1107,11 +1107,11 @@ const BenchmarksPage = () => {
           <ChartCard
             id="chart-every-test"
             title="Every version on the same tests"
-            note={`The same files for every version; a dash marks a test a version was not run on. From 0.8 to ${LAST_TESTED} each version passes more attack cases than the one before, and every version since ${FIRST_V} holds its score better on smaller samples; on files none of them had seen, none ranks good above dirty clearly better than ${FIRST_V}.`}
+            note={`The same files for every version. From 0.8 to ${LAST_TESTED} each version passes more attack cases than the one before, and every version since ${FIRST_V} holds its score better on smaller samples; on files none of them had seen, none ranks good above dirty clearly better than ${FIRST_V}.`}
             shown={`${BOARD_VERSIONS.length} versions`}
             footer={`The attack cases grew with the versions: each was written after a break was found in an earlier version, and ${LAST_TESTED} was frozen on all ${
               ATTACK_CASES.judged[ATTACK_CASES.judged.length - 1]
-            }, so that row shows later versions closing breaks found earlier, not a contest on equal terms. With about a hundred labelled files, the share of pairs in order on unseen files is uncertain by about 10 points either way for every version.`}
+            }, so that row shows later versions closing breaks found earlier, not a contest on equal terms. 0.12 and ${LAST_V} score from the data alone and take no declarations, so the ${ATTACK_CASES.needDeclaration} cases that pass one are run without it. With about a hundred labelled files, the share of pairs in order on unseen files is uncertain by about 10 points either way for every version.`}
           >
             <VersionTable caption="Every version of the score on the same tests" rows={EVERY_TEST} />
           </ChartCard>
