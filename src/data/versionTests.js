@@ -53,6 +53,18 @@ export const HELDOUT9 = {
 };
 
 /**
+ * Held-out sets 10 to 12, each registered and published before download and
+ * scored once by the two versions it was made for: good files ranked above
+ * dirty ones (pct, base then later, in percent) and the paired difference with
+ * its 95% interval (aseryx_research heldout10 to heldout12).
+ */
+export const HELDOUT_LATER = [
+  { set: 10, good: 42, dirty: 40, base: '0.11', later: '0.12', pct: [58.3, 58.3], diff: '-0.1 [-2.6, 2.4]', note: '10 of 42 good files at 90 or more for both.' },
+  { set: 11, good: 22, dirty: 20, base: '0.12', later: '0.13', pct: [36.1, 44.1], diff: '+8.0 [-4.2, 21.1]', note: 'Good files at 90 or more: 13.6% and 27.3%.' },
+  { set: 12, good: 28, dirty: 46, base: '0.12', later: '0.13', pct: [55.6, 59.1], diff: '+3.5 [-2.4, 9.6]', note: 'Good files below 50: 67.9% and 21.4%; dirty files under 70: 73.9% and 43.5%.' },
+];
+
+/**
  * Held-out set 8 on the 66 files that could be rebuilt unchanged, as
  * delivered and with the 7 files v6 to v9's reader cannot open converted to
  * plain CSV
