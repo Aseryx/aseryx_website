@@ -1,8 +1,7 @@
 /**
  * Whether a dataset carries a quality certificate yet, and what its card and
- * profile say either way. Certificates start with tabular data, databases and
- * text; footage, audio and 3D can show a profile now, and theirs follow
- * (Website copy v2).
+ * profile say either way. Certificates start with tabular data and databases;
+ * text, footage, audio and 3D can show a profile now, and theirs follow.
  */
 export const CERTIFICATE = {
   // status is CertificateMark's: the closed seal, or the faint ring alone
@@ -14,7 +13,7 @@ export const CERTIFICATE = {
   toFollow: {
     status: 'to-follow',
     label: 'Certificate to follow',
-    body: 'Certificates start with tabular data, databases and text; for footage, audio and 3D they follow.',
+    body: 'Certificates start with tabular data and databases; for text, footage, audio and 3D they follow.',
   },
 };
 
