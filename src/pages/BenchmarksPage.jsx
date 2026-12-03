@@ -11,7 +11,7 @@ import PageClose from '../components/common/PageClose.jsx';
 import { BANDS, CHECKS, bandOf } from '../data/benchmarks.js';
 import BOARD_ROWS, { BOARD, BOARD_FIELDS, BOARD_MARKS, BOARD_PAIRS } from '../data/readinessBoard.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
-import { ATTACK_CASES, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, PROOFS, STABILITY } from '../data/versionTests.js';
+import { ATTACK_CASES, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
 import { NEW_TAB } from '../utils/links.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
@@ -108,7 +108,7 @@ const RUN = [
   },
   {
     label: 'On data it had never seen',
-    text: `Held-out set 9, ${HELDOUT9.good + HELDOUT9.dirty} real exports picked after every version was frozen and labelled before download: no version from ${FIRST_V} to ${LAST_TESTED} met all its marks (below).`,
+    text: `Held-out sets 9 to 12, real exports picked after the versions they test were frozen and labelled before download: no version met all its marks on set 9, 0.12 matched ${LAST_TESTED} on set 10, and ${LAST_V} ranked good above dirty ahead of 0.12 on sets 11 and 12, within the margin (below).`,
   },
 ];
 
@@ -672,7 +672,7 @@ const HOW_WE_TEST = [
   {
     id: 'limits',
     title: "What this doesn't show yet",
-    text: `On files no version had seen, none ranks good above dirty clearly better than ${FIRST_V}, and good files are under-rated. A held-out set has about a hundred labelled files, so only large differences are clear. The attack cases grew with the versions. Which wrong cells each version catches and misses is not measured yet. The engines aren't public, so others can't yet run the score themselves.`,
+    text: `On files they had not seen, ${FIRST_V} to ${LAST_TESTED} ranked good above dirty no better than ${FIRST_V}, and the lead of ${LAST_V} over 0.12 on sets 11 and 12 is within the margin. A held-out set has about a hundred labelled files, so only large differences are clear. The attack cases grew with the versions. Which wrong cells each version catches and misses is not measured yet. The engines aren't public, so others can't yet run the score themselves.`,
   },
 ];
 
@@ -929,16 +929,16 @@ const BenchmarksPage = () => {
         <SectionHeader
           id="unseen"
           title="On data it had never seen"
-          lede="The strictest test comes first: how every version did on files picked after it was frozen and labelled before download. The sections after this show how well the score fits the files its rules were tuned on."
+          lede={`The strictest test comes first: how each version did on files picked after it was frozen and labelled before download. Set 9 tests ${FIRST_V} to ${LAST_TESTED}; sets 10 to 12 test ${LAST_TESTED}, 0.12 and ${LAST_V}. The sections after this show how well the score fits the files its rules were tuned on.`}
         />
         <ChartCard
           id="heldout9"
-          title="Held-out set 9: every version on files none had seen"
+          title="Held-out set 9: every version on the same files"
           note={`${HELDOUT9.good} known-good, ${HELDOUT9.dirty} known-dirty and ${HELDOUT9.usable} usable real exports (usable files have only small documented defects, are expected to score 70 to 89 and sit outside the marks), ${HELDOUT9.twins} copies of clean files with errors added and ${HELDOUT9.checks} automatic-check cases, picked after ${FIRST_V} to ${LAST_TESTED} were frozen, labelled before download and scored once by each. 0.12 and ${LAST_V} were scored once on the same frozen copies; they were built after the set had been seen, so for them it shows fit. A file a version cannot read meets no mark. Figures in bold met the mark.`}
           shown={`${BOARD_VERSIONS.length} versions`}
           footer={`No version met all five marks. Every version from 0.7 puts good files at 90 or more where ${FIRST_V} puts none. ${LAST_TESTED} keeps more dirty files under 70 than any version from 0.7, clearly more than 0.7, 0.9 and 0.10; ${FIRST_V} keeps ${
             HELDOUT9.marks[1].values[0]
-          }, because it scores almost every file low. On ranking good above dirty no version is clearly ahead of ${FIRST_V}: they range from ${span(
+          }, because it scores almost every file low. On ranking good above dirty no version from ${FIRST_V} to ${LAST_TESTED} is clearly ahead of ${FIRST_V}: they range from ${span(
             HELDOUT9.goodAboveDirtyRange
           )}, with a margin of about 10 points either way, and the one clear difference is 0.10 and ${LAST_TESTED} ahead of 0.9. Only ${LAST_TESTED} and later have automatic checks, so only they can meet that mark. 0.12 and ${LAST_V}, built after the set was seen, put the good file higher in ${HELDOUT9.marks[2].values[6]} and ${HELDOUT9.marks[2].values[7]} of pairs.`}
         >
@@ -950,7 +950,7 @@ const BenchmarksPage = () => {
             title="Held-out set 9: how sure each figure is"
             note="The same marks as shares, each with the range its 95% interval covers. A difference between two versions is clear only when the interval of that difference leaves out zero."
             shown={`${BOARD_VERSIONS.length} versions`}
-            footer={`The intervals come from drawing the datasets again 10,000 times, a copy with errors added staying with its original. The clear differences: every version from 0.7 puts more good files at 90 than ${FIRST_V}, and 0.8 fewer than 0.7. ${FIRST_V} keeps more dirty files under 70 than 0.7 to 0.10, 0.9 fewer than 0.8, and ${LAST_TESTED} more than 0.7, 0.9 and 0.10. 0.10 and ${LAST_TESTED} rank good above dirty higher than 0.9. 0.10 and ${LAST_TESTED} keep more clean originals at or above their copies than 0.8 and 0.9, and ${FIRST_V} more than 0.8. No other difference between two versions is clear, and that includes every version against ${FIRST_V} on ranking good above dirty.`}
+            footer={`The intervals come from drawing the datasets again 10,000 times, a copy with errors added staying with its original. The clear differences: every version from 0.7 puts more good files at 90 than ${FIRST_V}, and 0.8 fewer than 0.7. ${FIRST_V} keeps more dirty files under 70 than 0.7 to 0.10, 0.9 fewer than 0.8, and ${LAST_TESTED} more than 0.7, 0.9 and 0.10. 0.10 and ${LAST_TESTED} rank good above dirty higher than 0.9. 0.10 and ${LAST_TESTED} keep more clean originals at or above their copies than 0.8 and 0.9, and ${FIRST_V} more than 0.8. No other difference among ${FIRST_V} to ${LAST_TESTED} is clear, and that includes each of them against ${FIRST_V} on ranking good above dirty. 0.12 and ${LAST_V}, built after the set was seen: ${LAST_V} ranks good above dirty higher than ${LAST_TESTED} and 0.12 and puts more good files at 90, and keeps fewer dirty files under 70.`}
           >
             <VersionTable caption="Every version of the score on held-out set 9, with 95% intervals" rows={HELDOUT9_INTERVAL_ROWS} />
           </ChartCard>
@@ -981,6 +981,24 @@ const BenchmarksPage = () => {
               {HELDOUT8_REBUILT.readByAll} files every version can open that gap is no longer clear: most of it comes from opening
               more formats.
             </p>
+          </li>
+          <li id="heldout10-12" className="max-w-3xl border-t border-border py-6">
+            <h3 className="text-heading-lg text-ink">Held-out sets 10 to 12</h3>
+            <p className="mt-2 text-body text-ink-secondary">
+              Each registered and timestamped before download, then scored once by the versions it was made for.
+              Good files ranked above dirty ones, with the difference and its 95% interval:
+            </p>
+            <ul className="mt-3 space-y-2 text-body text-ink-secondary">
+              {HELDOUT_LATER.map((h) => (
+                <li key={h.set}>
+                  <span className="text-ink">Set {h.set}</span> ({h.good} good, {h.dirty} dirty): {h.base} {pct(h.pct[0])},{' '}
+                  {h.later} {pct(h.pct[1])}, difference {h.diff}.{h.note ? ` ${h.note}` : ''}{' '}
+                  <a className="underline underline-offset-2 hover:text-ink" href={`${RESEARCH}/tree/main/heldout${h.set}`} target="_blank" rel="noopener noreferrer">
+                    Set {h.set} on GitHub
+                  </a>
+                </li>
+              ))}
+            </ul>
           </li>
         </ul>
       </Section>
@@ -1107,7 +1125,7 @@ const BenchmarksPage = () => {
           <ChartCard
             id="chart-every-test"
             title="Every version on the same tests"
-            note={`The same files for every version. From 0.8 to ${LAST_TESTED} each version passes more attack cases than the one before, and every version since ${FIRST_V} holds its score better on smaller samples; on files none of them had seen, none ranks good above dirty clearly better than ${FIRST_V}.`}
+            note={`The same files for every version. From 0.8 to ${LAST_TESTED} each version passes more attack cases than the one before, and every version since ${FIRST_V} holds its score better on smaller samples; on set 9, none of ${FIRST_V} to ${LAST_TESTED} ranks good above dirty clearly better than ${FIRST_V}.`}
             shown={`${BOARD_VERSIONS.length} versions`}
             footer={`The attack cases grew with the versions: each was written after a break was found in an earlier version, and ${LAST_TESTED} was frozen on all ${
               ATTACK_CASES.judged[ATTACK_CASES.judged.length - 1]
