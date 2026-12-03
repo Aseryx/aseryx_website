@@ -129,7 +129,7 @@ const BuyersPage = () => {
               id="certificate"
               layout="stack"
               title="What the quality certificate checks"
-              lede="Tables are scored from 0 to 100 on four checks, worked out from that exact data, and the certificate shows where a table lost points. The score never sets the price."
+              lede="Tables are scored from 0 to 100 on five checks, worked out from that exact data, and the certificate shows where a table lost points. The score never sets the price."
               action={<CtaButton action="seeBenchmarks" variant="standard" />}
               className="!mb-0"
             />

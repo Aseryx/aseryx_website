@@ -1,7 +1,7 @@
 /**
  * How owners prepare a dataset before they list it, for the guide on the
  * Score preview page. The table and text lines follow what the Aseryx
- * engine reads and scores (tabular_v12 rules: CSV, JSON and JSONL, a header
+ * engine reads and scores (appraisal 0.13: CSV, JSON and JSONL, a header
  * row, 100 rows to show a score, 400 to drop the low-confidence mark) and
  * the app's upload limits (about 8 GB a file; JSON over 256 MB as JSONL).
  * The lines for other data name the formats each field already ships in.
@@ -54,7 +54,7 @@ export const KINDS = [
     ],
     fixFirst: [
       'Remove repeated rows.',
-      'Fill or fix empty cells and placeholders such as NA, unknown or not stated: they count as missing. Start with the worst column.',
+      'Leave a missing value blank or mark it NA: honest blanks cost only their share of the cells. Replace placeholders posing as values, such as -9999, with a blank, since those count as errors. Start with the worst column.',
       'If a column holds the label a model learns from, make identical rows agree on it.',
       'Aim for at least 400 distinct rows. Under 400 the score is marked low confidence; under 100 it is not shown.',
     ],
