@@ -1,9 +1,9 @@
 import { bandOf } from '../data/benchmarks.js';
 
 /**
- * Rough readiness preview from a provider's answers, shaped like appraisal v11
- * (score = 100 x the product of its four checks) but run on estimates, not
- * data. Like v11 it scores tables only. It returns a band and per-check
+ * Rough readiness preview from a provider's answers, shaped like appraisal 0.13
+ * (score = 100 x the product of its five checks) but run on estimates, not
+ * data. Like 0.13 it scores tables only. It returns a band and per-check
  * statuses, never a number or a price. Rights and provenance are needed to
  * list but are not scored, so they come back apart from the checks.
  */
@@ -46,7 +46,19 @@ export const QUESTIONS = [
   },
   {
     id: 'cells',
-    legend: 'How many values are empty or malformed?',
+    legend: 'How many values are malformed, or placeholders posing as values?',
+    tableOnly: true,
+    options: [
+      ['under1', 'Under 1%'],
+      ['under5', '1 to 5%'],
+      ['under15', '5 to 15%'],
+      ['under30', '15 to 30%'],
+      ['more', 'Over 30%'],
+    ],
+  },
+  {
+    id: 'blanks',
+    legend: 'How many values are left blank?',
     tableOnly: true,
     options: [
       ['under1', 'Under 1%'],
@@ -101,7 +113,8 @@ export const DEFAULT_ANSWERS = {
   type: 'table',
   size: 'under10k',
   structure: 'none',
-  cells: 'under15',
+  cells: 'under5',
+  blanks: 'under15',
   repeats: 'none',
   labels: 'agree',
   docs: 'partial',
@@ -112,20 +125,23 @@ export const DEFAULT_ANSWERS = {
 // - structure reaches 0 at 10% of entries: 10% off at about 1% (some), half
 //   at about 5% (many);
 // - cell quality reaches 0 at 20% of values, file-wide, taken at each range's
-//   midpoint. v11 also tests the worst column alone, so one mostly empty
-//   column can cost more than this;
+//   midpoint. 0.13 also tests the worst column alone, so one column full of
+//   bad values can cost more than this;
+// - completeness costs blanks their share of the values and no more, taken at
+//   each range's midpoint (40% for over 30%);
 // - duplicates cost 2% at about 1% of entries (some), 30% at about 18% (many);
 // - label conflicts cost 10% at about 1% (sometimes) and at most half, reached
 //   at 5% (often); a table with no label loses nothing.
 const STRUCTURE = { none: 1, some: 0.9, many: 0.5 };
 const CELL_QUALITY = { under1: 0.975, under5: 0.85, under15: 0.5, under30: 0, more: 0 };
+const COMPLETENESS = { under1: 0.995, under5: 0.97, under15: 0.9, under30: 0.775, more: 0.6 };
 const DUPLICATES = { none: 1, some: 0.98, many: 0.7 };
 const LABELS = { agree: 1, some: 0.9, many: 0.5, nolabel: 1 };
 
 const TONE = { pass: 'Looks fine', watch: 'Worth a look', fix: 'Fix first' };
 
 export function previewReadiness(answers) {
-  const { type, size, structure, cells, repeats, labels, docs, rights } = answers;
+  const { type, size, structure, cells, blanks, repeats, labels, docs, rights } = answers;
   const tabular = type === 'table';
 
   // Needed to list any data, and never part of the score.
@@ -135,13 +151,13 @@ export function previewReadiness(answers) {
     rights === 'unsure' && 'Confirm who holds the rights before anything is shared',
   ].filter(Boolean);
 
-  // v11 reads tables only (CSV, TSV, JSON and JSONL), so other data gets no band.
+  // 0.13 reads tables only (CSV, TSV, JSON and JSONL), so other data gets no band.
   if (!tabular) {
     return { state: 'unscored', tabular, band: null, checks: [], fixFirst: [], beforeListing };
   }
 
   const score = Math.floor(
-    100 * STRUCTURE[structure] * CELL_QUALITY[cells] * DUPLICATES[repeats] * LABELS[labels],
+    100 * STRUCTURE[structure] * CELL_QUALITY[cells] * COMPLETENESS[blanks] * DUPLICATES[repeats] * LABELS[labels],
   );
 
   let state = 'scored';
@@ -158,7 +174,12 @@ export function previewReadiness(answers) {
     {
       name: 'Cell quality',
       status: status(cells === 'under1', cells === 'under5'),
-      fix: 'Fill or fix empty and malformed values, worst column first',
+      fix: 'Fix malformed values, and turn placeholders such as -9999 into blanks, worst column first',
+    },
+    {
+      name: 'Completeness',
+      status: status(blanks === 'under1' || blanks === 'under5', blanks === 'under15'),
+      fix: 'Fill blank values you can source; blanks cost only their share of the values',
     },
     {
       name: 'Duplicates',
