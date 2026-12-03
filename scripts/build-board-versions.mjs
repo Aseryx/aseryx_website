@@ -5,7 +5,7 @@
 // Usage: node scripts/build-board-versions.mjs [path to aseryx_benchmarks]
 // (default ../aseryx_benchmarks, or ASERYX_BENCHMARKS). It fails without writing
 // when a board row has no single matching file in the record, or when the
-// record's v11 scores or marks differ from what readinessBoard.js publishes.
+// record's scores or marks for the latest version differ from what readinessBoard.js publishes.
 import { readFileSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
@@ -16,15 +16,18 @@ const benchmarks = resolve(root, process.argv[2] ?? process.env.ASERYX_BENCHMARK
 const recordPath = 'benchmarks/reports/evolution/evolution.json';
 const outPath = resolve(root, 'src/data/boardVersions.js');
 
-// The public versions, oldest first. Only major versions are published: v10 is
-// rules v10.2, the last rules shipped as v10. v7 to v9 were development steps.
+// The public versions, oldest first, named 0.N with no third number. 0.10 is
+// rules v10.2, the last rules shipped as v10; 0.13 is tabular_v13, whose rules
+// v13.0 and v13.1 score every corpus file alike. 0.7 to 0.9 were development steps.
 const PUBLISHED = [
-  { version: 'v6', from: 'v6', shipped: true, status: 'superseded', note: 'in the product until 2026-10-23' },
-  { version: 'v7', from: 'v7', shipped: false, status: 'superseded', note: 'development step, superseded 2026-10-22' },
-  { version: 'v8', from: 'v8', shipped: false, status: 'superseded', note: 'development step, superseded 2026-10-22' },
-  { version: 'v9', from: 'v9', shipped: false, status: 'superseded', note: 'development step, frozen 2026-10-23' },
-  { version: 'v10', from: 'v10.2', shipped: true, status: 'superseded', note: 'in the product from 2026-10-23 to 2026-10-30' },
-  { version: 'v11', from: 'v11', shipped: true, status: 'live now', note: 'in the product since 2026-10-30' },
+  { version: '0.6', from: 'v6', shipped: true, status: 'superseded', note: 'in the product until 2026-10-23' },
+  { version: '0.7', from: 'v7', shipped: false, status: 'superseded', note: 'development step, superseded 2026-10-22' },
+  { version: '0.8', from: 'v8', shipped: false, status: 'superseded', note: 'development step, superseded 2026-10-22' },
+  { version: '0.9', from: 'v9', shipped: false, status: 'superseded', note: 'development step, frozen 2026-10-23' },
+  { version: '0.10', from: 'v10.2', shipped: true, status: 'superseded', note: 'in the product from 2026-10-23 to 2026-10-30' },
+  { version: '0.11', from: 'v11', shipped: true, status: 'superseded', note: 'in the product from 2026-10-30 to 2026-11-24' },
+  { version: '0.12', from: 'v12', shipped: true, status: 'superseded', note: 'in the product from 2026-11-24 to 2026-12-01' },
+  { version: '0.13', from: 'v13', shipped: true, status: 'live now', note: 'in the product since 2026-12-01' },
 ];
 const MARKS = ['good90', 'good', 'dirty70', 'dirty', 'goodAboveDirtyPct', 'rankCorrelation', 'pairsInOrder', 'pairs'];
 

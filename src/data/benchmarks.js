@@ -8,14 +8,15 @@ export const BANDS = [
 
 export const bandOf = (score) => (score == null ? null : BANDS.find((b) => score >= b.min));
 
-/** Appraisal v11's four checks; the score is 100 x their product, rounded down. */
+/** Appraisal 0.13's five checks; the score is 100 x their product, rounded down. */
 export const CHECKS = [
   { name: 'Structure', counts: 'Records the reader could not place, and records with broken text encoding', zero: '10% of records' },
   {
     name: 'Cell quality',
-    counts: 'Empty cells and placeholders such as ? and NA, values of the wrong kind for their column, and text values seen only once in a category column, each cell counted once',
-    zero: '20% of cells, or 30% in the worst column (a column of blanks alone costs at most 70%)',
+    counts: 'Values of the wrong kind for their column, impossible dates, likely typos in category columns and disguised blanks such as a -9999 placeholder, each cell counted once',
+    zero: '20% of cells, or 30% in the worst column (one column costs at most 70%)',
   },
-  { name: 'Duplicates', counts: 'Repeated rows, compared without ID columns', zero: '30% of rows (costs at most half the score: 10% at 5% of rows, 30% at 18%)' },
+  { name: 'Completeness', counts: 'Honest blanks: empty cells, N/A and suppression codes', zero: 'every cell blank: blanks cost their share of the cells and no more' },
+  { name: 'Duplicates', counts: 'Repeated rows, compared without ID columns', zero: '30% of rows (costs at most half the score)' },
   { name: 'Labels', counts: 'Rows whose features match but whose labels disagree', zero: '10% of rows (costs at most half the score)' },
 ];
