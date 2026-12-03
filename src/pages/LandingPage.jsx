@@ -288,7 +288,7 @@ const LandingPage = () => {
     <PageLayout>
       {/* ===== HERO ===== */}
       <section className="relative flex min-h-[88vh] flex-col overflow-hidden">
-        <div className="relative flex flex-1 flex-col justify-center px-6 pt-28 pb-28 md:pt-36 md:pb-24 lg:px-10">
+        <div className="relative flex flex-1 flex-col px-6 pt-28 pb-10 md:pt-36 md:pb-10 lg:px-10">
           <HeroVideoBackground src="/hero-bg.mp4" />
           {/* The hero's motion sits on the grid beside the headline, a generative
               canvas: the dot field lights up round the pointer and fades out at
@@ -300,7 +300,8 @@ const LandingPage = () => {
             </div>
             <AseryxHero className="w-[78%]" />
           </HeroCells>
-          <div className="relative z-10 mx-auto w-full max-w-4xl text-center">
+          {/* The headline block is centred in the room above the logos; the logos sit at the foot of the hero, over its divider */}
+          <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center text-center">
             <h1 className="mx-auto max-w-3xl text-display-lg text-ink [text-wrap:balance] md:text-display-xl">
               {hero.title}
             </h1>
@@ -312,10 +313,9 @@ const LandingPage = () => {
               <CtaButton action="listDataset" size="lg" />
               <CtaButton action={hero.secondaryAction} variant="standard" size="lg" />
             </div>
-
-            <BuiltBy title={copy.builtBy.title} places={copy.builtBy.places} className="mt-14" />
-
           </div>
+
+          <BuiltBy title={copy.builtBy.title} places={copy.builtBy.places} className="relative z-10 mx-auto mt-14 w-full max-w-4xl text-center" />
         </div>
         <ProofStrip items={copy.proof} />
       </section>
