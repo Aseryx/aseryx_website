@@ -113,8 +113,8 @@ const RUN = [
 ];
 
 const CALIBRATION = [
-  { value: `${BOARD_MARKS.good90} of ${BOARD_MARKS.good}`, note: 'known-good files score 90 or more' },
-  { value: `${BOARD_MARKS.dirty70} of ${BOARD_MARKS.dirty}`, note: 'known-dirty files score under 70' },
+  { value: `${BOARD_MARKS.good90} of ${BOARD_MARKS.good}`, note: 'known-good corpus files score 90 or more' },
+  { value: `${BOARD_MARKS.dirty70} of ${BOARD_MARKS.dirty}`, note: 'known-dirty corpus files score under 70' },
   { value: `${BOARD_MARKS.goodAboveDirtyPct}%`, note: 'of good and dirty pairs put the good file higher' },
   { value: `${BOARD_MARKS.pairsInOrder} of ${BOARD_MARKS.pairs}`, note: 'clean and dirty twins put the clean copy higher or level' },
 ];
@@ -346,8 +346,8 @@ const SizeScatter = () => {
 
 /** Every miss, named, with the check that cost it most where the board notes one. */
 const MissTable = () => (
-  <div className="overflow-x-auto">
-    <table className="w-full min-w-[44rem] text-left text-body-sm">
+  <ScrollX>
+    <table className={`w-full min-w-[44rem] text-left text-body-sm ${STICKY_FIRST}`}>
       <caption className="sr-only">Datasets where the score disagreed with the label written down before scoring</caption>
       <thead>
         <tr className="border-b border-ink">
@@ -374,7 +374,7 @@ const MissTable = () => (
         ))}
       </tbody>
     </table>
-  </div>
+  </ScrollX>
 );
 
 /** Each pair on one line: the copy with errors a ring, the cleaned copy filled in its band's colour. */
@@ -447,6 +447,31 @@ const vrx = (c) => VR.l + (c * (VR.W - VR.l - VR.r)) / (BOARD_VERSIONS.length - 
 const vry = (slot) => VR.top + slot * VR.row + VR.row / 2;
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
+// A sideways-scrolling box with a hint while its content is wider than the screen. `end` starts it at the right edge,
+// so the newest versions are in view first; the first column of a table inside stays pinned.
+const STICKY_FIRST = '[&_tr>*:first-child]:sticky [&_tr>*:first-child]:left-0 [&_tr>*:first-child]:z-10 [&_tr>*:first-child]:bg-card';
+const ScrollX = ({ end = false, children }) => {
+  const box = useRef(null);
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return undefined;
+    const measure = () => setWide(el.scrollWidth > el.clientWidth + 1);
+    measure();
+    if (end) el.scrollLeft = el.scrollWidth;
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [end]);
+  return (
+    <>
+      {wide && <p className="mb-2 text-body-sm text-ink-muted">Scroll sideways for every column.</p>}
+      <div ref={box} className="overflow-x-auto">
+        {children}
+      </div>
+    </>
+  );
+};
+
 const VersionRanks = () => {
   const [on, setOn] = useState(null);
   const [tip, setTip] = useState(null);
@@ -454,7 +479,7 @@ const VersionRanks = () => {
   // The dataset under the pointer is drawn last, so its line runs over the others
   const order = on ? [...MOVERS.filter((r) => r.key !== on), MOVERS.find((r) => r.key === on)] : MOVERS;
   return (
-    <div className="overflow-x-auto">
+    <ScrollX end>
       <div className="relative min-w-[44rem]">
         <svg
           viewBox={`0 0 ${VR.W} ${H}`}
@@ -531,7 +556,7 @@ const VersionRanks = () => {
         </svg>
         {tip && <Tip {...tip} />}
       </div>
-    </div>
+    </ScrollX>
   );
 };
 
@@ -540,8 +565,8 @@ const VersionRanks = () => {
  * name. A cell in bold met the mark set before scoring, where the row has one.
  */
 const VersionTable = ({ caption, rows, versions = BOARD_VERSIONS }) => (
-  <div className="overflow-x-auto">
-    <table className="w-full min-w-[48rem] text-left text-body-sm">
+  <ScrollX end>
+    <table className={`w-full min-w-[48rem] text-left text-body-sm ${STICKY_FIRST} [&_th[scope=row]]:min-w-[11rem] [&_td]:whitespace-nowrap`}>
       <caption className="sr-only">{caption}</caption>
       <thead>
         <tr className="border-b border-ink">
@@ -574,7 +599,7 @@ const VersionTable = ({ caption, rows, versions = BOARD_VERSIONS }) => (
         ))}
       </tbody>
     </table>
-  </div>
+  </ScrollX>
 );
 
 const of = (counts, totals) => counts.map((n, i) => `${n} of ${Array.isArray(totals) ? totals[i] : totals}`);
@@ -823,8 +848,8 @@ const Lookup = () => {
       {rows.length === 0 ? (
         <p className="text-body text-ink-secondary">No dataset matches. Try another name, or all industries.</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[64rem] text-left text-body-sm">
+        <ScrollX>
+          <table className={`w-full min-w-[64rem] text-left text-body-sm ${STICKY_FIRST}`}>
             <caption className="sr-only">Datasets on the board, highest score first</caption>
             <thead>
               <tr className="border-b border-ink">
@@ -858,7 +883,7 @@ const Lookup = () => {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollX>
       )}
       {rows.length > FIRST && (
         <div className="mt-4">
@@ -956,6 +981,24 @@ const BenchmarksPage = () => {
           </ChartCard>
         </div>
         <ul className="mt-6">
+          <li id="heldout10-12" className="max-w-3xl border-t border-border py-6">
+            <h3 className="text-heading-lg text-ink">Held-out sets 10 to 12</h3>
+            <p className="mt-2 text-body text-ink-secondary">
+              Each registered and timestamped before download, then scored once by the versions it was made for.
+              Good files ranked above dirty ones, with the difference and its 95% interval:
+            </p>
+            <ul className="mt-3 space-y-2 text-body text-ink-secondary">
+              {HELDOUT_LATER.map((h) => (
+                <li key={h.set}>
+                  <span className="text-ink">Set {h.set}</span> ({h.good} good, {h.dirty} dirty): {h.base} {pct(h.pct[0])},{' '}
+                  {h.later} {pct(h.pct[1])}, difference {h.diff}.{h.note ? ` ${h.note}` : ''}{' '}
+                  <a className="underline underline-offset-2 hover:text-ink" href={`${RESEARCH}/tree/main/heldout${h.set}`} target="_blank" rel="noopener noreferrer">
+                    Set {h.set} on GitHub
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
           <li id="heldout8" className="max-w-3xl border-t border-border py-6">
             <h3 className="text-heading-lg text-ink">Held-out set 8</h3>
             <p className="mt-2 text-body text-ink-secondary">
@@ -982,24 +1025,7 @@ const BenchmarksPage = () => {
               more formats.
             </p>
           </li>
-          <li id="heldout10-12" className="max-w-3xl border-t border-border py-6">
-            <h3 className="text-heading-lg text-ink">Held-out sets 10 to 12</h3>
-            <p className="mt-2 text-body text-ink-secondary">
-              Each registered and timestamped before download, then scored once by the versions it was made for.
-              Good files ranked above dirty ones, with the difference and its 95% interval:
-            </p>
-            <ul className="mt-3 space-y-2 text-body text-ink-secondary">
-              {HELDOUT_LATER.map((h) => (
-                <li key={h.set}>
-                  <span className="text-ink">Set {h.set}</span> ({h.good} good, {h.dirty} dirty): {h.base} {pct(h.pct[0])},{' '}
-                  {h.later} {pct(h.pct[1])}, difference {h.diff}.{h.note ? ` ${h.note}` : ''}{' '}
-                  <a className="underline underline-offset-2 hover:text-ink" href={`${RESEARCH}/tree/main/heldout${h.set}`} target="_blank" rel="noopener noreferrer">
-                    Set {h.set} on GitHub
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </li>
+
         </ul>
       </Section>
 
@@ -1125,7 +1151,7 @@ const BenchmarksPage = () => {
           <ChartCard
             id="chart-every-test"
             title="Every version on the same tests"
-            note={`The same files for every version. From 0.8 to ${LAST_TESTED} each version passes more attack cases than the one before, and every version since ${FIRST_V} holds its score better on smaller samples; on set 9, none of ${FIRST_V} to ${LAST_TESTED} ranks good above dirty clearly better than ${FIRST_V}.`}
+            note={`The same files for every version. From 0.8 to ${LAST_TESTED} each version passes more attack cases than the one before, and every version since ${FIRST_V} holds its score better on smaller samples; on set 9, none of ${FIRST_V} to ${LAST_TESTED} ranks good above dirty clearly better than ${FIRST_V}. 0.12 and ${LAST_V} score from the data alone and pass ${ATTACK_CASES.passed[6]} and ${ATTACK_CASES.passed[7]} of the same attack cases; ${LAST_V} keeps ${STABILITY.held[7]} of the ${STABILITY.draws} samples.`}
             shown={`${BOARD_VERSIONS.length} versions`}
             footer={`The attack cases grew with the versions: each was written after a break was found in an earlier version, and ${LAST_TESTED} was frozen on all ${
               ATTACK_CASES.judged[ATTACK_CASES.judged.length - 1]
@@ -1147,7 +1173,7 @@ const BenchmarksPage = () => {
 
       <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="next">
         <SectionHeader id="next" title="What comes next" />
-        <ul className="grid gap-x-12 md:grid-cols-2">
+        <ul className="max-w-3xl">
           <li className="border-t border-border py-6">
             <h3 className="text-heading-lg text-ink">Benchmark the market</h3>
             <p className="mt-2 text-body text-ink-secondary">
