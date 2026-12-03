@@ -5,7 +5,7 @@ import { BAND_COLOR } from '../benchmarks/bandColor.js';
 import { bandOf } from '../../data/benchmarks.js';
 import BOARD_ROWS from '../../data/readinessBoard.js';
 
-// A public table from the readiness board, so the certificate shows a real v11
+// A public table from the readiness board, so the certificate shows a real 0.13
 // result. The board keeps only the weakest check's figure, so that is the one shown.
 const TABLE = BOARD_ROWS.find((r) => r.key === 'diabetes_indicators');
 const BAND = bandOf(TABLE.score);
@@ -13,7 +13,8 @@ const BAND = bandOf(TABLE.score);
 // What each check counts, in the score preview's words.
 const CHECKS = [
   { name: 'Structure', counts: "Entries that don't fit the columns, or show garbled text" },
-  { name: 'Cell quality', counts: 'Empty, malformed and one-off values' },
+  { name: 'Cell quality', counts: 'Malformed and one-off values' },
+  { name: 'Completeness', counts: 'Blank cells, at their share' },
   { name: 'Duplicates', counts: 'Repeated entries' },
   { name: 'Labels', counts: 'Identical entries with different labels' },
 ];
