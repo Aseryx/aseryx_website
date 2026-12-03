@@ -44,7 +44,7 @@ export const HOME_COPY = {
   steps: STEPS,
   datasets: {
     title: 'What you can license',
-    lede: 'Tabular data, databases and text, each with a quality certificate. Footage, audio and 3D can show a profile now; certificates follow.',
+    lede: 'Tabular data and databases, each with a quality certificate. Text, footage, audio and 3D can show a profile now; certificates follow.',
   },
   benchmarks: {
     title: 'Scored the same way, every time',
@@ -55,7 +55,7 @@ export const HOME_COPY = {
     {
       question: 'Who is it for?',
       answer:
-        'Anyone who owns a dataset AI companies need. Certificates work today for companies, labs and founders with tabular data, databases or text; for makers, studios and robotics teams with footage, audio or 3D, certificates follow.',
+        'Anyone who owns a dataset AI companies need. Certificates work today for companies, labs and founders with tabular data or databases; for text, and for makers, studios and robotics teams with footage, audio or 3D, certificates follow.',
     },
     { question: 'What does it cost?', answer: 'Nothing to list. Aseryx keeps 20% of each license, only when a team pays.' },
     {
@@ -79,7 +79,7 @@ export const HOME_COPY = {
     {
       question: 'Can I list footage, audio or 3D?',
       answer:
-        'You can show a profile now. Certificates and full listings follow; they start with tabular data, databases and text.',
+        'You can show a profile now. Certificates and full listings follow; they start with tabular data and databases.',
     },
     { question: 'Is a team asking for my data?', answer: "If no team is asking for your kind of data yet, we’ll tell you." },
     {

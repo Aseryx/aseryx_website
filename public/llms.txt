@@ -22,7 +22,7 @@
 
 ## Who it is for
 
-- Anyone who owns a dataset AI companies need. Certificates work today for tabular data, databases and text; footage, audio and 3D can show a profile now, and certificates follow.
+- Anyone who owns a dataset AI companies need. Certificates work today for tabular data and databases; text, footage, audio and 3D can show a profile now, and certificates follow.
 - AI companies that need data for training and evaluation.
 
 ## Pages
