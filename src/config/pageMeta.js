@@ -33,11 +33,6 @@ export const PAGE_META = {
     description:
       'Datasets from the people and companies who own them. Each profile is approved by its owner and says whether it carries a quality certificate.',
   },
-  '/owners': {
-    title: titled('The owners behind the datasets'),
-    description:
-      'The people and companies who own the datasets on Aseryx, with every dataset each one lists. Each owner approves every line of their profile.',
-  },
   '/benchmarks': {
     title: titled('How we test the quality score'),
     description:
