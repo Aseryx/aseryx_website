@@ -1,6 +1,8 @@
 # No SPA soft-200 fallback. Unknown paths use dist/404.html (HTTP 404).
 # Live routes are prerendered to static HTML under dist/.
 
-# Old /providers links land on the owners page.
-/providers   /owners/   301
-/providers/  /owners/   301
+# Old /owners and /providers links land on the owners view of the datasets page.
+/owners      /datasets/#owners   301
+/owners/     /datasets/#owners   301
+/providers   /datasets/#owners   301
+/providers/  /datasets/#owners   301

@@ -8,7 +8,7 @@ import AseryxLogo from '../common/AseryxLogo.jsx';
 const COLUMNS = [
   {
     title: 'Product',
-    links: [PAGES.datasets, PAGES.owners, PAGES.benchmarks, PAGES.scorePreview, PAGES.buyers, CTA.listDataset],
+    links: [PAGES.datasets, PAGES.benchmarks, PAGES.scorePreview, PAGES.buyers, CTA.listDataset],
   },
   {
     title: 'Resources',

@@ -7,7 +7,7 @@ import { keepHyphenated } from '../../utils/keepHyphenated.jsx';
 /**
  * One owner's profile: their name and mark (their logo, or their initials), what
  * they list by type, and each listed dataset as a link to its profile with
- * whether it carries a quality certificate. The id lets /owners#<slug> open
+ * whether it carries a quality certificate. The id lets /datasets#<slug> open
  * at this card.
  */
 const OwnerCard = ({ owner }) => {

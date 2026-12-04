@@ -10,7 +10,7 @@ import { PAGES } from '../../config/pages.js';
 // and contact under one menu on large screens, listed flat in the phone menu.
 // Right: the two audience doors, AI companies as a link and owners as the one
 // filled button.
-const NAV_LINKS = [PAGES.datasets, PAGES.owners, PAGES.benchmarks, PAGES.scorePreview];
+const NAV_LINKS = [PAGES.datasets, PAGES.benchmarks, PAGES.scorePreview];
 const RESOURCES = [PAGES.blog, PAGES.contact];
 
 const BUYERS_LINK = PAGES.buyers;
