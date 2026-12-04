@@ -11,7 +11,7 @@ import PageClose from '../components/common/PageClose.jsx';
 import { BANDS, CHECKS, bandOf } from '../data/benchmarks.js';
 import BOARD_ROWS, { BOARD, BOARD_FIELDS, BOARD_MARKS, BOARD_PAIRS } from '../data/readinessBoard.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
-import { ATTACK_CASES, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
+import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
 import { NEW_TAB } from '../utils/links.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
@@ -616,6 +616,16 @@ const EVERY_TEST = [
     cells: HELDOUT9.marks[2].values,
   },
   {
+    label: 'Good and dirty pairs in order, on held-out set 8',
+    detail: 'The 66 real exports that could be rebuilt unchanged, in CSV, TSV, JSON and JSONL',
+    cells: HELDOUT8_PAIRS,
+  },
+  {
+    label: 'Good and dirty pairs in order, on held-out set 7',
+    detail: '10 known-good and 9 known-dirty files, with robustness files',
+    cells: HELDOUT7_PAIRS,
+  },
+  {
     label: 'Attack cases passed',
     detail: 'Files built to break the score; counted where a version reports what the case checks',
     cells: of(ATTACK_CASES.passed, ATTACK_CASES.judged),
@@ -954,7 +964,7 @@ const BenchmarksPage = () => {
         <SectionHeader
           id="unseen"
           title="On data it had never seen"
-          lede={`The strictest test comes first: how each version did on files picked after it was frozen and labelled before download. Set 9 tests ${FIRST_V} to ${LAST_TESTED}; sets 10 to 12 test ${LAST_TESTED}, 0.12 and ${LAST_V}. The sections after this show how well the score fits the files its rules were tuned on.`}
+          lede={`The strictest test comes first: how each version did on files picked after it was frozen and labelled before download. Set 9 tests ${FIRST_V} to ${LAST_TESTED}; sets 10 to 15 test ${LAST_TESTED}, 0.12 and ${LAST_V}. The sections after this show how well the score fits the files its rules were tuned on.`}
         />
         <ChartCard
           id="heldout9"
@@ -982,7 +992,7 @@ const BenchmarksPage = () => {
         </div>
         <ul className="mt-6">
           <li id="heldout10-12" className="max-w-3xl border-t border-border py-6">
-            <h3 className="text-heading-lg text-ink">Held-out sets 10 to 12</h3>
+            <h3 className="text-heading-lg text-ink">Held-out sets 10 to 15</h3>
             <p className="mt-2 text-body text-ink-secondary">
               Each registered and timestamped before download, then scored once by the versions it was made for.
               Good files ranked above dirty ones, with the difference and its 95% interval:
@@ -990,8 +1000,14 @@ const BenchmarksPage = () => {
             <ul className="mt-3 space-y-2 text-body text-ink-secondary">
               {HELDOUT_LATER.map((h) => (
                 <li key={h.set}>
-                  <span className="text-ink">Set {h.set}</span> ({h.good} good, {h.dirty} dirty): {h.base} {pct(h.pct[0])},{' '}
-                  {h.later} {pct(h.pct[1])}, difference {h.diff}.{h.note ? ` ${h.note}` : ''}{' '}
+                  {h.text ? (
+                    <>{h.text} </>
+                  ) : (
+                    <>
+                      <span className="text-ink">Set {h.set}</span> ({h.good} good, {h.dirty} dirty): {h.base} {pct(h.pct[0])},{' '}
+                      {h.later} {pct(h.pct[1])}, difference {h.diff}.{h.note ? ` ${h.note}` : ''}{' '}
+                    </>
+                  )}
                   <a className="underline underline-offset-2 hover:text-ink" href={`${RESEARCH}/tree/main/heldout${h.set}`} target="_blank" rel="noopener noreferrer">
                     Set {h.set} on GitHub
                   </a>
@@ -1155,7 +1171,7 @@ const BenchmarksPage = () => {
             shown={`${BOARD_VERSIONS.length} versions`}
             footer={`The attack cases grew with the versions: each was written after a break was found in an earlier version, and ${LAST_TESTED} was frozen on all ${
               ATTACK_CASES.judged[ATTACK_CASES.judged.length - 1]
-            }, so that row shows later versions closing breaks found earlier, not a contest on equal terms. 0.12 and ${LAST_V} score from the data alone and take no declarations, so the ${ATTACK_CASES.needDeclaration} cases that pass one are run without it. With about a hundred labelled files, the share of pairs in order on unseen files is uncertain by about 10 points either way for every version.`}
+            }, so that row shows later versions closing breaks found earlier, not a contest on equal terms. 0.11, 0.12 and ${LAST_V} ran the cases on the same inputs, with no declarations, so the ${ATTACK_CASES.failedByAll} cases that need one fail for all three. With about a hundred labelled files, the share of pairs in order on unseen files is uncertain by about 10 points either way for every version.`}
           >
             <VersionTable caption="Every version of the score on the same tests" rows={EVERY_TEST} />
           </ChartCard>
