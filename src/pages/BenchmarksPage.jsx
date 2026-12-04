@@ -108,7 +108,7 @@ const RUN = [
   },
   {
     label: 'On data it had never seen',
-    text: `Held-out sets 9 to 12, real exports picked after the versions they test were frozen and labelled before download: no version met all its marks on set 9, 0.12 matched ${LAST_TESTED} on set 10, and ${LAST_V} ranked good above dirty ahead of 0.12 on sets 11 and 12, within the margin (below).`,
+    text: `Held-out sets 9 to 15, real exports picked after the versions they test were frozen and labelled before download: no version met all its marks on set 9, 0.12 matched ${LAST_TESTED} on set 10, ${LAST_V} ranked good above dirty ahead of 0.12 on sets 11 and 12, within the margin, and on set 15 its score followed the errors added to good tables about twice as closely as 0.12 and ${LAST_TESTED}, on too few tables to decide (below).`,
   },
 ];
 
@@ -713,6 +713,11 @@ const HOW_WE_TEST = [
 
 // Dated results, newest first
 const RESULTS_LOG = [
+  {
+    date: 'Dec 4, 2026',
+    text: `${LAST_V} updated in the product: blank answers to questions a row was never asked are excused, rare values in small tables are allowed for, copies with one edited column count as duplicates, and labels such as <=50K and >50K stay apart. Held-out sets 13 to 15 published, none with enough files to decide; ${LAST_TESTED}, 0.12 and ${LAST_V} scored on sets 7 and 8 and on the attack cases with the same inputs.`,
+    links: [{ href: `${RESEARCH}/tree/main/heldout15`, label: 'Held-out set 15 on GitHub' }, { href: `${RESEARCH}/tree/main/v13-2`, label: 'The release on GitHub' }],
+  },
   {
     date: 'Dec 3, 2026',
     text: `Held-out set 12 registered and timestamped before download, then scored once by ${LAST_V} and 0.12, with every result published beside it.`,

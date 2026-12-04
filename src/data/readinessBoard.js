@@ -17,7 +17,7 @@
  * the dataset's page on its source, where the board has one. Each row's
  * score in every version of the score is in boardVersions.js, keyed by key.
  */
-export const BOARD = { version: '0.13', frozen: 'Dec 1, 2026' };
+export const BOARD = { version: '0.13', frozen: 'Dec 4, 2026' };
 
 /** Calibration on the 439-file corpus, as the board states it. */
 export const BOARD_MARKS = { good90: 76, good: 82, dirty70: 19, dirty: 65, goodAboveDirtyPct: 92.4, pairsInOrder: 15, pairs: 15 };
