@@ -130,13 +130,14 @@ export const DEFAULT_ANSWERS = {
 // - completeness costs blanks their share of the values and no more, taken at
 //   each range's midpoint (40% for over 30%);
 // - duplicates cost 2% at about 1% of entries (some), 30% at about 18% (many);
-// - label conflicts cost 5% at about 1% (sometimes), 25% at about 5% (often),
-//   and at most half, reached at 10%; a table with no label loses nothing.
+// - label conflicts cost 5% at about 1% (sometimes) and 13% at about 5%
+//   (often); the first conflicts cost the most, and the charge stops at half;
+//   a table with no label loses nothing.
 const STRUCTURE = { none: 1, some: 0.9, many: 0.5 };
 const CELL_QUALITY = { under1: 0.975, under5: 0.85, under15: 0.5, under30: 0, more: 0 };
 const COMPLETENESS = { under1: 0.995, under5: 0.97, under15: 0.9, under30: 0.775, more: 0.6 };
 const DUPLICATES = { none: 1, some: 0.98, many: 0.7 };
-const LABELS = { agree: 1, some: 0.95, many: 0.75, nolabel: 1 };
+const LABELS = { agree: 1, some: 0.95, many: 0.87, nolabel: 1 };
 
 const TONE = { pass: 'Looks fine', watch: 'Worth a look', fix: 'Fix first' };
 
