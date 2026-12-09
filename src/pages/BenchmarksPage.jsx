@@ -8,7 +8,7 @@ import Button from '../components/common/Button.jsx';
 import Card from '../components/common/Card.jsx';
 import CtaButton from '../components/common/CtaButton.jsx';
 import PageClose from '../components/common/PageClose.jsx';
-import { BANDS, CHECKS, bandOf } from '../data/benchmarks.js';
+import { BANDS, CHECKS, METHOD, bandOf } from '../data/benchmarks.js';
 import BOARD_ROWS, { BOARD, BOARD_FIELDS, BOARD_MARKS, BOARD_PAIRS } from '../data/readinessBoard.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
 import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
@@ -113,10 +113,10 @@ const RUN = [
 ];
 
 const CALIBRATION = [
-  { value: `${BOARD_MARKS.good90} of ${BOARD_MARKS.good}`, note: 'known-good corpus files score 90 or more' },
-  { value: `${BOARD_MARKS.dirty70} of ${BOARD_MARKS.dirty}`, note: 'known-dirty corpus files score under 70' },
-  { value: `${BOARD_MARKS.goodAboveDirtyPct}%`, note: 'of good and dirty pairs put the good file higher' },
-  { value: `${BOARD_MARKS.pairsInOrder} of ${BOARD_MARKS.pairs}`, note: 'clean and dirty twins put the clean copy higher or level' },
+  { value: `${METHOD.marks.good90} of ${METHOD.marks.good}`, note: 'known-good corpus files score 90 or more' },
+  { value: `${METHOD.marks.dirty70} of ${METHOD.marks.dirty}`, note: 'known-dirty corpus files score under 70' },
+  { value: `${METHOD.marks.goodAboveDirtyPct}%`, note: 'of good and dirty pairs put the good file higher' },
+  { value: `${METHOD.marks.pairsInOrder} of ${METHOD.marks.pairs}`, note: 'clean and dirty twins put the clean copy higher or level' },
 ];
 
 /** Values lead, names follow; absolutely placed by its chart. */
@@ -1269,7 +1269,7 @@ const BenchmarksPage = () => {
         <SectionHeader
           id="method-title"
           title="How the score works"
-          lede={`One formula scores every dataset: 100 times the product of ${CHECKS.length} checks, rounded down. Each check falls to zero at the share below, or as noted.`}
+          lede={`Appraisal ${METHOD.version}, in the product since ${METHOD.since}, scores every dataset with one formula: 100 times the product of ${CHECKS.length} checks, rounded down. Each check falls to zero at the share below, or as noted.`}
         />
         <ol className="grid gap-x-12 md:grid-cols-2">
           {CHECKS.map((c) => (
