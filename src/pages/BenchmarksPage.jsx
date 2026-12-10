@@ -12,10 +12,11 @@ import { BANDS, CHECKS, METHOD, bandOf } from '../data/benchmarks.js';
 import BOARD_ROWS, { BOARD, BOARD_FIELDS, BOARD_MARKS, BOARD_PAIRS } from '../data/readinessBoard.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
 import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
-import { DAMAGE_AGREEMENT, LAYER1, POINTS_LOST, RELEASE_PAGE, SEPARATION, SIGNAL_BANDS } from '../data/layerTests.js';
+import { DAMAGE_AGREEMENT, LAYER1, RELEASE_PAGE, SEPARATION, SIGNAL_BANDS, TRAINING_SETS } from '../data/layerTests.js';
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
 import AttackGrid from '../components/benchmarks/AttackGrid.jsx';
 import { MarkIntervals, SetLines, StabilityGrid } from '../components/benchmarks/HeldoutCharts.jsx';
+import { DamageChart } from '../components/benchmarks/SignalCharts.jsx';
 import VersionDots from '../components/benchmarks/VersionDots.jsx';
 import { NEW_TAB } from '../utils/links.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
@@ -221,8 +222,6 @@ const LAYERS = [
   },
 ];
 
-const LOST_MAX = Math.max(...POINTS_LOST.flatMap((m) => m.sets.map((d) => m.clean - d.accuracy)));
-const points = (n) => n.toFixed(1);
 
 /** One test group's result for the version live now: a short note, its figures, and the detail behind an expander. */
 const ResultCard = ({ id, title, tag, note, children, more, moreLabel, className = '' }) => (
@@ -1199,6 +1198,28 @@ const BenchmarksPage = () => {
           title="Layer 2: signal"
           lede="What can a model learn from the table? Readings taken inside an attested enclave, beside the score."
         />
+        <div className="mb-6">
+          <ChartCard
+            id="signal-points-lost"
+            title="What damage costs a model, and what label signal sees"
+            note="Language models fine-tuned on the same 29 tables, clean and damaged. Above, mean accuracy; below, the training set's mean label signal, on the same axis of rows damaged."
+            legend={
+              <>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.serious.bg}`} />}>Accuracy, wrong labels</Key>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal, wrong labels</Key>
+                <Key swatch={<span className="h-2.5 w-2.5 rounded-[2px] border-[1.75px] border-ink-secondary" />}>Blank cells, another damage</Key>
+                <Key swatch={<span className="h-2.5 w-2.5 rotate-45 border-[1.75px] border-ink-secondary" />}>Duplicated rows, another damage</Key>
+              </>
+            }
+            footer="From the 0.14 confirmation, B9 (8 December 2026): mean row accuracy on each set, and the sets appraised by 0.14. Wrong labels at 30% ran on two seeds, every other set on one, so there are no intervals. Blank cells and duplicated rows are other damages at 30%, drawn beside the wrong-label line, not on it. More damage types and rates are pending the training study."
+          >
+            <div className="grid gap-8 md:grid-cols-2 [&>*]:min-w-0">
+              {TRAINING_SETS.map((m) => (
+                <DamageChart key={m.model} model={m.model} sets={m.sets} />
+              ))}
+            </div>
+          </ChartCard>
+        </div>
         <div className="grid gap-6 lg:grid-cols-2">
           <ResultCard
             className="lg:row-span-2"
@@ -1227,39 +1248,6 @@ const BenchmarksPage = () => {
             ))}
           </ResultCard>
 
-          <ResultCard
-            id="signal-points-lost"
-            title="Points lost by damage type"
-            note="Accuracy of language models fine-tuned on 29 tables, against the same tables clean."
-            moreLabel="Runs and limits"
-            more={
-              <p>
-                From the 0.14 confirmation (8 December 2026): mean row accuracy on each set. Wrong labels at 30% ran on two seeds,
-                every other set on one, so there are no intervals. More damage types and rates are pending the training study.
-              </p>
-            }
-          >
-            {POINTS_LOST.map((m) => (
-              <div key={m.model} className="space-y-2">
-                <p className="text-body-sm font-medium text-ink">
-                  {m.model} <span className="font-normal text-ink-muted">clean {points(m.clean)}</span>
-                </p>
-                {m.sets.map((d) => (
-                  <Meter
-                    key={d.damage}
-                    label={d.damage}
-                    value={m.clean - d.accuracy}
-                    of={LOST_MAX}
-                    text={`${points(m.clean - d.accuracy)} lost`}
-                    color="dirty"
-                  />
-                ))}
-              </div>
-            ))}
-            <p className="rounded-lg border border-dashed border-border px-3 py-2 text-body-sm text-ink-muted">
-              More damage types pending the training study.
-            </p>
-          </ResultCard>
 
           <ResultCard
             id="signal-separation"
