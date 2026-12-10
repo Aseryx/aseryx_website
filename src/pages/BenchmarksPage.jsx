@@ -805,7 +805,7 @@ const RESULTS_LOG = [
   },
   {
     date: 'Dec 4, 2026',
-    text: `${HELD_V} updated in the product: blank answers to questions a row was never asked are excused, rare values in small tables are allowed for, copies with one edited column count as duplicates, and labels such as <=50K and >50K stay apart. Held-out sets 13 to 15 published, none with enough files to decide; ${LAST_TESTED}, 0.12 and ${HELD_V} scored on sets 7 and 8 and on the attack cases with the same inputs.`,
+    text: `${HELD_V} updated in the product. Blank answers to questions a row was never asked are excused. Rare values in small tables are allowed for. Copies with one edited column count as duplicates. Labels such as <=50K and >50K stay apart. Held-out sets 13 to 15 are published; none had enough files to decide. ${LAST_TESTED}, 0.12 and ${HELD_V} were scored with the same inputs on sets 7 and 8 and on the attack cases.`,
     links: [{ href: `${RESEARCH}/tree/main/heldout15`, label: 'Held-out set 15 on GitHub' }, { href: `${RESEARCH}/tree/main/v13-2`, label: 'The release on GitHub' }],
   },
   {
