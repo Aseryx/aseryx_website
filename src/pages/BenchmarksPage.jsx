@@ -218,7 +218,7 @@ const LAYERS = [
       ['Trust', 'Measured inside an attested enclave; it never changes the score'],
     ],
     figures: [
-      { value: String(RANK_9B.signal), note: `label signal's rank agreement with the 9B model; the score's is ${RANK_9B.score}` },
+      { value: String(RANK_9B.signal), note: 'how closely label signal ranks the 9B model\'s training sets as the model does (1 is the same order)' },
       { value: (CLEAN_17.accuracy - WRONG_30.accuracy).toFixed(2), note: 'points of accuracy the 1.7B model lost at 30% wrong labels' },
       { value: `${SEPARATION.planted.flagged} of ${SEPARATION.planted.of}`, note: 'planted copies of the label caught' },
     ],
@@ -1363,7 +1363,7 @@ const BenchmarksPage = () => {
           <ChartCard
             id="signal-rank"
             title="Which reading ranks the training sets as the model does"
-            note="Rank agreement with the model's accuracy over its five training sets, from 0 (none) to 1 (the same order)."
+            note="Ranks whole training sets, with the damages mixed: how closely each reading orders a model's five sets as its accuracy does, from 0 (no relation) to 1 (the same order). The score ranks the 9B's blank and duplicated sets lowest, though the model learns more from them than from 30% wrong labels."
             legend={
               <>
                 <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Score</Key>
@@ -1378,7 +1378,7 @@ const BenchmarksPage = () => {
           <ChartCard
             id="signal-harm"
             title="Label signal and the score against training harm"
-            note="Copies of real tables damaged on purpose, and a tree model trained on each: how often a reading orders two copies as the model's accuracy does."
+            note="Compares two copies of one table with one kind of damage: how often a reading orders the pair as a tree model trained on each copy does; 50% is chance. Within one damage the score orders pairs more often than label signal."
             legend={
               <>
                 <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Score</Key>
