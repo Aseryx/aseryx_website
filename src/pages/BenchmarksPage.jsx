@@ -12,7 +12,7 @@ import { BANDS, CHECKS, METHOD, bandOf } from '../data/benchmarks.js';
 import BOARD_ROWS, { BOARD, BOARD_FIELDS, BOARD_MARKS, BOARD_PAIRS } from '../data/readinessBoard.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
 import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
-import { LAYER1, RELEASE_PAGE } from '../data/layerTests.js';
+import { DAMAGE_AGREEMENT, LAYER1, POINTS_LOST, RELEASE_PAGE, SEPARATION, SIGNAL_BANDS } from '../data/layerTests.js';
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
 import { NEW_TAB } from '../utils/links.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
@@ -198,21 +198,25 @@ const ChartCard = ({ id, title, note, shown, legend, footer, children }) => (
 const GROUP_COLOR = { good: BAND_COLOR.ready.bg, dirty: BAND_COLOR.serious.bg, neutral: 'bg-ink-secondary' };
 
 /** A share as a bar filled to value of total, in the colour of the files it counts. */
-const Meter = ({ label, value, of, text, color = 'good' }) => (
+const Meter = ({ label, value, of, text, color = 'good', mark }) => (
   <div>
     <div className="flex items-baseline justify-between gap-4 text-body-sm">
       <span className="text-ink-secondary">{label}</span>
       <span className="shrink-0 font-medium tabular-nums text-ink">{text ?? `${value} of ${of}`}</span>
     </div>
-    <div className="mt-1.5 h-2 rounded-full bg-secondary" aria-hidden="true">
+    <div className="relative mt-1.5 h-2 rounded-full bg-secondary" aria-hidden="true">
       <div className={`h-2 rounded-full ${GROUP_COLOR[color]}`} style={{ width: `${(value / of) * 100}%` }} />
+      {mark != null && <span className="absolute -inset-y-1 w-px bg-ink-muted" style={{ left: `${mark}%` }} />}
     </div>
   </div>
 );
 
+const LOST_MAX = Math.max(...POINTS_LOST.flatMap((m) => m.sets.map((d) => m.clean - d.accuracy)));
+const points = (n) => n.toFixed(1);
+
 /** One test group's result for the version live now: a short note, its figures, and the detail behind an expander. */
-const ResultCard = ({ id, title, tag, note, children, more, moreLabel }) => (
-  <Card as="figure" aria-labelledby={id} className="flex flex-col p-5 md:p-6">
+const ResultCard = ({ id, title, tag, note, children, more, moreLabel, className = '' }) => (
+  <Card as="figure" aria-labelledby={id} className={`flex flex-col p-5 md:p-6 ${className}`}>
     <figcaption className="flex items-start justify-between gap-4">
       <span>
         <h3 id={id} className="text-heading-lg text-ink">
@@ -1105,6 +1109,95 @@ const BenchmarksPage = () => {
           </a>{' '}
           has every figure and how it was measured.
         </p>
+      </Section>
+
+      <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="signal">
+        <SectionHeader
+          id="signal"
+          title="Layer 2: signal"
+          lede="What can a model learn from the table? Readings taken inside an attested enclave, beside the score."
+        />
+        <div className="grid gap-6 lg:grid-cols-2">
+          <ResultCard
+            className="lg:row-span-2"
+            id="signal-harm"
+            title="Label signal against training harm"
+            note="Copies of real tables damaged on purpose, and a model trained on each. How often a reading orders two copies as the model's accuracy does; the line marks chance."
+            moreLabel="How to read it"
+            more={
+              <p>
+                Label signal is how well the other columns predict the label. Strong at {fmt(SIGNAL_BANDS.strong)} ppm or more,
+                moderate at {fmt(SIGNAL_BANDS.moderate)}. The tree model, risk arm; the linear model and every reading are in the
+                release record. Duplicated rows give label signal nothing to order.
+              </p>
+            }
+          >
+            {DAMAGE_AGREEMENT.map((d) => (
+              <div key={d.damage} className="space-y-2">
+                <p className="text-body-sm font-medium text-ink">{d.damage}</p>
+                {d.signal != null ? (
+                  <Meter label="Label signal" value={d.signal} of={100} text={pct(d.signal)} mark={50} />
+                ) : (
+                  <p className="text-body-sm text-ink-muted">Label signal: no pairs to order</p>
+                )}
+                <Meter label="Score" value={d.score} of={100} text={pct(d.score)} color="neutral" mark={50} />
+              </div>
+            ))}
+          </ResultCard>
+
+          <ResultCard
+            id="signal-points-lost"
+            title="Points lost by damage type"
+            note="Accuracy of language models fine-tuned on 29 tables, against the same tables clean."
+            moreLabel="Runs and limits"
+            more={
+              <p>
+                From the 0.14 confirmation (8 December 2026): mean row accuracy on each set. Wrong labels at 30% ran on two seeds,
+                every other set on one, so there are no intervals. More damage types and rates are pending the training study.
+              </p>
+            }
+          >
+            {POINTS_LOST.map((m) => (
+              <div key={m.model} className="space-y-2">
+                <p className="text-body-sm font-medium text-ink">
+                  {m.model} <span className="font-normal text-ink-muted">clean {points(m.clean)}</span>
+                </p>
+                {m.sets.map((d) => (
+                  <Meter
+                    key={d.damage}
+                    label={d.damage}
+                    value={m.clean - d.accuracy}
+                    of={LOST_MAX}
+                    text={`${points(m.clean - d.accuracy)} lost`}
+                    color="dirty"
+                  />
+                ))}
+              </div>
+            ))}
+            <p className="rounded-lg border border-dashed border-border px-3 py-2 text-body-sm text-ink-muted">
+              More damage types pending the training study.
+            </p>
+          </ResultCard>
+
+          <ResultCard
+            id="signal-separation"
+            title="Separation flag"
+            note="Raised when one column alone separates the label almost perfectly, which is how a copy of the label shows up."
+            moreLabel="What was tested"
+            more={
+              <p>
+                A copy of the label was planted as a number column and as a text column in {SEPARATION.planted.of} tables; the flag
+                missed three whose smallest class has one row. The same tables clean, {fmt(SEPARATION.realFiles.of)} real files
+                and both sides of {SEPARATION.pairSides.of / 2} CleanML pairs show how often it fires without a copy.
+              </p>
+            }
+          >
+            <Meter label="Planted copy of the label found" value={SEPARATION.planted.flagged} of={SEPARATION.planted.of} />
+            <Meter label="Clean tables flagged" value={SEPARATION.clean.flagged} of={SEPARATION.clean.of} color="dirty" />
+            <Meter label="Real files flagged" value={SEPARATION.realFiles.flagged} of={SEPARATION.realFiles.of} color="neutral" />
+            <Meter label="CleanML table sides flagged" value={SEPARATION.pairSides.flagged} of={SEPARATION.pairSides.of} color="dirty" />
+          </ResultCard>
+        </div>
       </Section>
 
       <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="unseen">
