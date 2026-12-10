@@ -1,9 +1,9 @@
 /** Score bands, highest first. */
 export const BANDS = [
-  { id: 'ready', label: 'Ready', min: 90 },
+  { id: 'ready', label: 'Ready to use', min: 90 },
   { id: 'usable', label: 'Usable', min: 70 },
-  { id: 'cleaning', label: 'Needs cleaning', min: 50 },
-  { id: 'serious', label: 'Serious', min: 0 },
+  { id: 'cleaning', label: 'Cleaning needed', min: 50 },
+  { id: 'serious', label: 'Serious problems', min: 0 },
 ];
 
 export const bandOf = (score) => (score == null ? null : BANDS.find((b) => score >= b.min));
