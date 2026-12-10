@@ -15,6 +15,7 @@ import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT
 import { DAMAGE_AGREEMENT, LAYER1, POINTS_LOST, RELEASE_PAGE, SEPARATION, SIGNAL_BANDS } from '../data/layerTests.js';
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
 import AttackGrid from '../components/benchmarks/AttackGrid.jsx';
+import { MarkIntervals, SetLines, StabilityGrid } from '../components/benchmarks/HeldoutCharts.jsx';
 import VersionDots from '../components/benchmarks/VersionDots.jsx';
 import { NEW_TAB } from '../utils/links.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
@@ -712,6 +713,15 @@ const HELDOUT9_INTERVAL_ROWS = HELDOUT9.intervals.map((m) => ({
   )),
 }));
 
+/** Set 9's four marks as shares with intervals, 0.14 joining the pairs mark as a development reading without an interval. */
+const share = (needed) => (needed.endsWith('%') ? parseFloat(needed) : (100 * Number(needed.split(' of ')[0])) / Number(needed.split(' of ')[1]));
+const SET9_MARKS = HELDOUT9.intervals.map((m, i) => ({
+  mark: m.mark,
+  need: share(HELDOUT9.marks[i].needed),
+  values: [...m.values, i === 2 ? [LAYER1.heldout.set9GoodAboveDirtyPct] : null],
+}));
+const SET9_SEEN = ['0.12', '0.13', LAST_V];
+
 const SET9_FILES = HELDOUT9.good + HELDOUT9.dirty + HELDOUT9.usable + HELDOUT9.twins + HELDOUT9.checks;
 
 const RESEARCH = 'https://github.com/Aseryx/aseryx_research';
@@ -1139,29 +1149,41 @@ const BenchmarksPage = () => {
             />
           </ChartCard>
         </div>
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <ResultCard
+        <div className="mt-6">
+          <ChartCard
             id="heldout-0-14"
             title="Held-out sets"
-            tag="Unseen"
-            note={`No held-out set has scored ${LAST_V} yet. These sets were seen while it was built, so they show fit.`}
-            moreLabel="Earlier versions"
-            more={
-              <p>
-                Sets 7 to 15 tested earlier versions on files picked after each was frozen.{' '}
-                <a className="underline underline-offset-2 hover:text-ink" href="#past-versions">
-                  Past versions
-                </a>{' '}
-                has every result.
-              </p>
+            note={`Files picked after a version was frozen and labelled before download. No held-out set has scored ${LAST_V} yet: its points here are development readings on sets it was built after.`}
+            legend={
+              <>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Frozen before the set</Key>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full border-[1.75px] ${BAND_COLOR.ready.border}`} />}>Built after it was seen</Key>
+                <Key swatch={<span className="h-3 w-0.5 bg-ink-muted" />}>95% interval</Key>
+              </>
             }
+            footer={`Set 9: ${HELDOUT9.good} known-good and ${HELDOUT9.dirty} known-dirty files, ${HELDOUT9.twins} copies with errors added and ${HELDOUT9.checks} automatic-check cases; intervals from 10,000 resamples of the datasets. Sets 7 and 8: good and dirty pairs in order on 28 files and on the 66 set 8 files that could be rebuilt unchanged. Samples: ${STABILITY.draws} draws of 100 to 10,000 rows from five datasets, held when in the full file's band and within 5 points. Every result, and sets 10 to 15, is in the past versions below.`}
           >
-            <Meter label="Set 9, good above dirty" value={LAYER1.heldout.set9GoodAboveDirtyPct} of={100} text={pct(LAYER1.heldout.set9GoodAboveDirtyPct)} color="neutral" />
-            <Meter label="Set 7, good above dirty" value={LAYER1.heldout.set7GoodAboveDirtyPct} of={100} text={pct(LAYER1.heldout.set7GoodAboveDirtyPct)} color="neutral" />
-            <Meter label="Samples that keep their file&rsquo;s score" value={LAYER1.heldout.stabilityHeld} of={LAYER1.heldout.stabilityDraws} />
-          </ResultCard>
-
-
+            <MarkIntervals marks={SET9_MARKS} versions={BOARD_VERSIONS.map((v) => v.version)} seen={SET9_SEEN} />
+            <div className="mt-8 grid gap-8 border-t border-border pt-6 md:grid-cols-2 [&>*]:min-w-0">
+              <figure>
+                <figcaption className="text-body-sm font-medium text-ink">Sets 7 and 8: good and dirty pairs in order</figcaption>
+                <SetLines
+                  versions={BOARD_VERSIONS.map((v) => v.version)}
+                  seen={SET9_SEEN}
+                  series={[
+                    { label: 'Set 7', values: [...HELDOUT7_PAIRS.map(parseFloat), LAYER1.heldout.set7GoodAboveDirtyPct] },
+                    { label: 'Set 8', values: HELDOUT8_PAIRS.map(parseFloat) },
+                  ]}
+                />
+              </figure>
+              <StabilityGrid
+                held={LAYER1.heldout.stabilityHeld}
+                draws={LAYER1.heldout.stabilityDraws}
+                version={LAST_V}
+                earlier={STABILITY.held.map((held, i) => ({ version: BOARD_VERSIONS[i].version, held }))}
+              />
+            </div>
+          </ChartCard>
         </div>
         <p className="mt-4 text-body-sm text-ink-muted">
           <a className="underline underline-offset-2 hover:text-ink" href={RELEASE_PAGE} {...NEW_TAB}>
