@@ -14,6 +14,7 @@ import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
 import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
 import { DAMAGE_AGREEMENT, LAYER1, POINTS_LOST, RELEASE_PAGE, SEPARATION, SIGNAL_BANDS } from '../data/layerTests.js';
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
+import AttackGrid from '../components/benchmarks/AttackGrid.jsx';
 import VersionDots from '../components/benchmarks/VersionDots.jsx';
 import { NEW_TAB } from '../utils/links.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
@@ -1116,6 +1117,28 @@ const BenchmarksPage = () => {
             <PairsChart />
           </ChartCard>
         </div>
+        <div className="mt-6">
+          <ChartCard
+            id="attacks-0-14"
+            title="Attack cases"
+            note={`Files built to raise a score they should not get; each break found becomes a case. ${LAST_V} on its suite, and earlier versions on the cases they ran.`}
+            legend={
+              <>
+                <Key swatch={<span className={`h-3 w-3 rounded-[3px] ${BAND_COLOR.ready.bg}`} />}>Held</Key>
+                <Key swatch={<span className={`h-3 w-3 rounded-[3px] border-[1.75px] ${BAND_COLOR.serious.border}`} />}>Missed</Key>
+              </>
+            }
+            footer={`Property cases must hold for a version to ship: ${LAST_V} holds all ${LAYER1.attacks.propertyOf}, against ${LAYER1.attacks.before} for 0.13. The one design case missed is a label column chosen by name or position. The earlier columns are the ${ATTACK_CASES.judged[ATTACK_CASES.judged.length - 1]} must-pass cases written up to 0.11, counted where a version reports what the case checks; each case was written after a break was found in an earlier version, so later versions closing them is not a contest on equal terms.`}
+          >
+            <AttackGrid
+              property={LAYER1.attacks.property}
+              propertyOf={LAYER1.attacks.propertyOf}
+              design={LAYER1.attacks.design}
+              designOf={LAYER1.attacks.designOf}
+              earlier={ATTACK_CASES.passed.map((passed, i) => ({ version: BOARD_VERSIONS[i].version, passed, judged: ATTACK_CASES.judged[i] }))}
+            />
+          </ChartCard>
+        </div>
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <ResultCard
             id="heldout-0-14"
@@ -1138,22 +1161,6 @@ const BenchmarksPage = () => {
             <Meter label="Samples that keep their file&rsquo;s score" value={LAYER1.heldout.stabilityHeld} of={LAYER1.heldout.stabilityDraws} />
           </ResultCard>
 
-          <ResultCard
-            id="attacks-0-14"
-            title="Attack cases"
-            note="Files built to raise a score they should not get. Each break found becomes a case."
-            moreLabel="What the cases are"
-            more={
-              <p>
-                Property cases must hold for a version to ship; {LAST_V} holds all {LAYER1.attacks.propertyOf}, against{' '}
-                {LAYER1.attacks.before} for 0.13. Design cases check the score charges what it should; the one miss is a label
-                column chosen by name or position.
-              </p>
-            }
-          >
-            <Meter label="Property cases held" value={LAYER1.attacks.property} of={LAYER1.attacks.propertyOf} />
-            <Meter label="Design cases found" value={LAYER1.attacks.design} of={LAYER1.attacks.designOf} />
-          </ResultCard>
 
         </div>
         <p className="mt-4 text-body-sm text-ink-muted">
