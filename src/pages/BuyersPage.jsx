@@ -136,7 +136,7 @@ const BuyersPage = () => {
           </div>
           <div className="lg:col-span-7">
             <CertificateMoment />
-            <p className="mt-3 text-body-sm text-ink-muted">A public table from our benchmark, scored by 0.13.</p>
+            <p className="mt-3 text-body-sm text-ink-muted">A public table from our benchmark, scored by 0.14.</p>
           </div>
         </div>
       </Section>
