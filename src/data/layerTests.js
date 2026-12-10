@@ -11,7 +11,8 @@
  *   does; 50% is chance. Duplicated rows give label signal no pairs.
  * - TRAINING_SETS and RANK_AGREEMENT: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14-confirmation.md,
  *   B9: language models fine-tuned on the same 29 tables, clean and damaged, and the same sets appraised by 0.14.
- *   Wrong labels at 30% ran on two seeds, every other set on one; five sets per model; there are no intervals.
+ *   The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds (3407, 3408), the other
+ *   sets on one (formula/tabular/prototypes/0.14-confirmation/b9-readings.json); five sets per model; no intervals.
  * - SEPARATION: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14l-2-text-codes.md, the build 0.14 ships
  *   (the release equals it on every output, release-compare above).
  */
