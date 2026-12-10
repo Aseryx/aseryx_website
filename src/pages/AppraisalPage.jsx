@@ -69,7 +69,7 @@ const ChoiceGroup = ({ question, value, onChange }) => (
 const headlineFor = (result) => {
   if (result.state === 'unscored') return 'Lists with a full profile';
   if (result.state === 'insufficient') return 'Too few records to score';
-  return `Likely ${result.band.label.toLowerCase()}`;
+  return `Likely: ${result.band.label}`;
 };
 
 const AppraisalPage = () => {

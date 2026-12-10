@@ -55,7 +55,7 @@ const STATE = {
 
 const BAND_SPANS = BANDS.map((b, i) => ({ ...b, max: i === 0 ? 100 : BANDS[i - 1].min }));
 const bandRange = (b) => (b.max === 100 ? `${b.min} and up` : b.min === 0 ? `under ${b.max}` : `${b.min} to ${b.max - 1}`);
-const bandCount = (b) => `${b.n} ${b.id === 'cleaning' && b.n !== 1 ? 'need cleaning' : b.label.toLowerCase()}`;
+const bandCount = (b) => `${b.n} ${b.label.toLowerCase()}`;
 const bandsOf = (rows) => BANDS.map((b) => ({ ...b, n: rows.filter((r) => bandOf(r.score).id === b.id).length }));
 
 // Every dataset the board shows a score for, with its score in each version, and those labelled before scoring
