@@ -227,7 +227,17 @@ export const SeparationMatrix = ({ planted, clean, realFiles, pairSides }) => (
         count={realFiles.flagged}
         of={realFiles.of}
         text="files in the census: flagged"
-        cells={<Cells n={realFiles.of} filled={realFiles.flagged} className="bg-ink-secondary" size="h-1.5 w-1.5" />}
+        cells={
+          <>
+            {/* On narrow screens a single bar stands in for the grid of every file. */}
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-border sm:hidden" aria-hidden="true">
+              <div className="h-full bg-ink-secondary" style={{ width: `${(realFiles.flagged / realFiles.of) * 100}%` }} />
+            </div>
+            <div className="hidden sm:block">
+              <Cells n={realFiles.of} filled={realFiles.flagged} className="bg-ink-secondary" size="h-1.5 w-1.5" />
+            </div>
+          </>
+        }
       />
       <Cell count={pairSides.flagged} of={pairSides.of} text="CleanML table sides: flagged" cells={<Cells n={pairSides.of} filled={pairSides.flagged} className={CORAL.bg} />} />
     </div>
