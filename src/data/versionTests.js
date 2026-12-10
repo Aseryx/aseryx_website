@@ -126,9 +126,10 @@ export const ATTACK_CASES = { passed: [13, 13, 18, 30, 41, 54, 54, 54], judged: 
 export const STABILITY = { held: [38, 220, 200, 198, 194, 224, 224, 225], draws: 240, at1000: { held: [8, 50, 50, 48, 49, 50, 50, 49], draws: 50 } };
 
 /**
- * v11's proofs on the corpus and the golden files: every file proved and
- * verified with every public output equal to the engine's, times in
- * milliseconds (aseryx_benchmarks benchmarks/reports/proofs/corpus-v11.0.json
- * and goldens-v11.0.json).
+ * 0.14's proofs on the corpus and the golden files, on circuit
+ * tabular_appraisal_r9: every file proved and verified with every public
+ * output equal to the engine's, times in milliseconds on the corpus
+ * (aseryx_benchmarks benchmarks/reports/proofs/corpus-0.14.0.json and
+ * goldens-0.14.0.json).
  */
-export const PROOFS = { files: 439, goldens: 16, proveMsMedian: 242, proveMsMax: 389, verifyMsMedian: 10 };
+export const PROOFS = { files: 439, goldens: 16, proveMsMedian: 203, proveMsMax: 505, verifyMsMedian: 10 };
