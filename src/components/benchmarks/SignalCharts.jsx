@@ -77,9 +77,9 @@ export const DamageChart = ({ model, sets }) => {
           </g>
         ))}
         <text x={P.l} y={bot.t - 8} fontSize="11" className="fill-ink-muted">
-          Mean label signal, thousand ppm
+          Mean label signal (AUC)
         </text>
-        <Grid W={W} l={P.l} r={P.r} y={ys} ticks={[500000, 700000, 900000]} label={(t) => t / 1000} />
+        <Grid W={W} l={P.l} r={P.r} y={ys} ticks={[500000, 700000, 900000]} label={(t) => (t / 1e6).toFixed(1)} />
         <polyline points={line.map((s) => `${x(s.rate)},${ys(s.signal)}`).join(' ')} fill="none" strokeWidth="2" className={TEAL.stroke} />
         {sets.map((s) => (
           <Mark

@@ -204,7 +204,7 @@ const LAYERS = [
       { value: `${METHOD.marks.good90} of ${METHOD.marks.good}`, note: 'known-good files at 90 or more' },
       { value: pct(METHOD.marks.goodAboveDirtyPct), note: 'good above dirty, every pair' },
       { value: `${LAYER1.attacks.property} of ${LAYER1.attacks.propertyOf}`, note: 'property attack cases held' },
-      { value: `${LAYER1.heldout.stabilityHeld} of ${LAYER1.heldout.stabilityDraws}`, note: "samples keep their file's score" },
+      { value: `${LAYER1.heldout.stabilityHeld} of ${LAYER1.heldout.stabilityDraws}`, note: "row samples keep their full file's band and score" },
     ],
   },
   {
@@ -1350,7 +1350,7 @@ const BenchmarksPage = () => {
                 <Key swatch={<span className="h-2.5 w-2.5 rotate-45 border-[1.75px] border-ink-secondary" />}>Duplicated rows, another damage</Key>
               </>
             }
-            footer="From the 0.14 confirmation, B9 (8 December 2026): mean row accuracy on each set, and the sets appraised by 0.14. The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds, the other sets on one, so there are no intervals. Blank cells and duplicated rows are other damages, each at 30% of rows, drawn at 30% and not joined to the wrong-label line. Label signal falls as wrong labels rise, with one swap: the 1.7B's 80% set reads above its 60% set (619 against 547). The run report records the swap without a cause. More damage types and rates are pending the training study."
+            footer="From the 0.14 confirmation, B9 (8 December 2026): mean row accuracy on each set, and the sets appraised by 0.14. The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds, the other sets on one, so there are no intervals. Blank cells and duplicated rows are other damages, each at 30% of rows, drawn at 30% and not joined to the wrong-label line. Label signal falls as wrong labels rise, with one swap: the 1.7B's 80% set reads above its 60% set (0.619 against 0.547). The run report records the swap without a cause. More damage types and rates are pending the training study."
           >
             <div className="grid gap-8 md:grid-cols-2 [&>*]:min-w-0">
               {TRAINING_SETS.map((m) => (
@@ -1385,9 +1385,7 @@ const BenchmarksPage = () => {
                 <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal</Key>
               </>
             }
-            footer={`Label signal is how well the other columns predict the label: strong at ${fmt(SIGNAL_BANDS.strong)} ppm or more, moderate at ${fmt(
-              SIGNAL_BANDS.moderate
-            )}. The tree model, risk arm, from the ${LAST_V} release record, which has the linear model and every reading. Duplicated rows give label signal nothing to order.`}
+            footer={`Label signal is how well the other columns predict the label, as an AUC: strong at ${(SIGNAL_BANDS.strong / 1e6).toFixed(2)} or more, moderate at ${(SIGNAL_BANDS.moderate / 1e6).toFixed(2)}. The tree model, risk arm, from the ${LAST_V} release record, which has the linear model and every reading. Duplicated rows give label signal nothing to order.`}
           >
             <AgreementDots rows={DAMAGE_AGREEMENT} />
           </ChartCard>

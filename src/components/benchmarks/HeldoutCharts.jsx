@@ -102,14 +102,14 @@ export const SetLines = ({ series, versions, seen }) => {
   );
 };
 
-/** One cell per sample draw: filled when it keeps its full file's band and score within 5 points. */
+/** One cell per row sample: filled when it keeps its full file's band and a score within 5 points. */
 export const StabilityGrid = ({ held, draws, version, earlier }) => (
   <div>
     <p className="text-body-sm text-ink-secondary">
       <span className="text-heading-lg font-semibold tabular-nums text-ink">
         {held} of {draws}
       </span>{' '}
-      samples keep their file&rsquo;s score under {version}
+      row samples of 100 to 10,000 rows keep their full file&rsquo;s band and score, within 5 points, under {version}
     </p>
     <ul className="mt-3 grid grid-cols-[repeat(30,minmax(0,1fr))] gap-[2px]" aria-hidden="true">
       {Array.from({ length: draws }, (_, i) => (
@@ -117,7 +117,7 @@ export const StabilityGrid = ({ held, draws, version, earlier }) => (
       ))}
     </ul>
     <p className="mt-3 text-body-sm tabular-nums text-ink-muted">
-      Earlier: {earlier.map((e) => `${e.version} ${e.held}`).join(', ')}
+      The same {draws} samples on earlier versions: {earlier.map((e) => `${e.version} kept ${e.held}`).join(', ')}
     </p>
   </div>
 );
