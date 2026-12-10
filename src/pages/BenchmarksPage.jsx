@@ -1420,16 +1420,11 @@ const BenchmarksPage = () => {
       </Section>
 
       <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="next">
-        <SectionHeader id="next" title="What comes next" />
-        <ul className="max-w-3xl">
-          <li className="border-t border-border py-6">
-            <h3 className="text-heading-lg text-ink">Benchmark the market</h3>
-            <p className="mt-2 text-body text-ink-secondary">
-              How industries and sources compare on clean, ready data. It needs a fair sample first: the same rule for
-              every industry and source, set before any scoring, so no ranking reflects how we picked the files.
-            </p>
-          </li>
-        </ul>
+        <SectionHeader
+          id="next"
+          title="What comes next"
+          lede="Benchmark the market: how industries and sources compare on clean, ready data. It needs a fair sample first, the same rule for every industry and source, set before any scoring, so no ranking reflects how we picked the files."
+        />
       </Section>
 
       <Section spacing="none" id="how-we-test" className="pb-16 md:pb-24" aria-labelledby="how-we-test-title">
