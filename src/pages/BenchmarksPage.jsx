@@ -732,10 +732,12 @@ const HELDOUT9_INTERVAL_ROWS = HELDOUT9.intervals.map((m) => ({
 
 /** Set 9's four marks as shares with intervals, 0.14 joining the pairs mark as a development reading without an interval. */
 const share = (needed) => (needed.endsWith('%') ? parseFloat(needed) : (100 * Number(needed.split(' of ')[0])) / Number(needed.split(' of ')[1]));
+// 0.14 read set 9 in development, after the set was seen, and is level with 0.13 on every mark
+// (aseryx_benchmarks benchmarks/reports/runs/2026-12-10-0.14-release-compare.md); it has a share and no interval.
 const SET9_MARKS = HELDOUT9.intervals.map((m, i) => ({
   mark: m.mark,
   need: share(HELDOUT9.marks[i].needed),
-  values: [...m.values, i === 2 ? [LAYER1.heldout.set9GoodAboveDirtyPct] : null],
+  values: [...m.values, [m.values[m.values.length - 1][0]]],
 }));
 const SET9_SEEN = ['0.12', '0.13', LAST_V];
 
@@ -798,7 +800,7 @@ const HOW_WE_TEST = [
 const RESULTS_LOG = [
   {
     date: 'Dec 10, 2026',
-    text: `${LAST_V} live in the product. On tests seen while it was developed, which screen it and carry no claim about unseen data: stability, samples that keep their full file's score, 225 of 240; attack cases, the property cases of the suite, 70 of 70; held-out set 9, good and dirty pairs with the good file higher, 77.6%. No held-out set has scored ${LAST_V} yet.`,
+    text: `${LAST_V} live in the product. No held-out set has scored ${LAST_V} yet. On the tests used while it was developed, which carry no claim about unseen data: 225 of 240 row samples keep their full file's band and score; 70 of 70 property attack cases hold; on set 9, already seen, it is level with ${HELD_V} on every mark.`,
     links: [{ href: `${RESEARCH}/tree/main/0-14`, label: 'The release on GitHub' }],
   },
   {
@@ -1196,7 +1198,7 @@ const BenchmarksPage = () => {
           <ChartCard
             id="heldout-0-14"
             title="Held-out sets"
-            note={`Files picked after a version was frozen and labelled before download. No held-out set has scored ${LAST_V} yet: its points here are development readings on sets it was built after.`}
+            note={`Files picked after a version was frozen and labelled before download. No held-out set has scored ${LAST_V} yet. Its rings here are development readings on sets 7 and 9, taken after those sets were seen, so they carry no claim; on set 9 it is level with ${HELD_V} on every mark. The dashed line is the mark a version needed; a point below it missed.`}
             legend={
               <>
                 <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Frozen before the set</Key>

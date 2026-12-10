@@ -20,7 +20,7 @@
 export const RELEASE_PAGE = 'https://github.com/Aseryx/aseryx_research/blob/main/0-14/release.md';
 
 export const LAYER1 = {
-  heldout: { set9GoodAboveDirtyPct: 77.6, set7GoodAboveDirtyPct: 95.6, stabilityHeld: 225, stabilityDraws: 240 },
+  heldout: { set7GoodAboveDirtyPct: 95.6, stabilityHeld: 225, stabilityDraws: 240 },
   attacks: { property: 70, propertyOf: 70, design: 29, designOf: 30, before: 59 },
   cleanml: { pairs: 15, counted: 10, rankCorrelation: 0.831, before: 0.806 },
 };
