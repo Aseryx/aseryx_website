@@ -1350,7 +1350,7 @@ const BenchmarksPage = () => {
                 <Key swatch={<span className="h-2.5 w-2.5 rotate-45 border-[1.75px] border-ink-secondary" />}>Duplicated rows, another damage</Key>
               </>
             }
-            footer="From the 0.14 confirmation, B9 (8 December 2026): mean row accuracy on each set, and the sets appraised by 0.14. Wrong labels at 30% ran on two seeds, every other set on one, so there are no intervals. Blank cells and duplicated rows are other damages at 30%, drawn beside the wrong-label line, not on it. More damage types and rates are pending the training study."
+            footer="From the 0.14 confirmation, B9 (8 December 2026): mean row accuracy on each set, and the sets appraised by 0.14. The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds, the other sets on one, so there are no intervals. Blank cells and duplicated rows are other damages at 30%, drawn beside the wrong-label line, not on it. More damage types and rates are pending the training study."
           >
             <div className="grid gap-8 md:grid-cols-2 [&>*]:min-w-0">
               {TRAINING_SETS.map((m) => (
