@@ -1068,31 +1068,55 @@ const BenchmarksPage = () => {
             </ScrollX>
           </ChartCard>
         </div>
-        <div className="grid gap-6 lg:grid-cols-2">
-          <ResultCard
-            id="corpus-0-14"
-            title="Corpus"
-            tag="Fit"
-            note={`${METHOD.marks.good} known-good and ${METHOD.marks.dirty} known-dirty files. The rules were tuned on them.`}
-            moreLabel="By dataset"
-            more={
-              <div className="space-y-6">
-                <p>
-                  The board&rsquo;s {LABELLED.length} labelled datasets by band: {GOOD_AT_90} of {GOOD.length} known-good at 90 or more,{' '}
-                  {DIRTY_UNDER_70} of {DIRTY.length} known-dirty under 70.
-                </p>
-                <ul className="flex flex-wrap gap-x-5 gap-y-1.5">{BAND_LEGEND}</ul>
-                <AgreementBars />
-                <SizeScatter />
-                <MissTable />
-              </div>
+        <div className="space-y-6">
+          <ChartCard
+            id="chart-agreement"
+            title="Known good against known dirty"
+            note={`Every labelled dataset on the board under ${LAST_V}, split by band. The rules were tuned on these files, so this shows fit, not proof.`}
+            shown={`${GOOD_AT_90} of ${GOOD.length} good at 90+, ${DIRTY_UNDER_70} of ${DIRTY.length} dirty under 70`}
+            legend={BAND_LEGEND}
+          >
+            <AgreementBars />
+            <More label={`Where the score disagreed (${MISSES.length})`}>
+              <MissTable />
+            </More>
+          </ChartCard>
+
+          <ChartCard
+            id="chart-size"
+            title="Score against size"
+            note="One dot per labelled dataset with a confirmed row count. Known good should sit near the top, known dirty lower."
+            shown={`${SIZED.length} datasets`}
+            legend={
+              <>
+                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Known good</Key>
+                <Key swatch={<span className="h-2.5 w-2.5 rounded-full border-[1.75px] border-ink-secondary" />}>Known dirty</Key>
+                {BAND_LEGEND}
+              </>
             }
           >
-            <Meter label="Known-good at 90 or more" value={METHOD.marks.good90} of={METHOD.marks.good} />
-            <Meter label="Known-dirty under 70" value={METHOD.marks.dirty70} of={METHOD.marks.dirty} color="dirty" />
-            <Meter label="Good above dirty, all pairs" value={METHOD.marks.goodAboveDirtyPct} of={100} text={pct(METHOD.marks.goodAboveDirtyPct)} color="neutral" />
-          </ResultCard>
+            <SizeScatter />
+          </ChartCard>
 
+          <ChartCard
+            id="chart-pairs"
+            title="Same table, before and after cleaning"
+            note={`CleanML and Raha pairs: one copy with known errors, one cleaned by the benchmark's authors. Clean higher in ${PAIRS_HIGHER} of ${PAIRS.length}, level in ${PAIRS_LEVEL.length}, lower in ${PAIRS_LOWER}.`}
+            shown={`${PAIRS.length} pairs`}
+            legend={
+              <>
+                <Key swatch={<span className="h-3 w-3 rounded-full border-[1.75px] border-ink-secondary" />}>Copy with errors</Key>
+                <Key swatch={<span className={`h-3 w-3 rounded-full ${BAND_COLOR.ready.bg}`} />}>Cleaned copy, in its band&rsquo;s colour</Key>
+              </>
+            }
+            footer={`The fall in score follows the share of cells the authors changed with a rank correlation of ${LAYER1.cleanml.rankCorrelation} on the ${LAYER1.cleanml.counted} CleanML pairs (0.13: ${LAYER1.cleanml.before}). A cleaned copy can still score low: the authors fixed the errors they listed, and the score counts every problem it finds. Level pairs: ${list(
+              PAIRS_LEVEL.map((p) => `${p.name} (${p.errors})`)
+            )}. ${BOARD_PAIRS.length - PAIRS.length} more pairs, whose errors the benchmarks didn't label, aren't counted.`}
+          >
+            <PairsChart />
+          </ChartCard>
+        </div>
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <ResultCard
             id="heldout-0-14"
             title="Held-out sets"
@@ -1131,22 +1155,6 @@ const BenchmarksPage = () => {
             <Meter label="Design cases found" value={LAYER1.attacks.design} of={LAYER1.attacks.designOf} />
           </ResultCard>
 
-          <ResultCard
-            id="cleanml-0-14"
-            title="CleanML and Raha pairs"
-            note="The same table before and after its authors cleaned it."
-            moreLabel={`All ${PAIRS.length} pairs`}
-            more={<PairsChart />}
-          >
-            <Meter label="Clean copy scored higher" value={PAIRS_HIGHER} of={PAIRS.length} />
-            <Meter label="Scored level" value={PAIRS_LEVEL.length} of={PAIRS.length} color="neutral" />
-            <Meter label="Copy with errors scored higher" value={PAIRS_LOWER} of={PAIRS.length} color="dirty" />
-            <p className="text-body-sm text-ink-secondary">
-              Fall in score against the share of cells changed, rank correlation{' '}
-              <span className="font-medium text-ink">{LAYER1.cleanml.rankCorrelation}</span> ({LAYER1.cleanml.counted} CleanML pairs;
-              0.13: {LAYER1.cleanml.before}).
-            </p>
-          </ResultCard>
         </div>
         <p className="mt-4 text-body-sm text-ink-muted">
           <a className="underline underline-offset-2 hover:text-ink" href={RELEASE_PAGE} {...NEW_TAB}>
