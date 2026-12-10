@@ -363,7 +363,7 @@ const ROW_TICKS = [
 const SizeScatter = () => {
   const [tip, setTip] = useState(null);
   return (
-    <div className="overflow-x-auto">
+    <ScrollX>
       <div className="relative min-w-[36rem]">
         <svg viewBox={`0 0 ${SC.W} ${SC.H}`} className="block w-full" role="img" aria-label={`Score against rows for ${SIZED.length} labelled datasets`}>
           {[0, 50, 70, 90, 100].map((s) => (
@@ -414,7 +414,7 @@ const SizeScatter = () => {
         </svg>
         {tip && <Tip {...tip} />}
       </div>
-    </div>
+    </ScrollX>
   );
 };
 
