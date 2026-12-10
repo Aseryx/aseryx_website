@@ -223,7 +223,7 @@ const points = (n) => n.toFixed(1);
 
 /** One test group's result for the version live now: a short note, its figures, and the detail behind an expander. */
 const ResultCard = ({ id, title, tag, note, children, more, moreLabel, className = '' }) => (
-  <Card as="figure" aria-labelledby={id} className={`flex flex-col p-5 md:p-6 ${className}`}>
+  <Card as="figure" aria-labelledby={id} className={`flex min-w-0 flex-col p-5 md:p-6 ${className}`}>
     <figcaption className="flex items-start justify-between gap-4">
       <span>
         <h3 id={id} className="text-heading-lg text-ink">
