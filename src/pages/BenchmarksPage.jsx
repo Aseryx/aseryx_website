@@ -457,9 +457,10 @@ const PairsChart = () => (
     {PAIRS.map((p) => (
       <li
         key={p.name}
-        className="grid grid-cols-[minmax(0,10rem)_1fr_4.5rem] items-center gap-3 py-1.5 sm:grid-cols-[minmax(0,16rem)_1fr_5rem]"
+        className="grid grid-cols-[1fr_4.5rem] items-center gap-x-3 gap-y-1 py-1.5 sm:grid-cols-[minmax(0,16rem)_1fr_5rem]"
       >
-        <span className="truncate text-body-sm text-ink-secondary" title={`${p.name}, ${p.errors}`}>
+        {/* On narrow screens the name takes its own line above the pair, in full. */}
+        <span className="col-span-2 text-body-sm text-ink-secondary sm:col-span-1 sm:truncate" title={`${p.name}, ${p.errors}`}>
           <span className="text-ink">{p.name}</span>, {p.errors}
         </span>
         <span className="relative h-5" aria-hidden="true">
