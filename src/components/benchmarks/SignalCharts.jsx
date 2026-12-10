@@ -31,7 +31,7 @@ const DAMAGE_NAME = { clean: 'clean', wrong: 'wrong labels', blank: 'blank cells
  */
 export const DamageChart = ({ model, sets }) => {
   const [box, W] = useWidth(520);
-  const P = { l: 40, r: sets.some((s) => s.damage === 'dup') ? 60 : 24 };
+  const P = { l: 40, r: 28 };
   const maxRate = Math.max(...sets.map((s) => s.rate));
   const x = (rate) => P.l + (rate / maxRate) * (W - P.l - P.r);
   const top = { t: 26, h: 150 };
@@ -42,7 +42,8 @@ export const DamageChart = ({ model, sets }) => {
   const line = sets.filter((s) => s.damage === 'clean' || s.damage === 'wrong');
   // Tick labels closer than 30px to the one before are left out.
   const rates = [...new Set(sets.map((s) => s.rate))].sort((a, b) => a - b).filter((r, i, all) => i === 0 || x(r) - x(all[i - 1]) >= 30);
-  const offset = (s) => (s.damage === 'dup' ? 40 : s.damage === 'blank' ? 18 : 0);
+  // Blank cells and duplicated rows sit at their own rate; a small nudge apart keeps the two marks from hiding each other.
+  const offset = (s) => (s.damage === 'dup' ? 7 : s.damage === 'blank' ? -7 : 0);
   const last = Math.max(...line.map((s) => s.rate));
   const label = (s, value, cy) => {
     // The line reaches its last point from above, so that point's value goes beneath it.

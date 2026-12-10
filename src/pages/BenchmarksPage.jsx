@@ -1341,7 +1341,7 @@ const BenchmarksPage = () => {
           <ChartCard
             id="signal-points-lost"
             title="What damage costs a model, and what label signal sees"
-            note="Language models fine-tuned on the same 29 tables, clean and damaged. Above, mean accuracy; below, the training set's mean label signal, on the same axis of rows damaged."
+            note="Language models fine-tuned on the same 29 tables, clean and damaged. Above, mean accuracy; below, the training set's mean label signal. Across, the share of rows damaged: 0 to 80% for the 1.7B, 0 to 30% for the 9B."
             legend={
               <>
                 <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.serious.bg}`} />}>Accuracy, wrong labels</Key>
@@ -1350,7 +1350,7 @@ const BenchmarksPage = () => {
                 <Key swatch={<span className="h-2.5 w-2.5 rotate-45 border-[1.75px] border-ink-secondary" />}>Duplicated rows, another damage</Key>
               </>
             }
-            footer="From the 0.14 confirmation, B9 (8 December 2026): mean row accuracy on each set, and the sets appraised by 0.14. The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds, the other sets on one, so there are no intervals. Blank cells and duplicated rows are other damages at 30%, drawn beside the wrong-label line, not on it. More damage types and rates are pending the training study."
+            footer="From the 0.14 confirmation, B9 (8 December 2026): mean row accuracy on each set, and the sets appraised by 0.14. The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds, the other sets on one, so there are no intervals. Blank cells and duplicated rows are other damages, each at 30% of rows, drawn at 30% and not joined to the wrong-label line. Label signal falls as wrong labels rise, with one swap: the 1.7B's 80% set reads above its 60% set (619 against 547). The run report records the swap without a cause. More damage types and rates are pending the training study."
           >
             <div className="grid gap-8 md:grid-cols-2 [&>*]:min-w-0">
               {TRAINING_SETS.map((m) => (
