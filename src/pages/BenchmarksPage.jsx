@@ -953,7 +953,7 @@ const BenchmarksPage = () => {
           <li className="border-t border-border py-5">
             <h3 className="text-heading-lg text-ink">{CHECKS.length} checks</h3>
             <p className="mt-2 text-body text-ink-secondary">
-              {list(CHECKS.map((c) => c.name))}, each charging for one kind of problem up to a set limit.
+              {list(CHECKS.map((c) => c.name))}, each falling to zero at a set share of problems.
             </p>
           </li>
           <li className="border-t border-border py-5">
@@ -1269,14 +1269,14 @@ const BenchmarksPage = () => {
         <SectionHeader
           id="method-title"
           title="How the score works"
-          lede={`One formula scores every dataset: 100 times the product of ${CHECKS.length} checks, rounded down. Each check falls to zero at the share below, or as noted.`}
+          lede={`One formula scores every dataset: 100 times the product of ${CHECKS.length} checks, rounded down. Each check falls to zero at the share below.`}
         />
         <ol className="grid gap-x-12 md:grid-cols-2">
           {CHECKS.map((c) => (
             <li key={c.name} className="border-t border-border py-5">
               <h3 className="text-heading-lg text-ink">{c.name}</h3>
               <p className="mt-1 text-body text-ink-secondary">{c.counts}</p>
-              <p className="mt-2 text-body-sm text-ink-muted">{c.zero ? `Zero at ${c.zero}` : c.limit}</p>
+              <p className="mt-2 text-body-sm text-ink-muted">Zero at {c.zero}</p>
             </li>
           ))}
         </ol>
