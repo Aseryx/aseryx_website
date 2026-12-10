@@ -12,11 +12,11 @@ import { BANDS, CHECKS, METHOD, bandOf } from '../data/benchmarks.js';
 import BOARD_ROWS, { BOARD, BOARD_FIELDS, BOARD_MARKS, BOARD_PAIRS } from '../data/readinessBoard.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
 import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
-import { DAMAGE_AGREEMENT, LAYER1, RELEASE_PAGE, SEPARATION, SIGNAL_BANDS, TRAINING_SETS } from '../data/layerTests.js';
+import { DAMAGE_AGREEMENT, LAYER1, RANK_AGREEMENT, RELEASE_PAGE, SEPARATION, SIGNAL_BANDS, TRAINING_SETS } from '../data/layerTests.js';
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
 import AttackGrid from '../components/benchmarks/AttackGrid.jsx';
 import { MarkIntervals, SetLines, StabilityGrid } from '../components/benchmarks/HeldoutCharts.jsx';
-import { DamageChart } from '../components/benchmarks/SignalCharts.jsx';
+import { AgreementDots, DamageChart, RankDots } from '../components/benchmarks/SignalCharts.jsx';
 import VersionDots from '../components/benchmarks/VersionDots.jsx';
 import { NEW_TAB } from '../utils/links.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
@@ -1221,32 +1221,38 @@ const BenchmarksPage = () => {
           </ChartCard>
         </div>
         <div className="grid gap-6 lg:grid-cols-2">
-          <ResultCard
-            className="lg:row-span-2"
-            id="signal-harm"
-            title="Label signal against training harm"
-            note="Copies of real tables damaged on purpose, and a model trained on each. How often a reading orders two copies as the model's accuracy does; the line marks chance."
-            moreLabel="How to read it"
-            more={
-              <p>
-                Label signal is how well the other columns predict the label. Strong at {fmt(SIGNAL_BANDS.strong)} ppm or more,
-                moderate at {fmt(SIGNAL_BANDS.moderate)}. The tree model, risk arm; the linear model and every reading are in the
-                release record. Duplicated rows give label signal nothing to order.
-              </p>
+          <ChartCard
+            id="signal-rank"
+            title="Which reading ranks the training sets as the model does"
+            note="Rank agreement with the model's accuracy over its five training sets, from 0 (none) to 1 (the same order)."
+            legend={
+              <>
+                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Score</Key>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal</Key>
+              </>
             }
+            footer="Spearman rank correlation from B9 of the 0.14 confirmation, on 0.14. Five sets per model, so one swapped pair moves it a long way. On 0.13 label signal read 0.9 on the 9B too."
           >
-            {DAMAGE_AGREEMENT.map((d) => (
-              <div key={d.damage} className="space-y-2">
-                <p className="text-body-sm font-medium text-ink">{d.damage}</p>
-                {d.signal != null ? (
-                  <Meter label="Label signal" value={d.signal} of={100} text={pct(d.signal)} mark={50} />
-                ) : (
-                  <p className="text-body-sm text-ink-muted">Label signal: no pairs to order</p>
-                )}
-                <Meter label="Score" value={d.score} of={100} text={pct(d.score)} color="neutral" mark={50} />
-              </div>
-            ))}
-          </ResultCard>
+            <RankDots rows={RANK_AGREEMENT.map((r) => ({ ...r, model: `${r.model} model` }))} />
+          </ChartCard>
+
+          <ChartCard
+            id="signal-harm"
+            title="Label signal and the score against training harm"
+            note="Copies of real tables damaged on purpose, and a tree model trained on each: how often a reading orders two copies as the model's accuracy does."
+            legend={
+              <>
+                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Score</Key>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal</Key>
+              </>
+            }
+            footer={`Label signal is how well the other columns predict the label: strong at ${fmt(SIGNAL_BANDS.strong)} ppm or more, moderate at ${fmt(
+              SIGNAL_BANDS.moderate
+            )}. The tree model, risk arm, from the ${LAST_V} release record, which has the linear model and every reading. Duplicated rows give label signal nothing to order.`}
+          >
+            <AgreementDots rows={DAMAGE_AGREEMENT} />
+          </ChartCard>
+
 
 
           <ResultCard

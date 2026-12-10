@@ -9,7 +9,7 @@
  * - DAMAGE_AGREEMENT: aseryx_research 0-14/damage-agreement.csv, the risk arm, 0.14.0 columns. For each kind of
  *   damage, the share of pairs of damaged copies of one table that a reading orders as the trained model's accuracy
  *   does; 50% is chance. Duplicated rows give label signal no pairs.
- * - TRAINING_SETS: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14-confirmation.md,
+ * - TRAINING_SETS and RANK_AGREEMENT: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14-confirmation.md,
  *   B9: language models fine-tuned on the same 29 tables, clean and damaged, and the same sets appraised by 0.14.
  *   Wrong labels at 30% ran on two seeds, every other set on one; five sets per model; there are no intervals.
  * - SEPARATION: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14l-2-text-codes.md, the build 0.14 ships
@@ -59,6 +59,12 @@ export const TRAINING_SETS = [
       { damage: 'dup', rate: 30, accuracy: 56.29, score: 71.24, signal: 872748 },
     ],
   },
+];
+
+/** B9: Spearman rank correlation of each reading with the model's mean accuracy over its five sets, on 0.14. */
+export const RANK_AGREEMENT = [
+  { model: '1.7B', score: 0.7, signal: 0.9 },
+  { model: '9B', score: 0.2, signal: 0.975 },
 ];
 
 export const SEPARATION = {
