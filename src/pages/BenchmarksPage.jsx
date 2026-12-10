@@ -162,6 +162,17 @@ const BAND_LEGEND = BAND_SPANS.map((b) => (
   </Key>
 ));
 
+/** A native disclosure for the detail under a figure: closed by default, it works without JavaScript and from the keyboard. */
+const More = ({ label = 'Details', className = 'mt-5 border-t border-border pt-4', children }) => (
+  <details className={`group ${className} [&_summary::-webkit-details-marker]:hidden`}>
+    <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded text-body-sm font-medium text-ink">
+      <ChevronDown className="h-4 w-4 shrink-0 text-ink-secondary transition-transform duration-150 group-open:rotate-180" aria-hidden="true" />
+      {label}
+    </summary>
+    <div className="mt-3 animate-fade-in text-body-sm text-ink-secondary">{children}</div>
+  </details>
+);
+
 const ChartCard = ({ id, title, note, shown, legend, footer, children }) => (
   <Card as="figure" aria-labelledby={id} className="p-5 md:p-6">
     <figcaption className="flex flex-wrap items-start justify-between gap-x-8 gap-y-2">
@@ -175,7 +186,11 @@ const ChartCard = ({ id, title, note, shown, legend, footer, children }) => (
     </figcaption>
     {legend && <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-body-sm text-ink-secondary">{legend}</ul>}
     <div className="mt-5">{children}</div>
-    {footer && <p className="mt-5 border-t border-border pt-4 text-body-sm text-ink-secondary">{footer}</p>}
+    {footer && (
+      <More>
+        <p>{footer}</p>
+      </More>
+    )}
   </Card>
 );
 
