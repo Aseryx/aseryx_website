@@ -16,7 +16,7 @@ import { DAMAGE_AGREEMENT, LAYER1, RANK_AGREEMENT, RELEASE_PAGE, SEPARATION, SIG
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
 import AttackGrid from '../components/benchmarks/AttackGrid.jsx';
 import { MarkIntervals, SetLines, StabilityGrid } from '../components/benchmarks/HeldoutCharts.jsx';
-import { AgreementDots, DamageChart, RankDots } from '../components/benchmarks/SignalCharts.jsx';
+import { AgreementDots, DamageChart, RankDots, SeparationMatrix } from '../components/benchmarks/SignalCharts.jsx';
 import VersionDots from '../components/benchmarks/VersionDots.jsx';
 import { NEW_TAB } from '../utils/links.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
@@ -183,22 +183,6 @@ const ChartCard = ({ id, title, note, shown, legend, footer, children }) => (
   </Card>
 );
 
-const GROUP_COLOR = { good: BAND_COLOR.ready.bg, dirty: BAND_COLOR.serious.bg, neutral: 'bg-ink-secondary' };
-
-/** A share as a bar filled to value of total, in the colour of the files it counts. */
-const Meter = ({ label, value, of, text, color = 'good', mark }) => (
-  <div>
-    <div className="flex items-baseline justify-between gap-4 text-body-sm">
-      <span className="text-ink-secondary">{label}</span>
-      <span className="shrink-0 font-medium tabular-nums text-ink">{text ?? `${value} of ${of}`}</span>
-    </div>
-    <div className="relative mt-1.5 h-2 rounded-full bg-secondary" aria-hidden="true">
-      <div className={`h-2 rounded-full ${GROUP_COLOR[color]}`} style={{ width: `${(value / of) * 100}%` }} />
-      {mark != null && <span className="absolute -inset-y-1 w-px bg-ink-muted" style={{ left: `${mark}%` }} />}
-    </div>
-  </div>
-);
-
 const LAYERS = [
   {
     id: 'layer-readiness',
@@ -222,23 +206,6 @@ const LAYERS = [
   },
 ];
 
-
-/** One test group's result for the version live now: a short note, its figures, and the detail behind an expander. */
-const ResultCard = ({ id, title, tag, note, children, more, moreLabel, className = '' }) => (
-  <Card as="figure" aria-labelledby={id} className={`flex min-w-0 flex-col p-5 md:p-6 ${className}`}>
-    <figcaption className="flex items-start justify-between gap-4">
-      <span>
-        <h3 id={id} className="text-heading-lg text-ink">
-          {title}
-        </h3>
-        {note && <span className="mt-1 block text-body-sm text-ink-muted">{note}</span>}
-      </span>
-      {tag && <span className="shrink-0 rounded-full border border-border px-2.5 py-0.5 text-body-sm text-ink-secondary">{tag}</span>}
-    </figcaption>
-    <div className="mt-5 flex-1 space-y-4">{children}</div>
-    {more && <More label={moreLabel}>{more}</More>}
-  </Card>
-);
 
 /** A group's datasets by band, best first, with a 2px gap between bands; the counts are spelled out below it. */
 const BandBar = ({ bands }) => {
@@ -1255,24 +1222,18 @@ const BenchmarksPage = () => {
 
 
 
-          <ResultCard
-            id="signal-separation"
-            title="Separation flag"
-            note="Raised when one column alone separates the label almost perfectly, which is how a copy of the label shows up."
-            moreLabel="What was tested"
-            more={
-              <p>
-                A copy of the label was planted as a number column and as a text column in {SEPARATION.planted.of} tables; the flag
-                missed three whose smallest class has one row. The same tables clean, {fmt(SEPARATION.realFiles.of)} real files
-                and both sides of {SEPARATION.pairSides.of / 2} CleanML pairs show how often it fires without a copy.
-              </p>
-            }
-          >
-            <Meter label="Planted copy of the label found" value={SEPARATION.planted.flagged} of={SEPARATION.planted.of} />
-            <Meter label="Clean tables flagged" value={SEPARATION.clean.flagged} of={SEPARATION.clean.of} color="dirty" />
-            <Meter label="Real files flagged" value={SEPARATION.realFiles.flagged} of={SEPARATION.realFiles.of} color="neutral" />
-            <Meter label="CleanML table sides flagged" value={SEPARATION.pairSides.flagged} of={SEPARATION.pairSides.of} color="dirty" />
-          </ResultCard>
+          <div className="lg:col-span-2">
+            <ChartCard
+              id="signal-separation"
+              title="Separation flag"
+              note="Raised when one column alone separates the label almost perfectly, which is how a copy of the label shows up."
+              footer={`A copy of the label was planted as a number column and as a text column in ${SEPARATION.planted.of} tables; the flag missed three whose smallest class has one row. The same tables clean, ${fmt(
+                SEPARATION.realFiles.of
+              )} real files and both sides of ${SEPARATION.pairSides.of / 2} CleanML pairs show how often it fires without a planted copy.`}
+            >
+              <SeparationMatrix {...SEPARATION} />
+            </ChartCard>
+          </div>
         </div>
       </Section>
 
