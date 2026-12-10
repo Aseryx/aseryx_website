@@ -45,7 +45,8 @@ export const DamageChart = ({ model, sets }) => {
   const offset = (s) => (s.damage === 'dup' ? 40 : s.damage === 'blank' ? 18 : 0);
   const last = Math.max(...line.map((s) => s.rate));
   const label = (s, value, cy) => {
-    const below = s.damage === 'blank';
+    // The line reaches its last point from above, so that point's value goes beneath it.
+    const below = s.damage === 'blank' || (s.damage === 'wrong' && s.rate === last);
     const anchor = s.damage === 'clean' || s.damage === 'blank' || s.damage === 'dup' ? 'middle' : s.rate === last ? 'end' : 'start';
     const dx = anchor === 'start' ? 8 : anchor === 'end' ? -8 : 0;
     return (
