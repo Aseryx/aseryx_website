@@ -1159,7 +1159,7 @@ const BenchmarksPage = () => {
           <ChartCard
             id="chart-pairs"
             title="Same table, before and after cleaning"
-            note={`CleanML and Raha pairs: one copy with known errors, one cleaned by the benchmark's authors. Clean higher in ${PAIRS_HIGHER} of ${PAIRS.length}, level in ${PAIRS_LEVEL.length}, lower in ${PAIRS_LOWER}.`}
+            note={`${PAIRS.filter((p) => p.src === 'Raha').length} Raha and ${PAIRS.filter((p) => p.src === 'CleanML').length} CleanML pairs: one copy with known errors, one cleaned by the benchmark's authors. Clean higher in ${PAIRS_HIGHER} of ${PAIRS.length}, level in ${PAIRS_LEVEL.length}, lower in ${PAIRS_LOWER}.`}
             shown={`${PAIRS.length} pairs`}
             legend={
               <>
@@ -1167,7 +1167,7 @@ const BenchmarksPage = () => {
                 <Key swatch={<span className={`h-3 w-3 rounded-full ${BAND_COLOR.ready.bg}`} />}>Cleaned copy, in its band&rsquo;s colour</Key>
               </>
             }
-            footer={`The fall in score follows the share of cells the authors changed with a rank correlation of ${LAYER1.cleanml.rankCorrelation} on the ${LAYER1.cleanml.counted} CleanML pairs (0.13: ${LAYER1.cleanml.before}). A cleaned copy can still score low: the authors fixed the errors they listed, and the score counts every problem it finds. Level pairs: ${list(
+            footer={`A second set, not these pairs: in the release's research table, on the ${LAYER1.cleanml.counted} of ${LAYER1.cleanml.pairs} CleanML pairs with enough damage to count, the fall in score follows the share of cells the authors changed with a rank correlation of ${LAYER1.cleanml.rankCorrelation} (0.13: ${LAYER1.cleanml.before}). A cleaned copy can still score low: the authors fixed the errors they listed, and the score counts every problem it finds. Level pairs: ${list(
               PAIRS_LEVEL.map((p) => `${p.name} (${p.errors})`)
             )}. ${BOARD_PAIRS.length - PAIRS.length} more pairs, whose errors the benchmarks didn't label, aren't counted.`}
           >
