@@ -8,6 +8,9 @@ export const BANDS = [
 
 export const bandOf = (score) => (score == null ? null : BANDS.find((b) => score >= b.min));
 
+/** A version's stage, the same words on every chart: live now, shipped (in the product before), or development. */
+export const versionStage = (v) => (v.status === 'live now' ? 'live now' : v.shipped ? 'shipped' : 'development');
+
 /**
  * The formula the method section describes: its public version, the day it entered the product
  * and its calibration on the 439-file corpus, from the

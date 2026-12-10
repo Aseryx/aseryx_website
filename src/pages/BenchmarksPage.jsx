@@ -8,7 +8,7 @@ import Button from '../components/common/Button.jsx';
 import Card from '../components/common/Card.jsx';
 import CtaButton from '../components/common/CtaButton.jsx';
 import PageClose from '../components/common/PageClose.jsx';
-import { BANDS, CHECKS, METHOD, bandOf } from '../data/benchmarks.js';
+import { BANDS, CHECKS, METHOD, bandOf, versionStage } from '../data/benchmarks.js';
 import BOARD_ROWS, { BOARD, BOARD_FIELDS, BOARD_MARKS, BOARD_PAIRS } from '../data/readinessBoard.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
 import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
@@ -570,7 +570,7 @@ const VersionRanks = () => {
                 {v.version}
               </text>
               <text x={vrx(c)} y={VR.top - 36} textAnchor="middle" fontSize="11" className="fill-ink-muted">
-                {v.status}
+                {versionStage(v)}
               </text>
               <text x={vrx(c)} y={VR.top - 16} textAnchor="middle" fontSize="12" fontWeight="600" className="fill-ink">
                 {v.goodAboveDirtyPct}%
@@ -648,7 +648,7 @@ const VersionTable = ({ caption, rows, versions = BOARD_VERSIONS }) => (
           {versions.map((v) => (
             <th key={v.version} scope="col" className="pb-3 pr-4 text-right font-normal">
               <span className="block text-body-sm font-semibold text-ink">{v.version}</span>
-              <span className="block text-table-head uppercase text-ink-muted">{v.status}</span>
+              <span className="block text-table-head uppercase text-ink-muted">{versionStage(v)}</span>
             </th>
           ))}
         </tr>
