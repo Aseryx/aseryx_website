@@ -225,7 +225,8 @@ const TextButton = ({ onClick, children }) => (
 );
 
 const ScoreCell = ({ score }) => {
-  if (score == null) return <span className="text-ink-muted">Not shown</span>;
+  // Under 100 rows the app shows "Insufficient rows" in place of a score.
+  if (score == null) return <span className="text-ink-muted">Insufficient rows</span>;
   const band = bandOf(score);
   return (
     <span className="flex items-center gap-3 whitespace-nowrap">
