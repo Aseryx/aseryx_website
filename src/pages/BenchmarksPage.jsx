@@ -19,23 +19,22 @@ import { usePageMeta } from '../hooks/usePageMeta.jsx';
 import { PAGE_META } from '../config/pageMeta.js';
 
 /**
- * Benchmarks: how we test the quality score. What the score measures, how
- * it lines up with datasets labelled good or dirty before scoring (every miss
- * named), research pairs of the same table before and after cleaning, how
- * every version from 0.6 to 0.14 ranked the same datasets and did on the same
- * tests, a lookup of every dataset on the Dataset Readiness Board with its
- * source, what comes next, how each test is run and what it doesn't show yet,
- * and the dated results. Every version on held-out sets 9 and 8, the files no
- * version had seen, comes first, right after what the score measures. The market benchmark waits at /benchmarks/market-mock (dev
- * only) for a fair sample.
+ * Benchmarks: how we test the quality score. The version live now on both layers: readiness (the proven score) in one
+ * container per test group (corpus, held-out sets, attack cases, CleanML and Raha pairs) and signal (label signal
+ * against training harm, points lost by damage type, the separation flag), then what each layer is for, the rank of
+ * the same datasets under every version with the past versions' tables behind an expander, a lookup of every dataset
+ * on the Dataset Readiness Board, what comes next, how each test is run, the dated results and how the score works.
+ * Detail sits behind expanders. The market benchmark waits at /benchmarks/market-mock (dev only) for a fair sample.
  *
  * Ids meant to be linked from outside the page, so they stay as they are:
  * #heldout9, #intervals, #heldout8, #how-we-test, #registration, #gate,
  * #proofs, #replication, #record, #limits, #changelog, #lookup and #method.
+ * A link to one inside a closed expander opens it.
  *
  * The board's own caveat holds throughout: its rules were tuned on these
  * files, so this is calibration, not proof on data the score has never seen.
- * Colour always means band (src/components/benchmarks/bandColor.js).
+ * Colour means band, or known good (teal) against known dirty (coral)
+ * (src/components/benchmarks/bandColor.js).
  */
 
 const fmt = (n) => n.toLocaleString('en-US');
