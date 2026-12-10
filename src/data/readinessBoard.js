@@ -1,26 +1,25 @@
 /**
- * Every dataset on the Dataset Readiness Board (appraisal 0.13, released 2026-12-01, the product's tabular_v13),
+ * Every dataset on the Dataset Readiness Board (appraisal 0.14, released 2026-12-10, the product's tabular_0.14),
  * with its industry and where its file came from, for the benchmarks mock.
  * Exported from the board artifact; source and ref follow each row's link,
  * and rows the board only names as a Health board profile or SOURCES.md
  * take theirs from aseryx_benchmarks formula/corpus/SOURCES.md. Scores are
- * 0.13's score, from aseryx_benchmarks formula/results/all-v13.0.json (rules
- * v13.0 and v13.1 score every corpus file alike), as are the research pairs'
- * scores.
+ * 0.14's score, from aseryx_benchmarks formula/results/all-0.14.0.json (the
+ * saved corpus run of rules 0.14.0), as are the research pairs' scores.
  *
  * state is the board's: only 'ranked' (400 rows or more of real data) is
  * ranked; 'low' (100 to 399 rows), 'gen' (generated), 'size' (rows
  * unconfirmed), 'copy' (differs from the original), 'held' and
  * 'insufficient' are not. group is the label written down before scoring;
- * lowest is the weakest of 0.13's five factors where it is below 100%.
+ * lowest is the weakest of 0.14's five factors where it is below 100%.
  * Insufficient rows keep no score, since the board doesn't show one. url is
  * the dataset's page on its source, where the board has one. Each row's
  * score in every version of the score is in boardVersions.js, keyed by key.
  */
-export const BOARD = { version: '0.13', frozen: 'Dec 4, 2026' };
+export const BOARD = { version: '0.14', frozen: 'Dec 10, 2026' };
 
 /** Calibration on the 439-file corpus, as the board states it. */
-export const BOARD_MARKS = { good90: 76, good: 82, dirty70: 19, dirty: 65, goodAboveDirtyPct: 92.4, pairsInOrder: 15, pairs: 15 };
+export const BOARD_MARKS = { good90: 76, good: 82, dirty70: 18, dirty: 65, goodAboveDirtyPct: 92.3, pairsInOrder: 15, pairs: 15 };
 
 export const BOARD_FIELDS = [
   { id: 'people', label: 'Census and social' },
@@ -49,27 +48,27 @@ export const BOARD_FIELDS = [
  * or above the dirty one. They are test material, not datasets on the board.
  */
 export const BOARD_PAIRS = [
-  { name: 'beers', field: 'retail', src: 'Raha', clean: 92, dirty: 0, counted: true },
-  { name: 'flights', field: 'transport', src: 'Raha', clean: 99, dirty: 83, counted: true },
-  { name: 'hospital', field: 'health', src: 'Raha', clean: 78, dirty: 75, counted: true },
+  { name: 'beers', field: 'retail', src: 'Raha', clean: 93, dirty: 0, counted: true },
+  { name: 'flights', field: 'transport', src: 'Raha', clean: 100, dirty: 85, counted: true },
+  { name: 'hospital', field: 'health', src: 'Raha', clean: 91, dirty: 87, counted: true },
   { name: 'movies_1', field: 'media-entertainment', src: 'Raha', clean: 88, dirty: 88, counted: true },
-  { name: 'rayyan', field: 'science-research', src: 'Raha', clean: 56, dirty: 15, counted: true },
+  { name: 'rayyan', field: 'science-research', src: 'Raha', clean: 65, dirty: 17, counted: true },
   { name: 'tax', field: 'public-sector', src: 'Raha', clean: 100, dirty: 99, counted: true },
   { name: 'inconsistency_Company', field: 'business', src: 'CleanML', clean: 94, dirty: 94, counted: true },
-  { name: 'inconsistency_Movie', field: 'media-entertainment', src: 'CleanML', clean: 97, dirty: 0, counted: true },
+  { name: 'inconsistency_Movie', field: 'media-entertainment', src: 'CleanML', clean: 97, dirty: 87, counted: true },
   { name: 'inconsistency_Restaurant', field: 'retail', src: 'CleanML', clean: 99, dirty: 99, counted: true },
   { name: 'inconsistency_University', field: 'education-work', src: 'CleanML', clean: 0, dirty: 0, counted: true },
-  { name: 'mislabel_Credit_major', field: 'finance', src: 'CleanML', clean: 99, dirty: 99, counted: false },
+  { name: 'mislabel_Credit_major', field: 'finance', src: 'CleanML', clean: 98, dirty: 98, counted: false },
   { name: 'mislabel_EEG_major', field: 'health', src: 'CleanML', clean: 100, dirty: 100, counted: false },
   { name: 'mislabel_Titanic_major', field: 'people', src: 'CleanML', clean: 5, dirty: 5, counted: false },
   { name: 'mislabel_USCensus_major', field: 'people', src: 'CleanML', clean: 99, dirty: 99, counted: false },
-  { name: 'mv_Airbnb', field: 'real-estate-travel', src: 'CleanML', clean: 78, dirty: 76, counted: true },
-  { name: 'mv_Credit', field: 'finance', src: 'CleanML', clean: 99, dirty: 94, counted: true },
+  { name: 'mv_Airbnb', field: 'real-estate-travel', src: 'CleanML', clean: 76, dirty: 75, counted: true },
+  { name: 'mv_Credit', field: 'finance', src: 'CleanML', clean: 97, dirty: 94, counted: true },
   { name: 'mv_Marketing', field: 'people', src: 'CleanML', clean: 99, dirty: 72, counted: true },
   { name: 'mv_Titanic', field: 'people', src: 'CleanML', clean: 13, dirty: 12, counted: true },
   { name: 'mv_USCensus', field: 'people', src: 'CleanML', clean: 99, dirty: 98, counted: true },
-  { name: 'outlier_Airbnb', field: 'real-estate-travel', src: 'CleanML', clean: 81, dirty: 76, counted: false },
-  { name: 'outlier_Credit', field: 'finance', src: 'CleanML', clean: 99, dirty: 94, counted: false },
+  { name: 'outlier_Airbnb', field: 'real-estate-travel', src: 'CleanML', clean: 79, dirty: 75, counted: false },
+  { name: 'outlier_Credit', field: 'finance', src: 'CleanML', clean: 98, dirty: 94, counted: false },
   { name: 'outlier_EEG', field: 'health', src: 'CleanML', clean: 100, dirty: 100, counted: false },
   { name: 'outlier_Sensor', field: 'industrial', src: 'CleanML', clean: 100, dirty: 100, counted: false },
 ];
@@ -92,7 +91,7 @@ const BOARD_ROWS = [
   { key: '40983_wilt', name: 'Wilt', field: 'energy-environment', score: 99, group: 'good', state: 'ranked', rows: 4839, cols: 6, lowest: 'duplicates 99.32%', source: 'OpenML', ref: 'dataset 40983', url: 'https://www.openml.org/d/40983' },
   { key: '4534_PhishingWebsites', name: 'Phishing Websites', field: 'software-it', score: 100, group: 'good', state: 'ranked', rows: 11055, cols: 31, lowest: null, source: 'OpenML', ref: 'dataset 4534', url: 'https://www.openml.org/d/4534' },
   { key: '6_letter', name: 'Letter', field: 'ml-benchmark', score: 100, group: 'good', state: 'gen', rows: 20000, cols: 17, lowest: null, source: 'OpenML', ref: 'dataset 6', url: 'https://www.openml.org/d/6' },
-  { key: 'telco_churn', name: 'Telco customer churn', field: 'telecom', score: 98, group: 'good', state: 'size', rows: null, cols: null, lowest: 'labels 98.73%', source: null, ref: null, url: null },
+  { key: 'telco_churn', name: 'Telco customer churn', field: 'telecom', score: 98, group: 'good', state: 'size', rows: null, cols: null, lowest: 'labels 98.75%', source: null, ref: null, url: null },
   { key: 'online_retail', name: 'Online retail', field: 'retail', score: 63, group: 'dirty', state: 'size', rows: null, cols: null, lowest: 'cell quality 66.34%', source: null, ref: null, url: null },
   { key: '1050_pc3', name: 'NASA PC3 defects', field: 'software-it', score: 85, group: 'dirty', state: 'ranked', rows: 1563, cols: 38, lowest: 'duplicates 86.79%', source: 'OpenML', ref: 'dataset 1050', url: 'https://www.openml.org/d/1050' },
   { key: '1056_mc1', name: 'NASA MC1 defects', field: 'software-it', score: 49, group: 'dirty', state: 'ranked', rows: 9466, cols: 39, lowest: 'duplicates 50.00%', source: 'OpenML', ref: 'dataset 1056', url: 'https://www.openml.org/d/1056' },
@@ -131,7 +130,7 @@ const BOARD_ROWS = [
   { key: '40966_MiceProtein', name: 'Mice Protein', field: 'health', score: 98, group: 'dirty', state: 'ranked', rows: 1080, cols: 82, lowest: 'completeness 98.43%', source: 'OpenML', ref: 'dataset 40966', url: 'https://www.openml.org/d/40966' },
   { key: '42165_house_prices', name: 'House prices (Ames)', field: 'real-estate-travel', score: 90, group: 'dirty', state: 'ranked', rows: 1460, cols: 81, lowest: 'completeness 94.00%', source: 'OpenML', ref: 'dataset 42165', url: 'https://www.openml.org/d/42165' },
   { key: '12_mfeat-factors', name: 'Multiple Features (factors)', field: 'ml-benchmark', score: 99, group: 'good', state: 'ranked', rows: 2000, cols: 217, lowest: 'duplicates 99.50%', source: 'OpenML', ref: 'dataset 12', url: 'https://www.openml.org/d/12' },
-  { key: '1475_first-order-theorem-proving', name: 'First order theorem proving', field: 'science-research', score: 74, group: 'good', state: 'ranked', rows: 6118, cols: 52, lowest: 'duplicates 84.07%', source: 'OpenML', ref: 'dataset 1475', url: 'https://www.openml.org/d/1475' },
+  { key: '1475_first-order-theorem-proving', name: 'First order theorem proving', field: 'science-research', score: 76, group: 'good', state: 'ranked', rows: 6118, cols: 52, lowest: 'duplicates 84.07%', source: 'OpenML', ref: 'dataset 1475', url: 'https://www.openml.org/d/1475' },
   { key: '1487_ozone-level-8hr', name: 'Ozone level 8hr', field: 'energy-environment', score: 99, group: 'good', state: 'ranked', rows: 2534, cols: 73, lowest: 'duplicates 99.49%', source: 'OpenML', ref: 'dataset 1487', url: 'https://www.openml.org/d/1487' },
   { key: '14_mfeat-fourier', name: 'Multiple Features (Fourier)', field: 'ml-benchmark', score: 99, group: 'good', state: 'ranked', rows: 2000, cols: 77, lowest: 'duplicates 99.50%', source: 'OpenML', ref: 'dataset 14', url: 'https://www.openml.org/d/14' },
   { key: '1501_semeion', name: 'Semeion', field: 'ml-benchmark', score: 100, group: 'good', state: 'ranked', rows: 1593, cols: 257, lowest: null, source: 'OpenML', ref: 'dataset 1501', url: 'https://www.openml.org/d/1501' },
@@ -172,7 +171,7 @@ const BOARD_ROWS = [
   { key: 'ufo_sightings', name: 'UFO sightings', field: 'public-sector', score: 0, group: 'dirty', state: 'size', rows: null, cols: null, lowest: 'cell quality 0.00%', source: null, ref: null, url: null },
   { key: 'water_potability', name: 'Water potability', field: 'energy-environment', score: 95, group: 'dirty', state: 'gen', rows: 3276, cols: 10, lowest: 'completeness 95.63%', source: 'Hugging Face', ref: 'jason1966/adityakadiwal_water-potability', url: 'https://huggingface.co/datasets/jason1966/adityakadiwal_water-potability' },
   { key: 'crop_recommendation', name: 'Crop recommendation', field: 'agriculture-food', score: 100, group: 'good', state: 'gen', rows: 2200, cols: 10, lowest: null, source: 'Hugging Face', ref: 'jason1966/aksahaha_crop-recommendation', url: 'https://huggingface.co/datasets/jason1966/aksahaha_crop-recommendation' },
-  { key: 'diabetes_indicators', name: 'Diabetes Health Indicators (BRFSS 2015)', field: 'health', score: 92, group: 'good', state: 'ranked', rows: 253680, cols: 22, lowest: 'labels 94.78%', source: 'Hugging Face', ref: 'jason1966, a mirror of alexteboul/diabetes-health-indicators', url: null },
+  { key: 'diabetes_indicators', name: 'Diabetes Health Indicators (BRFSS 2015)', field: 'health', score: 92, group: 'good', state: 'ranked', rows: 253680, cols: 22, lowest: 'labels 94.80%', source: 'Hugging Face', ref: 'jason1966, a mirror of alexteboul/diabetes-health-indicators', url: null },
   { key: 'hotel_reservations', name: 'Hotel reservations', field: 'real-estate-travel', score: 51, group: 'good', state: 'ranked', rows: 36275, cols: 19, lowest: 'duplicates 52.80%', source: 'Hugging Face', ref: 'jason1966/ahsan81_hotel-reservations-classification-dataset', url: 'https://huggingface.co/datasets/jason1966/ahsan81_hotel-reservations-classification-dataset' },
   { key: 'ionosphere', name: 'Ionosphere', field: 'science-research', score: 99, group: 'good', state: 'low', rows: 351, cols: 35, lowest: 'duplicates 99.07%', source: 'Hugging Face', ref: 'mstz/ionosphere', url: 'https://huggingface.co/datasets/mstz/ionosphere' },
   { key: 'magic_telescope', name: 'Magic telescope', field: 'science-research', score: 99, group: 'good', state: 'gen', rows: 19020, cols: 12, lowest: 'duplicates 99.00%', source: 'Hugging Face', ref: 'jason1966/abhinand05_magic-gamma-telescope-dataset', url: 'https://huggingface.co/datasets/jason1966/abhinand05_magic-gamma-telescope-dataset' },
@@ -202,7 +201,7 @@ const BOARD_ROWS = [
   { key: 'twonorm', name: 'Twonorm', field: 'ml-benchmark', score: 100, group: 'good', state: 'gen', rows: 7400, cols: 21, lowest: null, source: 'Hugging Face', ref: 'mstz/twonorm', url: 'https://huggingface.co/datasets/mstz/twonorm' },
   { key: 'waveform', name: 'Waveform', field: 'ml-benchmark', score: 100, group: 'good', state: 'gen', rows: 5000, cols: 41, lowest: null, source: 'Hugging Face', ref: 'mstz/waveform_noise_v1', url: 'https://huggingface.co/datasets/mstz/waveform_noise_v1' },
   { key: 'austin_animal_center', name: 'Austin animal center', field: 'public-sector', score: 98, group: 'dirty', state: 'size', rows: null, cols: null, lowest: 'completeness 98.26%', source: null, ref: null, url: null },
-  { key: 'customer_segmentation', name: 'Customer segmentation', field: 'retail', score: 71, group: 'dirty', state: 'ranked', rows: 8068, cols: 11, lowest: 'labels 80.11%', source: 'Hugging Face', ref: 'jason1966/abisheksudarshan_customer-segmentation', url: 'https://huggingface.co/datasets/jason1966/abisheksudarshan_customer-segmentation' },
+  { key: 'customer_segmentation', name: 'Customer segmentation', field: 'retail', score: 79, group: 'dirty', state: 'ranked', rows: 8068, cols: 11, lowest: 'labels 88.82%', source: 'Hugging Face', ref: 'jason1966/abisheksudarshan_customer-segmentation', url: 'https://huggingface.co/datasets/jason1966/abisheksudarshan_customer-segmentation' },
   { key: 'mammographic', name: 'Mammographic Masses', field: 'health', score: 88, group: 'dirty', state: 'ranked', rows: 961, cols: 6, lowest: 'duplicates 94.47%', source: 'Hugging Face', ref: 'mstz/mammography', url: null },
   { key: 'nypd_complaints', name: 'NYPD complaints', field: 'public-sector', score: 88, group: null, state: 'copy', rows: 1048575, cols: null, lowest: 'completeness 88.73%', source: 'Hugging Face', ref: 'jason1966, a mirror of adamschroeder/crimes-new-york-city', url: null },
   { key: 'ozone_8hr', name: 'Ozone 8hr', field: 'energy-environment', score: 100, group: null, state: 'copy', rows: 1847, cols: null, lowest: null, source: 'Hugging Face', ref: 'mstz/ozone', url: null },

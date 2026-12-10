@@ -18,7 +18,8 @@ const outPath = resolve(root, 'src/data/boardVersions.js');
 
 // The public versions, oldest first, named 0.N with no third number. 0.10 is
 // rules v10.2, the last rules shipped as v10; 0.13 is tabular_v13, whose rules
-// are shown as their latest release, v13.2 (2026-12-04). 0.7 to 0.9 were development steps.
+// are shown as their latest release, v13.2 (2026-12-04); 0.14 is rules 0.14.0.
+// 0.7 to 0.9 were development steps.
 const PUBLISHED = [
   { version: '0.6', from: 'v6', shipped: true, status: 'superseded', note: 'in the product until 2026-10-23' },
   { version: '0.7', from: 'v7', shipped: false, status: 'superseded', note: 'development step, superseded 2026-10-22' },
@@ -27,7 +28,8 @@ const PUBLISHED = [
   { version: '0.10', from: 'v10.2', shipped: true, status: 'superseded', note: 'in the product from 2026-10-23 to 2026-10-30' },
   { version: '0.11', from: 'v11', shipped: true, status: 'superseded', note: 'in the product from 2026-10-30 to 2026-11-24' },
   { version: '0.12', from: 'v12', shipped: true, status: 'superseded', note: 'in the product from 2026-11-24 to 2026-12-01' },
-  { version: '0.13', from: 'v13.2', shipped: true, status: 'live now', note: 'in the product since 2026-12-01; its latest rules since 2026-12-04' },
+  { version: '0.13', from: 'v13.2', shipped: true, status: 'superseded', note: 'in the product from 2026-12-01 to 2026-12-10; its latest rules from 2026-12-04' },
+  { version: '0.14', from: '0.14.0', shipped: true, status: 'live now', note: 'in the product since 2026-12-10' },
 ];
 const MARKS = ['good90', 'good', 'dirty70', 'dirty', 'goodAboveDirtyPct', 'rankCorrelation', 'pairsInOrder', 'pairs'];
 
