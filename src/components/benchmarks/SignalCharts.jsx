@@ -46,9 +46,17 @@ export const DamageChart = ({ model, sets }) => {
   const offset = (s) => (s.damage === 'dup' ? 7 : s.damage === 'blank' ? -7 : 0);
   const last = Math.max(...line.map((s) => s.rate));
   const label = (s, value, cy) => {
+    // Blank cells share the last rate with the line's end, so their value sits to the left of the square.
+    if (s.damage === 'blank') {
+      return (
+        <text x={x(s.rate) + offset(s) - 9} y={cy + 4} textAnchor="end" fontSize="11" className="fill-ink-secondary">
+          {value}
+        </text>
+      );
+    }
     // The line reaches its last point from above, so that point's value goes beneath it.
-    const below = s.damage === 'blank' || (s.damage === 'wrong' && s.rate === last);
-    const anchor = s.damage === 'clean' || s.damage === 'blank' || s.damage === 'dup' ? 'middle' : s.rate === last ? 'end' : 'start';
+    const below = s.damage === 'wrong' && s.rate === last;
+    const anchor = s.damage === 'clean' || s.damage === 'dup' ? 'middle' : s.rate === last ? 'end' : 'start';
     const dx = anchor === 'start' ? 8 : anchor === 'end' ? -8 : 0;
     return (
       <text x={x(s.rate) + offset(s) + dx} y={below ? cy + 20 : cy - 9} textAnchor={anchor} fontSize="11" className="fill-ink-secondary">
