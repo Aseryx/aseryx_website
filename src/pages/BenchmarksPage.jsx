@@ -100,10 +100,13 @@ const DEVELOPMENT = BOARD_VERSIONS.filter((v) => !v.shipped).map((v) => v.versio
 const pct = (n) => `${n.toFixed(1).replace(/\.0$/, '')}%`;
 const span = (values) => `${pct(Math.min(...values))} to ${pct(Math.max(...values))}`;
 
+// Board rows with a recorded download source
+const SOURCED = BOARD_ROWS.filter((r) => r.source).length;
+
 const RUN = [
   {
     label: `Quality score ${BOARD.version}, frozen ${BOARD.frozen}`,
-    text: `${BOARD_ROWS.length} public tables from OpenML and Hugging Face, in ${BOARD_FIELDS.length} industries.`,
+    text: `${BOARD_ROWS.length} public tables in ${BOARD_FIELDS.length} industries; ${SOURCED} from OpenML and Hugging Face, ${BOARD_ROWS.length - SOURCED} with no recorded download source.`,
   },
   {
     label: 'Calibration, not proof',
