@@ -211,6 +211,29 @@ const Meter = ({ label, value, of, text, color = 'good', mark }) => (
   </div>
 );
 
+const LAYERS = [
+  {
+    id: 'layer-readiness',
+    title: 'Readiness',
+    rows: [
+      ['Asks', 'Is the table clean and well-formed?'],
+      ['Gives', 'A score from 0 to 100 and its band'],
+      ['Checks', capital(list(CHECKS.map((c) => c.name.toLowerCase())))],
+      ['Trust', 'Proven for every appraisal; anyone can check the proof'],
+    ],
+  },
+  {
+    id: 'layer-signal',
+    title: 'Signal',
+    rows: [
+      ['Asks', 'What can a model learn from it?'],
+      ['Gives', 'Label signal, strong, moderate or weak, and the separation flag'],
+      ['Reads', 'The label column you name, or the one detected'],
+      ['Trust', 'Measured inside an attested enclave; it never changes the score'],
+    ],
+  },
+];
+
 const LOST_MAX = Math.max(...POINTS_LOST.flatMap((m) => m.sets.map((d) => m.clean - d.accuracy)));
 const points = (n) => n.toFixed(1);
 
@@ -992,31 +1015,6 @@ const BenchmarksPage = () => {
         }
       />
 
-      <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="measures">
-        <SectionHeader id="measures" title="What the score measures" lede="One score from 0 to 100 for one table: how clean and well-formed it is." />
-        <ul className="grid gap-x-12 md:grid-cols-3">
-          <li className="border-t border-border py-5">
-            <h3 className="text-heading-lg text-ink">100 means ready</h3>
-            <p className="mt-2 text-body text-ink-secondary">
-              No broken records, empty or invalid cells, repeated rows or conflicting labels. Each kind of problem costs
-              points.
-            </p>
-          </li>
-          <li className="border-t border-border py-5">
-            <h3 className="text-heading-lg text-ink">{CHECKS.length} checks</h3>
-            <p className="mt-2 text-body text-ink-secondary">
-              {list(CHECKS.map((c) => c.name))}, each charging for one kind of problem up to a set limit.
-            </p>
-          </li>
-          <li className="border-t border-border py-5">
-            <h3 className="text-heading-lg text-ink">What it doesn&rsquo;t judge</h3>
-            <p className="mt-2 text-body text-ink-secondary">
-              Who owns the data, where it came from, what it costs, or anything that isn&rsquo;t a table.
-            </p>
-          </li>
-        </ul>
-      </Section>
-
       <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="readiness">
         <SectionHeader
           id="readiness"
@@ -1198,6 +1196,28 @@ const BenchmarksPage = () => {
             <Meter label="CleanML table sides flagged" value={SEPARATION.pairSides.flagged} of={SEPARATION.pairSides.of} color="dirty" />
           </ResultCard>
         </div>
+      </Section>
+
+      <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="layers">
+        <SectionHeader id="layers" title="What each layer is for" />
+        <div className="grid gap-6 md:grid-cols-2">
+          {LAYERS.map((l) => (
+            <Card key={l.id} as="section" aria-labelledby={l.id} className="p-5 md:p-6">
+              <h3 id={l.id} className="text-heading-lg text-ink">
+                {l.title}
+              </h3>
+              <dl className="mt-4 divide-y divide-border-light border-t border-border-light">
+                {l.rows.map(([term, text]) => (
+                  <div key={term} className="grid grid-cols-[5rem_1fr] gap-4 py-3">
+                    <dt className="text-body-sm text-ink-muted">{term}</dt>
+                    <dd className="text-body text-ink">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Card>
+          ))}
+        </div>
+        <p className="mt-4 text-body-sm text-ink-muted">Neither judges who owns the data, where it came from or what it costs.</p>
       </Section>
 
       <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="unseen">
