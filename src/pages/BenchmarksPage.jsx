@@ -96,8 +96,6 @@ const HELD_V = HELD_VERSIONS[HELD_VERSIONS.length - 1].version;
 // The versions held-out sets 8 and 9, the attack cases and the sample tests were run on together
 const TESTED_VERSIONS = BOARD_VERSIONS.slice(0, 6);
 const LAST_TESTED = TESTED_VERSIONS[TESTED_VERSIONS.length - 1].version;
-const SHIPPED = BOARD_VERSIONS.filter((v) => v.shipped).map((v) => v.version);
-const DEVELOPMENT = BOARD_VERSIONS.filter((v) => !v.shipped).map((v) => v.version);
 const pct = (n) => `${n.toFixed(1).replace(/\.0$/, '')}%`;
 const span = (values) => `${pct(Math.min(...values))} to ${pct(Math.max(...values))}`;
 
@@ -105,25 +103,12 @@ const span = (values) => `${pct(Math.min(...values))} to ${pct(Math.max(...value
 const SOURCED = BOARD_ROWS.filter((r) => r.source).length;
 
 const RUN = [
+  { label: 'Live now', text: `Quality score ${BOARD.version}, since ${BOARD.frozen}` },
   {
-    label: `Quality score ${BOARD.version}, frozen ${BOARD.frozen}`,
-    text: `${BOARD_ROWS.length} public tables in ${BOARD_FIELDS.length} industries; ${SOURCED} from OpenML and Hugging Face, ${BOARD_ROWS.length - SOURCED} with no recorded download source.`,
+    label: 'Board',
+    text: `${BOARD_ROWS.length} public tables in ${BOARD_FIELDS.length} industries; ${SOURCED} from OpenML and Hugging Face, ${BOARD_ROWS.length - SOURCED} with no recorded download source`,
   },
-  {
-    label: 'Calibration, not proof',
-    text: 'The rules were tuned on these files, so this shows how well the score fits them, not how it does on data it has never seen.',
-  },
-  {
-    label: 'On data it had never seen',
-    text: `Held-out sets 9 to 15, real exports picked after the versions they test were frozen and labelled before download: no version met all its marks on set 9, 0.12 matched ${LAST_TESTED} on set 10, ${HELD_V} ranked good above dirty ahead of 0.12 on sets 11 and 12, within the margin, and on set 15 its score followed the errors added to good tables about twice as closely as 0.12 and ${LAST_TESTED}, on too few tables to decide (below). ${LAST_V} has scored no held-out set yet.`,
-  },
-];
-
-const CALIBRATION = [
-  { value: `${METHOD.marks.good90} of ${METHOD.marks.good}`, note: 'known-good corpus files score 90 or more' },
-  { value: `${METHOD.marks.dirty70} of ${METHOD.marks.dirty}`, note: 'known-dirty corpus files score under 70' },
-  { value: `${METHOD.marks.goodAboveDirtyPct}%`, note: 'of good and dirty pairs put the good file higher' },
-  { value: `${METHOD.marks.pairsInOrder} of ${METHOD.marks.pairs}`, note: 'clean and dirty twins put the clean copy higher or level' },
+  { label: 'Unseen data', text: `No held-out set has scored ${LAST_V} yet; sets 7 to 15 tested earlier versions` },
 ];
 
 /** Values lead, names follow; absolutely placed by its chart. */
@@ -984,6 +969,34 @@ const Lookup = () => {
   );
 };
 
+/** Dated results, newest first. */
+const ResultsLog = ({ entries }) => (
+  <ol className="grid gap-x-12 md:grid-cols-2">
+    {entries.map((entry) => (
+      <li key={entry.date} className="border-t border-border py-5">
+        <h3 className="text-heading-lg text-ink">{entry.date}</h3>
+        <p className="mt-1 text-body text-ink-secondary">{entry.text}</p>
+        {entry.links && (
+          <span className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+            {entry.links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                {...NEW_TAB}
+                className="inline-flex items-center gap-1 rounded text-body-sm font-medium text-ink underline decoration-border underline-offset-4 hover:decoration-ink"
+              >
+                {l.label}
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="sr-only"> (opens in new tab)</span>
+              </a>
+            ))}
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+);
+
 const BenchmarksPage = () => {
   usePageMeta({ ...PAGE_META['/benchmarks'], path: '/benchmarks' });
 
@@ -1239,22 +1252,12 @@ const BenchmarksPage = () => {
         <SectionHeader
           id="versions"
           title="How each version ranked the same datasets"
-          lede={`We keep every version's scores and can run each one again. ${list(SHIPPED)} shipped in the product; ${list(
-            DEVELOPMENT
-          )} were development steps. A better score ranks known-good datasets above known-dirty ones; under each version is the share of good-and-dirty pairs it put in that order.`}
+          lede="Every version's scores are kept and can be run again. Under each version, how often it put known-good above known-dirty."
         />
         <ChartCard
           id="chart-versions"
           title="Rank by version"
-          note={`The ${MOVERS.length / 2} known-good and ${MOVERS.length / 2} known-dirty datasets whose rank moved most from ${
-            BOARD_VERSIONS[0].version
-          } to ${BOARD_VERSIONS[BOARD_VERSIONS.length - 1].version}, ranked among themselves; tied datasets share a rank. The percentages cover all ${
-            BOARD_VERSIONS[0].good + BOARD_VERSIONS[0].dirty
-          } labelled files: the ${BOARD_VERSIONS[0].good} known-good datasets, and ${BOARD_VERSIONS[0].dirty} known-dirty files made of the board's ${
-            DIRTY_ALL.length
-          } known-dirty datasets (${DIRTY_ALL.length - DIRTY.length} shown without a score) and the copy with errors from each of the ${
-            BOARD_MARKS.pairs
-          } research pairs. Point at a rank for its score.`}
+          note={`The ${MOVERS.length} datasets whose rank moved most from ${FIRST_V} to ${LAST_V}. Point at a rank for its score.`}
           shown={`${MOVERS.length} of ${LABELLED.length} labelled datasets`}
           legend={
             <>
@@ -1262,7 +1265,15 @@ const BenchmarksPage = () => {
               <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.serious.bg}`} />}>Known dirty</Key>
             </>
           }
-          footer={`${FIRST_V} was the score live before 0.10. Every version since was tuned on this corpus, so the climb from ${pct(
+          footer={`The ${MOVERS.length / 2} known-good and ${MOVERS.length / 2} known-dirty datasets whose rank moved most from ${
+            BOARD_VERSIONS[0].version
+          } to ${BOARD_VERSIONS[BOARD_VERSIONS.length - 1].version}, ranked among themselves; tied datasets share a rank. The percentages cover all ${
+            BOARD_VERSIONS[0].good + BOARD_VERSIONS[0].dirty
+          } labelled files: the ${BOARD_VERSIONS[0].good} known-good datasets, and ${BOARD_VERSIONS[0].dirty} known-dirty files made of the board's ${
+            DIRTY_ALL.length
+          } known-dirty datasets (${DIRTY_ALL.length - DIRTY.length} shown without a score) and the copy with errors from each of the ${
+            BOARD_MARKS.pairs
+          } research pairs. ${FIRST_V} was the score live before 0.10. Every version since was tuned on this corpus, so the climb from ${pct(
             BOARD_VERSIONS[0].goodAboveDirtyPct
           )} to ${pct(BOARD_VERSIONS[BOARD_VERSIONS.length - 1].goodAboveDirtyPct)} shows fit, not accuracy: on files none of them had seen, every version from ${FIRST_V} to ${LAST_TESTED} put the good file higher in ${span(
             HELDOUT9.goodAboveDirtyRange
@@ -1396,89 +1407,61 @@ const BenchmarksPage = () => {
         <SectionHeader
           id="how-we-test-title"
           title="How each test is run"
-          lede="How the tests above are run, so you can judge how far to trust each figure."
+          lede="So you can judge how far to trust each figure."
         />
         <ul className="grid gap-x-12 md:grid-cols-2">
           {HOW_WE_TEST.map((item) => (
-            <li key={item.title} id={item.id} className="border-t border-border py-6">
+            <li key={item.title} id={item.id} className="border-t border-border py-4">
               <h3 className="text-heading-lg text-ink">{item.title}</h3>
-              <p className="mt-2 text-body text-ink-secondary">{item.text}</p>
-              {item.links && (
-                <span className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-                  {item.links.map((l) => (
-                    <a
-                      key={l.href}
-                      href={l.href}
-                      {...NEW_TAB}
-                      className="inline-flex items-center gap-1 rounded text-body-sm font-medium text-ink underline decoration-border underline-offset-4 hover:decoration-ink"
-                    >
-                      {l.label}
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span className="sr-only"> (opens in new tab)</span>
-                    </a>
-                  ))}
-                </span>
-              )}
+              <More label="How" className="mt-2">
+                <p>{item.text}</p>
+                {item.links && (
+                  <span className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                    {item.links.map((l) => (
+                      <a
+                        key={l.href}
+                        href={l.href}
+                        {...NEW_TAB}
+                        className="inline-flex items-center gap-1 rounded text-body-sm font-medium text-ink underline decoration-border underline-offset-4 hover:decoration-ink"
+                      >
+                        {l.label}
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span className="sr-only"> (opens in new tab)</span>
+                      </a>
+                    ))}
+                  </span>
+                )}
+              </More>
             </li>
           ))}
         </ul>
       </Section>
 
       <Section spacing="none" id="changelog" className="pb-16 md:pb-24" aria-labelledby="changelog-title">
-        <SectionHeader id="changelog-title" title="Results by date" lede="The main results on this page, with the day each was recorded." />
-        <ol className="grid gap-x-12 md:grid-cols-2">
-          {RESULTS_LOG.map((entry) => (
-            <li key={entry.date} className="border-t border-border py-5">
-              <h3 className="text-heading-lg text-ink">{entry.date}</h3>
-              <p className="mt-1 text-body text-ink-secondary">{entry.text}</p>
-              {entry.links && (
-                <span className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-                  {entry.links.map((l) => (
-                    <a
-                      key={l.href}
-                      href={l.href}
-                      {...NEW_TAB}
-                      className="inline-flex items-center gap-1 rounded text-body-sm font-medium text-ink underline decoration-border underline-offset-4 hover:decoration-ink"
-                    >
-                      {l.label}
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span className="sr-only"> (opens in new tab)</span>
-                    </a>
-                  ))}
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
+        <SectionHeader id="changelog-title" title="Results by date" />
+        <ResultsLog entries={RESULTS_LOG.slice(0, 2)} />
+        <More label={`Earlier results (${RESULTS_LOG.length - 2})`}>
+          <ResultsLog entries={RESULTS_LOG.slice(2)} />
+        </More>
       </Section>
 
       <Section spacing="none" id="method" className="border-t border-border py-16 md:py-24" aria-labelledby="method-title">
         <SectionHeader
           id="method-title"
           title="How the score works"
-          lede={`Appraisal ${METHOD.version}, in the product since ${METHOD.since}, scores every dataset with one formula: 100 times the product of ${CHECKS.length} checks, rounded down. Each check falls to zero at the share below, or as noted.`}
+          lede={`100 times the product of ${CHECKS.length} checks, rounded down. ${METHOD.version}, live since ${METHOD.since}.`}
         />
         <ol className="grid gap-x-12 md:grid-cols-2">
           {CHECKS.map((c) => (
-            <li key={c.name} className="border-t border-border py-5">
+            <li key={c.name} className="border-t border-border py-4">
               <h3 className="text-heading-lg text-ink">{c.name}</h3>
-              <p className="mt-1 text-body text-ink-secondary">{c.counts}</p>
-              <p className="mt-2 text-body-sm text-ink-muted">{c.zero ? `Zero at ${c.zero}` : c.limit}</p>
+              <More label="What it counts" className="mt-2">
+                <p>{c.counts}</p>
+                <p className="mt-2 text-ink-muted">{c.zero ? `Zero at ${c.zero}` : c.limit}</p>
+              </More>
             </li>
           ))}
         </ol>
-        <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-border pt-8 lg:grid-cols-4">
-          {CALIBRATION.map((c) => (
-            <div key={c.note} className="flex flex-col">
-              <dt className="text-body-sm text-ink-secondary">{c.note}</dt>
-              <dd className="order-first text-page-title font-semibold text-ink">{c.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-6 text-body-sm text-ink-muted">
-          Calibrated on a 439-file corpus that includes the datasets and pairs above. Those files helped build the
-          score, so they show how it was tuned, not proof that it works.
-        </p>
       </Section>
 
       <PageClose
