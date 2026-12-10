@@ -97,3 +97,96 @@ export const DamageChart = ({ model, sets }) => {
     </figure>
   );
 };
+
+/** For each model, the rank agreement of the score and of label signal with the model's accuracy, on 0 to 1. */
+export const RankDots = ({ rows }) => {
+  const [box, W] = useWidth(520);
+  const P = { l: 52, r: 24, t: 14 };
+  const row = 46;
+  const H = P.t + rows.length * row + 22;
+  const x = (v) => P.l + v * (W - P.l - P.r);
+  return (
+    <div ref={box} className="min-w-0">
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.model}: score ${r.score}, label signal ${r.signal}`).join('; ')}>
+        {[0, 0.5, 1].map((t) => (
+          <g key={t}>
+            <line x1={x(t)} x2={x(t)} y1={P.t - 6} y2={H - 20} className="stroke-border" />
+            <text x={x(t)} y={H - 4} textAnchor="middle" fontSize="11" className="fill-ink-muted">
+              {t}
+            </text>
+          </g>
+        ))}
+        {rows.map((r, i) => {
+          const cy = P.t + i * row + row / 2;
+          return (
+            <g key={r.model}>
+              <text x={0} y={cy + 4} fontSize="12" fontWeight="600" className="fill-ink">
+                {r.model}
+              </text>
+              <line x1={x(r.score)} x2={x(r.signal)} y1={cy} y2={cy} strokeWidth="2" className="stroke-border" />
+              <circle cx={x(r.score)} cy={cy} r="6" className="fill-ink-secondary" />
+              <text x={x(r.score)} y={cy - 11} textAnchor="middle" fontSize="11" className="fill-ink-secondary">
+                {r.score}
+              </text>
+              <circle cx={x(r.signal)} cy={cy} r="6" className={TEAL.fill} />
+              <text x={x(r.signal)} y={cy - 11} textAnchor="middle" fontSize="11" fontWeight="600" className="fill-ink">
+                {r.signal}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+};
+
+/** For each kind of damage, how often the score and label signal order damaged copies as the model does; 50% is chance. */
+export const AgreementDots = ({ rows }) => {
+  const [box, W] = useWidth(520);
+  const P = { l: 120, r: 36, t: 8 };
+  const row = 34;
+  const H = P.t + rows.length * row + 22;
+  const x = (v) => P.l + ((v - 40) / 60) * (W - P.l - P.r);
+
+  return (
+    <div ref={box} className="min-w-0">
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.damage}: score ${r.score}%, label signal ${r.signal ?? 'no pairs'}`).join('; ')}>
+        {[50, 75, 100].map((t) => (
+          <g key={t}>
+            <line x1={x(t)} x2={x(t)} y1={P.t} y2={H - 20} strokeDasharray={t === 50 ? '4 4' : undefined} className={t === 50 ? 'stroke-ink-muted' : 'stroke-border'} />
+            <text x={x(t)} y={H - 4} textAnchor="middle" fontSize="11" className="fill-ink-muted">
+              {t === 50 ? '50%, chance' : `${t}%`}
+            </text>
+          </g>
+        ))}
+        {rows.map((r, i) => {
+          const cy = P.t + i * row + row / 2;
+          return (
+            <g key={r.damage}>
+              <text x={0} y={cy + 4} fontSize="12" className="fill-ink">
+                {r.damage}
+              </text>
+              {r.signal != null && <line x1={x(r.signal)} x2={x(r.score)} y1={cy} y2={cy} strokeWidth="2" className="stroke-border" />}
+              <circle cx={x(r.score)} cy={cy} r="5.5" className="fill-ink-secondary" />
+              <text x={x(r.score) + 10} y={cy + 4} fontSize="11" className="fill-ink-secondary">
+                {r.signal != null ? r.score.toFixed(1) : ''}
+              </text>
+              {r.signal != null ? (
+                <g>
+                  <circle cx={x(r.signal)} cy={cy} r="5.5" className={TEAL.fill} />
+                  <text x={x(r.signal) - 10} y={cy + 4} textAnchor="end" fontSize="11" fontWeight="600" className="fill-ink">
+                    {r.signal.toFixed(1)}
+                  </text>
+                </g>
+              ) : (
+                <text x={x(r.score) + 10} y={cy + 4} fontSize="11" className="fill-ink-muted">
+                  {r.score.toFixed(1)}; label signal: no pairs
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+};
