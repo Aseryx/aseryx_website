@@ -9,9 +9,9 @@
  * - DAMAGE_AGREEMENT: aseryx_research 0-14/damage-agreement.csv, the risk arm, 0.14.0 columns. For each kind of
  *   damage, the share of pairs of damaged copies of one table that a reading orders as the trained model's accuracy
  *   does; 50% is chance. Duplicated rows give label signal no pairs.
- * - POINTS_LOST: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14-confirmation.md, B9: mean row accuracy
- *   of language models fine-tuned on the same 29 tables, clean and damaged. Wrong labels at 30% ran on two seeds,
- *   every other set on one; there are no intervals.
+ * - TRAINING_SETS: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14-confirmation.md,
+ *   B9: language models fine-tuned on the same 29 tables, clean and damaged, and the same sets appraised by 0.14.
+ *   Wrong labels at 30% ran on two seeds, every other set on one; five sets per model; there are no intervals.
  * - SEPARATION: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14l-2-text-codes.md, the build 0.14 ships
  *   (the release equals it on every output, release-compare above).
  */
@@ -33,26 +33,30 @@ export const DAMAGE_AGREEMENT = [
   { damage: 'Duplicated rows', score: 52.9, signal: null },
 ];
 
-/** Mean row accuracy, in points, on the clean tables and on each damaged set. */
-export const POINTS_LOST = [
+/**
+ * B9, the 0.14 (stack) column: each training set's mean row accuracy for the model fine-tuned on it, and the same
+ * set's mean score and mean label signal (ppm) over its 29 tables. `rate` is the share of damaged rows; `damage`
+ * names the damage, `wrong` (TV3, wrong labels), `blank` (TV6) or `dup` (TV1).
+ */
+export const TRAINING_SETS = [
   {
-    model: '9B model',
-    clean: 59.48,
+    model: '1.7B',
     sets: [
-      { damage: 'Wrong labels, 15%', accuracy: 52.58 },
-      { damage: 'Wrong labels, 30%', accuracy: 47.29 },
-      { damage: 'Blank cells, 30%', accuracy: 55.54 },
-      { damage: 'Duplicated rows, 30%', accuracy: 56.29 },
+      { damage: 'clean', rate: 0, accuracy: 53.19, score: 95.66, signal: 872748 },
+      { damage: 'wrong', rate: 5, accuracy: 51.21, score: 95.48, signal: 818903 },
+      { damage: 'wrong', rate: 30, accuracy: 45.54, score: 95.31, signal: 644640 },
+      { damage: 'wrong', rate: 60, accuracy: 36.0, score: 95.24, signal: 546838 },
+      { damage: 'wrong', rate: 80, accuracy: 27.69, score: 95.34, signal: 618153 },
     ],
   },
   {
-    model: '1.7B model',
-    clean: 53.19,
+    model: '9B',
     sets: [
-      { damage: 'Wrong labels, 5%', accuracy: 51.21 },
-      { damage: 'Wrong labels, 30%', accuracy: 45.54 },
-      { damage: 'Wrong labels, 60%', accuracy: 36.0 },
-      { damage: 'Wrong labels, 80%', accuracy: 27.69 },
+      { damage: 'clean', rate: 0, accuracy: 59.48, score: 95.66, signal: 872748 },
+      { damage: 'wrong', rate: 15, accuracy: 52.58, score: 95.45, signal: 740750 },
+      { damage: 'wrong', rate: 30, accuracy: 47.29, score: 95.31, signal: 644640 },
+      { damage: 'blank', rate: 30, accuracy: 55.54, score: 69.55, signal: 823761 },
+      { damage: 'dup', rate: 30, accuracy: 56.29, score: 71.24, signal: 872748 },
     ],
   },
 ];
