@@ -10,12 +10,12 @@ export const bandOf = (score) => (score == null ? null : BANDS.find((b) => score
 
 /**
  * The formula the method section describes: its public version, the day it entered the product
- * (RELEASE_DATE until the release sets it) and its calibration on the 439-file corpus, from the
+ * and its calibration on the 439-file corpus, from the
  * frozen 0.14 corpus run in aseryx_benchmarks.
  */
 export const METHOD = {
   version: '0.14',
-  since: 'RELEASE_DATE',
+  since: 'Dec 10, 2026',
   marks: { good90: 76, good: 82, dirty70: 18, dirty: 65, goodAboveDirtyPct: 92.3, pairsInOrder: 15, pairs: 15 },
 };
 

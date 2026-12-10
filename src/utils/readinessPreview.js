@@ -1,9 +1,9 @@
 import { bandOf } from '../data/benchmarks.js';
 
 /**
- * Rough readiness preview from a provider's answers, shaped like appraisal 0.13
+ * Rough readiness preview from a provider's answers, shaped like appraisal 0.14
  * (score = 100 x the product of its five checks) but run on estimates, not
- * data. Like 0.13 it scores tables only. It returns a band and per-check
+ * data. Like 0.14 it scores tables only. It returns a band and per-check
  * statuses, never a number or a price. Rights and provenance are needed to
  * list but are not scored, so they come back apart from the checks.
  */
@@ -125,7 +125,7 @@ export const DEFAULT_ANSWERS = {
 // - structure reaches 0 at 10% of entries: 10% off at about 1% (some), half
 //   at about 5% (many);
 // - cell quality reaches 0 at 20% of values, file-wide, taken at each range's
-//   midpoint. 0.13 also tests the worst column alone, so one column full of
+//   midpoint. 0.14 also tests the worst column alone, so one column full of
 //   bad values can cost more than this;
 // - completeness costs blanks their share of the values and no more, taken at
 //   each range's midpoint (40% for over 30%);
@@ -152,7 +152,7 @@ export function previewReadiness(answers) {
     rights === 'unsure' && 'Confirm who holds the rights before anything is shared',
   ].filter(Boolean);
 
-  // 0.13 reads tables only (CSV, TSV, JSON and JSONL), so other data gets no band.
+  // 0.14 reads tables only (CSV, TSV, JSON and JSONL), so other data gets no band.
   if (!tabular) {
     return { state: 'unscored', tabular, band: null, checks: [], fixFirst: [], beforeListing };
   }

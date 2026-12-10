@@ -5,7 +5,7 @@ import { BAND_COLOR } from '../benchmarks/bandColor.js';
 import { bandOf } from '../../data/benchmarks.js';
 import BOARD_ROWS from '../../data/readinessBoard.js';
 
-// A public table from the readiness board, so the certificate shows a real 0.13
+// A public table from the readiness board, so the certificate shows a real 0.14
 // result. The board keeps only the weakest check's figure, so that is the one shown.
 const TABLE = BOARD_ROWS.find((r) => r.key === 'diabetes_indicators');
 const BAND = bandOf(TABLE.score);
