@@ -190,3 +190,44 @@ export const AgreementDots = ({ rows }) => {
     </div>
   );
 };
+
+const Cells = ({ n, filled, className, size = 'h-3 w-3' }) => (
+  <ul className="mt-3 flex flex-wrap gap-[3px]" aria-hidden="true">
+    {Array.from({ length: n }, (_, i) => (
+      <li key={i} className={`${size} rounded-[2px] ${i < filled ? className : 'border border-border'}`} />
+    ))}
+  </ul>
+);
+
+const Cell = ({ count, of, text, cells }) => (
+  <div className="rounded-xl border border-border-light p-4">
+    <p className="text-body-sm text-ink-secondary">
+      <span className="text-heading-lg font-semibold tabular-nums text-ink">
+        {count} of {of}
+      </span>{' '}
+      {text}
+    </p>
+    {cells}
+  </div>
+);
+
+/** Where the separation flag fired: on tables built for the test, with and without a planted copy of the label, and on real files. */
+export const SeparationMatrix = ({ planted, clean, realFiles, pairSides }) => (
+  <div className="grid gap-6 sm:grid-cols-2">
+    <div className="space-y-3">
+      <p className="text-body-sm font-medium text-ink">Tables built for the test</p>
+      <Cell count={planted.flagged} of={planted.of} text="with a planted copy of the label: caught" cells={<Cells n={planted.of} filled={planted.flagged} className={TEAL.bg} />} />
+      <Cell count={clean.flagged} of={clean.of} text="the same tables, clean: flagged" cells={<Cells n={clean.of} filled={clean.flagged} className={CORAL.bg} />} />
+    </div>
+    <div className="space-y-3">
+      <p className="text-body-sm font-medium text-ink">Real files</p>
+      <Cell
+        count={realFiles.flagged}
+        of={realFiles.of}
+        text="files in the census: flagged"
+        cells={<Cells n={realFiles.of} filled={realFiles.flagged} className="bg-ink-secondary" size="h-1.5 w-1.5" />}
+      />
+      <Cell count={pairSides.flagged} of={pairSides.of} text="CleanML table sides: flagged" cells={<Cells n={pairSides.of} filled={pairSides.flagged} className={CORAL.bg} />} />
+    </div>
+  </div>
+);
