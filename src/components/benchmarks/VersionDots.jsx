@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BAND_COLOR } from './bandColor.js';
+import { versionStage } from '../../data/benchmarks.js';
 
 /**
  * Every labelled board file under every version of the score: one column per version, known good on the left half
@@ -49,7 +50,7 @@ const VersionDots = ({ versions, rows }) => {
               {v.version}
             </text>
             <text x={PAD.l + col * i + col / 2} y={34} textAnchor="middle" fontSize="11" className="fill-ink-muted">
-              {v.status === 'live now' ? 'live now' : v.shipped ? 'shipped' : 'development'}
+              {versionStage(v)}
             </text>
             <text x={PAD.l + col * i + col / 2} y={51} textAnchor="middle" fontSize="12" fontWeight="600" className="fill-ink">
               {v.goodAboveDirtyPct.toFixed(1)}%
