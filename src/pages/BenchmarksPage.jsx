@@ -14,6 +14,7 @@ import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
 import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
 import { DAMAGE_AGREEMENT, LAYER1, POINTS_LOST, RELEASE_PAGE, SEPARATION, SIGNAL_BANDS } from '../data/layerTests.js';
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
+import VersionDots from '../components/benchmarks/VersionDots.jsx';
 import { NEW_TAB } from '../utils/links.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
 import { PAGE_META } from '../config/pageMeta.js';
@@ -1048,6 +1049,25 @@ const BenchmarksPage = () => {
           title="Layer 1: readiness"
           lede={`Is the table clean and well-formed? A score from 0 to 100, proven for every appraisal. ${LAST_V} on each group of tests.`}
         />
+        <div className="mb-6">
+          <ChartCard
+            id="chart-dots"
+            title="Every dataset under every version"
+            note={`The board's ${LABELLED.length} labelled datasets, scored by each version from ${FIRST_V} to ${LAST_V}. Above each column, how often it put known-good above known-dirty.`}
+            legend={
+              <>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Known good, left</Key>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.serious.bg}`} />}>Known dirty, right</Key>
+                <Key swatch={<span className="h-0 w-4 border-t border-dashed border-ink-muted" />}>70 and 90</Key>
+              </>
+            }
+            footer={`Each file was labelled known good or known dirty before scoring. Within its half of a column a dot's sideways place only separates files with the same score. A file a version could not read has no dot in that column. ${FIRST_V} scored almost every file low; from 0.7 on, most known-good files sit at 90 or above.`}
+          >
+            <ScrollX end>
+              <VersionDots versions={BOARD_VERSIONS} rows={LABELLED} />
+            </ScrollX>
+          </ChartCard>
+        </div>
         <div className="grid gap-6 lg:grid-cols-2">
           <ResultCard
             id="corpus-0-14"
