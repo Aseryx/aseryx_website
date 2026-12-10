@@ -23,12 +23,13 @@ import { usePageMeta } from '../hooks/usePageMeta.jsx';
 import { PAGE_META } from '../config/pageMeta.js';
 
 /**
- * Benchmarks: how we test the quality score. The version live now on both layers: readiness (the proven score) in one
- * container per test group (corpus, held-out sets, attack cases, CleanML and Raha pairs) and signal (label signal
- * against training harm, points lost by damage type, the separation flag), then what each layer is for, the rank of
- * the same datasets under every version with the past versions' tables behind an expander, a lookup of every dataset
- * on the Dataset Readiness Board, what comes next, how each test is run, the dated results and how the score works.
- * Detail sits behind expanders. The market benchmark waits at /benchmarks/market-mock (dev only) for a fair sample.
+ * Benchmarks: how we test the quality score, one band per layer. Layer 1, readiness (the proven score): every labelled
+ * dataset under every version as a dot map, the rank chart, the board by band and by size, the cleaning pairs, the
+ * attack cases and the held-out sets, with the past versions' tables behind an expander. Layer 2, signal: what
+ * damage costs a fine-tuned model and what label signal sees, which reading ranks the training sets as the model
+ * does, agreement by damage, and the separation flag. Then a lookup of every dataset on the Dataset Readiness Board,
+ * what comes next, how each test is run, the dated results and how the score works. The chart components live in
+ * src/components/benchmarks/. The market benchmark waits at /benchmarks/market-mock (dev only) for a fair sample.
  *
  * Ids meant to be linked from outside the page, so they stay as they are:
  * #heldout9, #intervals, #heldout8, #how-we-test, #registration, #gate,
@@ -183,28 +184,78 @@ const ChartCard = ({ id, title, note, shown, legend, footer, children }) => (
   </Card>
 );
 
+const WRONG_30 = TRAINING_SETS[0].sets.find((t) => t.damage === 'wrong' && t.rate === 30);
+const CLEAN_17 = TRAINING_SETS[0].sets.find((t) => t.damage === 'clean');
+const RANK_9B = RANK_AGREEMENT.find((r) => r.model === '9B');
+
+/** Each layer's job and its headline figures, every one from layerTests.js, readinessBoard.js or benchmarks.js. */
 const LAYERS = [
   {
-    id: 'layer-readiness',
+    id: 'readiness',
+    eyebrow: 'Layer 1',
     title: 'Readiness',
+    lede: `Is the table clean and well-formed? ${LAST_V} on every test group: the board, the attack cases, the cleaning pairs and the held-out sets.`,
     rows: [
-      ['Asks', 'Is the table clean and well-formed?'],
       ['Gives', 'A score from 0 to 100 and its band'],
       ['Checks', capital(list(CHECKS.map((c) => c.name.toLowerCase())))],
       ['Trust', 'Proven for every appraisal; anyone can check the proof'],
     ],
+    figures: [
+      { value: `${METHOD.marks.good90} of ${METHOD.marks.good}`, note: 'known-good files at 90 or more' },
+      { value: pct(METHOD.marks.goodAboveDirtyPct), note: 'good above dirty, every pair' },
+      { value: `${LAYER1.attacks.property} of ${LAYER1.attacks.propertyOf}`, note: 'property attack cases held' },
+      { value: `${LAYER1.heldout.stabilityHeld} of ${LAYER1.heldout.stabilityDraws}`, note: "samples keep their file's score" },
+    ],
   },
   {
-    id: 'layer-signal',
+    id: 'signal',
+    eyebrow: 'Layer 2',
     title: 'Signal',
+    lede: 'What can a model learn from the table? Tested against models trained on clean and damaged copies of real tables.',
     rows: [
-      ['Asks', 'What can a model learn from it?'],
       ['Gives', 'Label signal, strong, moderate or weak, and the separation flag'],
       ['Reads', 'The label column you name, or the one detected'],
       ['Trust', 'Measured inside an attested enclave; it never changes the score'],
     ],
+    figures: [
+      { value: String(RANK_9B.signal), note: `label signal's rank agreement with the 9B model; the score's is ${RANK_9B.score}` },
+      { value: (CLEAN_17.accuracy - WRONG_30.accuracy).toFixed(2), note: 'points of accuracy the 1.7B model lost at 30% wrong labels' },
+      { value: `${SEPARATION.planted.flagged} of ${SEPARATION.planted.of}`, note: 'planted copies of the label caught' },
+    ],
   },
 ];
+
+/** A layer's heading band: what the layer does, beside its headline figures. */
+const LayerBand = ({ layer }) => (
+  <Section tone="secondary" spacing="compact" aria-labelledby={layer.id}>
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-end">
+      <div>
+        <p className="text-body font-semibold tabular-nums text-ink-secondary">{layer.eyebrow}</p>
+        <h2 id={layer.id} className="mt-1 text-display-lg text-ink">
+          {layer.title}
+        </h2>
+        <p className="mt-4 max-w-xl text-lede text-ink-secondary">{layer.lede}</p>
+        <dl className="mt-5 divide-y divide-border-light border-t border-border-light">
+          {layer.rows.map(([term, text]) => (
+            <div key={term} className="grid grid-cols-[4.5rem_1fr] gap-4 py-2.5">
+              <dt className="text-body-sm text-ink-muted">{term}</dt>
+              <dd className="text-body-sm text-ink">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <dl className={`grid grid-cols-2 gap-x-6 gap-y-6 ${layer.figures.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4 lg:grid-cols-2'}`}>
+        {layer.figures.map((f) => (
+          <div key={f.note} className="border-t-2 border-border pt-2">
+            <dt className="sr-only">{f.note}</dt>
+            <dd className="text-[2rem] font-semibold leading-none tabular-nums text-ink">{f.value}</dd>
+            <dd className="mt-2 text-body-sm text-ink-secondary">{f.note}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </Section>
+);
 
 
 /** A group's datasets by band, best first, with a 2px gap between bands; the counts are spelled out below it. */
@@ -1020,12 +1071,9 @@ const BenchmarksPage = () => {
         }
       />
 
-      <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="readiness">
-        <SectionHeader
-          id="readiness"
-          title="Layer 1: readiness"
-          lede={`Is the table clean and well-formed? A score from 0 to 100, proven for every appraisal. ${LAST_V} on each group of tests.`}
-        />
+      <LayerBand layer={LAYERS[0]} />
+
+      <Section spacing="none" className="py-12 md:py-16" aria-labelledby={LAYERS[0].id}>
         <div className="mb-6">
           <ChartCard
             id="chart-dots"
@@ -1043,6 +1091,35 @@ const BenchmarksPage = () => {
             <ScrollX end>
               <VersionDots versions={BOARD_VERSIONS} rows={LABELLED} />
             </ScrollX>
+          </ChartCard>
+        </div>
+        <div className="mb-6">
+          <ChartCard
+            id="chart-versions"
+            title="Rank by version"
+            note={`The ${MOVERS.length} datasets whose rank moved most from ${FIRST_V} to ${LAST_V}. Point at a rank for its score.`}
+            shown={`${MOVERS.length} of ${LABELLED.length} labelled datasets`}
+            legend={
+              <>
+                <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.ready.bg}`} />}>Known good</Key>
+                <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.serious.bg}`} />}>Known dirty</Key>
+              </>
+            }
+            footer={`The ${MOVERS.length / 2} known-good and ${MOVERS.length / 2} known-dirty datasets whose rank moved most from ${
+              BOARD_VERSIONS[0].version
+            } to ${BOARD_VERSIONS[BOARD_VERSIONS.length - 1].version}, ranked among themselves; tied datasets share a rank. The percentages cover all ${
+              BOARD_VERSIONS[0].good + BOARD_VERSIONS[0].dirty
+            } labelled files: the ${BOARD_VERSIONS[0].good} known-good datasets, and ${BOARD_VERSIONS[0].dirty} known-dirty files made of the board's ${
+              DIRTY_ALL.length
+            } known-dirty datasets (${DIRTY_ALL.length - DIRTY.length} shown without a score) and the copy with errors from each of the ${
+              BOARD_MARKS.pairs
+            } research pairs. ${FIRST_V} was the score live before 0.10. Every version since was tuned on this corpus, so the climb from ${pct(
+              BOARD_VERSIONS[0].goodAboveDirtyPct
+            )} to ${pct(BOARD_VERSIONS[BOARD_VERSIONS.length - 1].goodAboveDirtyPct)} shows fit, not accuracy: on files none of them had seen, every version from ${FIRST_V} to ${LAST_TESTED} put the good file higher in ${span(
+              HELDOUT9.goodAboveDirtyRange
+            )} of pairs (held-out sets, below).`}
+          >
+            <VersionRanks />
           </ChartCard>
         </div>
         <div className="space-y-6">
@@ -1151,147 +1228,6 @@ const BenchmarksPage = () => {
             </div>
           </ChartCard>
         </div>
-        <p className="mt-4 text-body-sm text-ink-muted">
-          <a className="underline underline-offset-2 hover:text-ink" href={RELEASE_PAGE} {...NEW_TAB}>
-            The {LAST_V} release record
-          </a>{' '}
-          has every figure and how it was measured.
-        </p>
-      </Section>
-
-      <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="signal">
-        <SectionHeader
-          id="signal"
-          title="Layer 2: signal"
-          lede="What can a model learn from the table? Readings taken inside an attested enclave, beside the score."
-        />
-        <div className="mb-6">
-          <ChartCard
-            id="signal-points-lost"
-            title="What damage costs a model, and what label signal sees"
-            note="Language models fine-tuned on the same 29 tables, clean and damaged. Above, mean accuracy; below, the training set's mean label signal, on the same axis of rows damaged."
-            legend={
-              <>
-                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.serious.bg}`} />}>Accuracy, wrong labels</Key>
-                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal, wrong labels</Key>
-                <Key swatch={<span className="h-2.5 w-2.5 rounded-[2px] border-[1.75px] border-ink-secondary" />}>Blank cells, another damage</Key>
-                <Key swatch={<span className="h-2.5 w-2.5 rotate-45 border-[1.75px] border-ink-secondary" />}>Duplicated rows, another damage</Key>
-              </>
-            }
-            footer="From the 0.14 confirmation, B9 (8 December 2026): mean row accuracy on each set, and the sets appraised by 0.14. Wrong labels at 30% ran on two seeds, every other set on one, so there are no intervals. Blank cells and duplicated rows are other damages at 30%, drawn beside the wrong-label line, not on it. More damage types and rates are pending the training study."
-          >
-            <div className="grid gap-8 md:grid-cols-2 [&>*]:min-w-0">
-              {TRAINING_SETS.map((m) => (
-                <DamageChart key={m.model} model={m.model} sets={m.sets} />
-              ))}
-            </div>
-          </ChartCard>
-        </div>
-        <div className="grid gap-6 lg:grid-cols-2">
-          <ChartCard
-            id="signal-rank"
-            title="Which reading ranks the training sets as the model does"
-            note="Rank agreement with the model's accuracy over its five training sets, from 0 (none) to 1 (the same order)."
-            legend={
-              <>
-                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Score</Key>
-                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal</Key>
-              </>
-            }
-            footer="Spearman rank correlation from B9 of the 0.14 confirmation, on 0.14. Five sets per model, so one swapped pair moves it a long way. On 0.13 label signal read 0.9 on the 9B too."
-          >
-            <RankDots rows={RANK_AGREEMENT.map((r) => ({ ...r, model: `${r.model} model` }))} />
-          </ChartCard>
-
-          <ChartCard
-            id="signal-harm"
-            title="Label signal and the score against training harm"
-            note="Copies of real tables damaged on purpose, and a tree model trained on each: how often a reading orders two copies as the model's accuracy does."
-            legend={
-              <>
-                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Score</Key>
-                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal</Key>
-              </>
-            }
-            footer={`Label signal is how well the other columns predict the label: strong at ${fmt(SIGNAL_BANDS.strong)} ppm or more, moderate at ${fmt(
-              SIGNAL_BANDS.moderate
-            )}. The tree model, risk arm, from the ${LAST_V} release record, which has the linear model and every reading. Duplicated rows give label signal nothing to order.`}
-          >
-            <AgreementDots rows={DAMAGE_AGREEMENT} />
-          </ChartCard>
-
-
-
-          <div className="lg:col-span-2">
-            <ChartCard
-              id="signal-separation"
-              title="Separation flag"
-              note="Raised when one column alone separates the label almost perfectly, which is how a copy of the label shows up."
-              footer={`A copy of the label was planted as a number column and as a text column in ${SEPARATION.planted.of} tables; the flag missed three whose smallest class has one row. The same tables clean, ${fmt(
-                SEPARATION.realFiles.of
-              )} real files and both sides of ${SEPARATION.pairSides.of / 2} CleanML pairs show how often it fires without a planted copy.`}
-            >
-              <SeparationMatrix {...SEPARATION} />
-            </ChartCard>
-          </div>
-        </div>
-      </Section>
-
-      <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="layers">
-        <SectionHeader id="layers" title="What each layer is for" />
-        <div className="grid gap-6 md:grid-cols-2">
-          {LAYERS.map((l) => (
-            <Card key={l.id} as="section" aria-labelledby={l.id} className="p-5 md:p-6">
-              <h3 id={l.id} className="text-heading-lg text-ink">
-                {l.title}
-              </h3>
-              <dl className="mt-4 divide-y divide-border-light border-t border-border-light">
-                {l.rows.map(([term, text]) => (
-                  <div key={term} className="grid grid-cols-[5rem_1fr] gap-4 py-3">
-                    <dt className="text-body-sm text-ink-muted">{term}</dt>
-                    <dd className="text-body text-ink">{text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Card>
-          ))}
-        </div>
-        <p className="mt-4 text-body-sm text-ink-muted">Neither judges who owns the data, where it came from or what it costs.</p>
-      </Section>
-
-      <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="versions">
-        <SectionHeader
-          id="versions"
-          title="How each version ranked the same datasets"
-          lede="Every version's scores are kept and can be run again. Under each version, how often it put known-good above known-dirty."
-        />
-        <ChartCard
-          id="chart-versions"
-          title="Rank by version"
-          note={`The ${MOVERS.length} datasets whose rank moved most from ${FIRST_V} to ${LAST_V}. Point at a rank for its score.`}
-          shown={`${MOVERS.length} of ${LABELLED.length} labelled datasets`}
-          legend={
-            <>
-              <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.ready.bg}`} />}>Known good</Key>
-              <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.serious.bg}`} />}>Known dirty</Key>
-            </>
-          }
-          footer={`The ${MOVERS.length / 2} known-good and ${MOVERS.length / 2} known-dirty datasets whose rank moved most from ${
-            BOARD_VERSIONS[0].version
-          } to ${BOARD_VERSIONS[BOARD_VERSIONS.length - 1].version}, ranked among themselves; tied datasets share a rank. The percentages cover all ${
-            BOARD_VERSIONS[0].good + BOARD_VERSIONS[0].dirty
-          } labelled files: the ${BOARD_VERSIONS[0].good} known-good datasets, and ${BOARD_VERSIONS[0].dirty} known-dirty files made of the board's ${
-            DIRTY_ALL.length
-          } known-dirty datasets (${DIRTY_ALL.length - DIRTY.length} shown without a score) and the copy with errors from each of the ${
-            BOARD_MARKS.pairs
-          } research pairs. ${FIRST_V} was the score live before 0.10. Every version since was tuned on this corpus, so the climb from ${pct(
-            BOARD_VERSIONS[0].goodAboveDirtyPct
-          )} to ${pct(BOARD_VERSIONS[BOARD_VERSIONS.length - 1].goodAboveDirtyPct)} shows fit, not accuracy: on files none of them had seen, every version from ${FIRST_V} to ${LAST_TESTED} put the good file higher in ${span(
-            HELDOUT9.goodAboveDirtyRange
-          )} of pairs (above).`}
-        >
-          <VersionRanks />
-        </ChartCard>
         <More label={`Past versions: ${FIRST_V} to ${HELD_V} on every test`} className="mt-6 rounded-2xl border border-border p-5 md:p-6">
           <div id="past-versions" className="space-y-6 pt-2">
             <p>
@@ -1373,7 +1309,7 @@ const BenchmarksPage = () => {
                 more formats.
               </p>
             </li>
-  
+
           </ul>
         <div className="mt-6">
             <ChartCard
@@ -1390,6 +1326,87 @@ const BenchmarksPage = () => {
           </div>
           </div>
         </More>
+        <p className="mt-4 text-body-sm text-ink-muted">
+          <a className="underline underline-offset-2 hover:text-ink" href={RELEASE_PAGE} {...NEW_TAB}>
+            The {LAST_V} release record
+          </a>{' '}
+          has every figure and how it was measured.
+        </p>
+      </Section>
+
+      <LayerBand layer={LAYERS[1]} />
+
+      <Section spacing="none" className="py-12 md:py-16" aria-labelledby={LAYERS[1].id}>
+        <div className="mb-6">
+          <ChartCard
+            id="signal-points-lost"
+            title="What damage costs a model, and what label signal sees"
+            note="Language models fine-tuned on the same 29 tables, clean and damaged. Above, mean accuracy; below, the training set's mean label signal, on the same axis of rows damaged."
+            legend={
+              <>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.serious.bg}`} />}>Accuracy, wrong labels</Key>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal, wrong labels</Key>
+                <Key swatch={<span className="h-2.5 w-2.5 rounded-[2px] border-[1.75px] border-ink-secondary" />}>Blank cells, another damage</Key>
+                <Key swatch={<span className="h-2.5 w-2.5 rotate-45 border-[1.75px] border-ink-secondary" />}>Duplicated rows, another damage</Key>
+              </>
+            }
+            footer="From the 0.14 confirmation, B9 (8 December 2026): mean row accuracy on each set, and the sets appraised by 0.14. Wrong labels at 30% ran on two seeds, every other set on one, so there are no intervals. Blank cells and duplicated rows are other damages at 30%, drawn beside the wrong-label line, not on it. More damage types and rates are pending the training study."
+          >
+            <div className="grid gap-8 md:grid-cols-2 [&>*]:min-w-0">
+              {TRAINING_SETS.map((m) => (
+                <DamageChart key={m.model} model={m.model} sets={m.sets} />
+              ))}
+            </div>
+          </ChartCard>
+        </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <ChartCard
+            id="signal-rank"
+            title="Which reading ranks the training sets as the model does"
+            note="Rank agreement with the model's accuracy over its five training sets, from 0 (none) to 1 (the same order)."
+            legend={
+              <>
+                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Score</Key>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal</Key>
+              </>
+            }
+            footer="Spearman rank correlation from B9 of the 0.14 confirmation, on 0.14. Five sets per model, so one swapped pair moves it a long way. On 0.13 label signal read 0.9 on the 9B too."
+          >
+            <RankDots rows={RANK_AGREEMENT.map((r) => ({ ...r, model: `${r.model} model` }))} />
+          </ChartCard>
+
+          <ChartCard
+            id="signal-harm"
+            title="Label signal and the score against training harm"
+            note="Copies of real tables damaged on purpose, and a tree model trained on each: how often a reading orders two copies as the model's accuracy does."
+            legend={
+              <>
+                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Score</Key>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal</Key>
+              </>
+            }
+            footer={`Label signal is how well the other columns predict the label: strong at ${fmt(SIGNAL_BANDS.strong)} ppm or more, moderate at ${fmt(
+              SIGNAL_BANDS.moderate
+            )}. The tree model, risk arm, from the ${LAST_V} release record, which has the linear model and every reading. Duplicated rows give label signal nothing to order.`}
+          >
+            <AgreementDots rows={DAMAGE_AGREEMENT} />
+          </ChartCard>
+
+
+
+          <div className="lg:col-span-2">
+            <ChartCard
+              id="signal-separation"
+              title="Separation flag"
+              note="Raised when one column alone separates the label almost perfectly, which is how a copy of the label shows up."
+              footer={`A copy of the label was planted as a number column and as a text column in ${SEPARATION.planted.of} tables; the flag missed three whose smallest class has one row. The same tables clean, ${fmt(
+                SEPARATION.realFiles.of
+              )} real files and both sides of ${SEPARATION.pairSides.of / 2} CleanML pairs show how often it fires without a planted copy.`}
+            >
+              <SeparationMatrix {...SEPARATION} />
+            </ChartCard>
+          </div>
+        </div>
       </Section>
 
       <Section spacing="none" id="lookup" className="pb-16 md:pb-24" aria-labelledby="lookup-title">
