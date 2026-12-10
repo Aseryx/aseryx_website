@@ -553,7 +553,8 @@ const VersionRanks = () => {
   // The dataset under the pointer is drawn last, so its line runs over the others
   const order = on ? [...MOVERS.filter((r) => r.key !== on), MOVERS.find((r) => r.key === on)] : MOVERS;
   return (
-    <ScrollX end>
+    // Starts at the left edge, so the dataset names are in view first.
+    <ScrollX>
       <div className="relative min-w-[44rem]">
         <svg
           viewBox={`0 0 ${VR.W} ${H}`}
