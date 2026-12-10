@@ -12,6 +12,7 @@ import { BANDS, CHECKS, METHOD, bandOf } from '../data/benchmarks.js';
 import BOARD_ROWS, { BOARD, BOARD_FIELDS, BOARD_MARKS, BOARD_PAIRS } from '../data/readinessBoard.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
 import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
+import { LAYER1, RELEASE_PAGE } from '../data/layerTests.js';
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
 import { NEW_TAB } from '../utils/links.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
@@ -194,16 +195,36 @@ const ChartCard = ({ id, title, note, shown, legend, footer, children }) => (
   </Card>
 );
 
-/** A row of figures, each a value over what it counts. */
-const Figures = ({ items }) => (
-  <dl className="mb-8 grid gap-x-6 gap-y-6 border-y border-border py-6 sm:grid-cols-3">
-    {items.map((f) => (
-      <div key={f.note} className="flex flex-col">
-        <dt className="text-body-sm text-ink-secondary">{f.note}</dt>
-        <dd className="order-first text-page-title font-semibold text-ink">{f.value}</dd>
-      </div>
-    ))}
-  </dl>
+const GROUP_COLOR = { good: BAND_COLOR.ready.bg, dirty: BAND_COLOR.serious.bg, neutral: 'bg-ink-secondary' };
+
+/** A share as a bar filled to value of total, in the colour of the files it counts. */
+const Meter = ({ label, value, of, text, color = 'good' }) => (
+  <div>
+    <div className="flex items-baseline justify-between gap-4 text-body-sm">
+      <span className="text-ink-secondary">{label}</span>
+      <span className="shrink-0 font-medium tabular-nums text-ink">{text ?? `${value} of ${of}`}</span>
+    </div>
+    <div className="mt-1.5 h-2 rounded-full bg-secondary" aria-hidden="true">
+      <div className={`h-2 rounded-full ${GROUP_COLOR[color]}`} style={{ width: `${(value / of) * 100}%` }} />
+    </div>
+  </div>
+);
+
+/** One test group's result for the version live now: a short note, its figures, and the detail behind an expander. */
+const ResultCard = ({ id, title, tag, note, children, more, moreLabel }) => (
+  <Card as="figure" aria-labelledby={id} className="flex flex-col p-5 md:p-6">
+    <figcaption className="flex items-start justify-between gap-4">
+      <span>
+        <h3 id={id} className="text-heading-lg text-ink">
+          {title}
+        </h3>
+        {note && <span className="mt-1 block text-body-sm text-ink-muted">{note}</span>}
+      </span>
+      {tag && <span className="shrink-0 rounded-full border border-border px-2.5 py-0.5 text-body-sm text-ink-secondary">{tag}</span>}
+    </figcaption>
+    <div className="mt-5 flex-1 space-y-4">{children}</div>
+    {more && <More label={moreLabel}>{more}</More>}
+  </Card>
 );
 
 /** A group's datasets by band, best first, with a 2px gap between bands; the counts are spelled out below it. */
@@ -992,6 +1013,100 @@ const BenchmarksPage = () => {
         </ul>
       </Section>
 
+      <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="readiness">
+        <SectionHeader
+          id="readiness"
+          title="Layer 1: readiness"
+          lede={`Is the table clean and well-formed? A score from 0 to 100, proven for every appraisal. ${LAST_V} on each group of tests.`}
+        />
+        <div className="grid gap-6 lg:grid-cols-2">
+          <ResultCard
+            id="corpus-0-14"
+            title="Corpus"
+            tag="Fit"
+            note={`${METHOD.marks.good} known-good and ${METHOD.marks.dirty} known-dirty files. The rules were tuned on them.`}
+            moreLabel="By dataset"
+            more={
+              <div className="space-y-6">
+                <p>
+                  The board&rsquo;s {LABELLED.length} labelled datasets by band: {GOOD_AT_90} of {GOOD.length} known-good at 90 or more,{' '}
+                  {DIRTY_UNDER_70} of {DIRTY.length} known-dirty under 70.
+                </p>
+                <ul className="flex flex-wrap gap-x-5 gap-y-1.5">{BAND_LEGEND}</ul>
+                <AgreementBars />
+                <SizeScatter />
+                <MissTable />
+              </div>
+            }
+          >
+            <Meter label="Known-good at 90 or more" value={METHOD.marks.good90} of={METHOD.marks.good} />
+            <Meter label="Known-dirty under 70" value={METHOD.marks.dirty70} of={METHOD.marks.dirty} color="dirty" />
+            <Meter label="Good above dirty, all pairs" value={METHOD.marks.goodAboveDirtyPct} of={100} text={pct(METHOD.marks.goodAboveDirtyPct)} color="neutral" />
+          </ResultCard>
+
+          <ResultCard
+            id="heldout-0-14"
+            title="Held-out sets"
+            tag="Unseen"
+            note={`No held-out set has scored ${LAST_V} yet. These sets were seen while it was built, so they show fit.`}
+            moreLabel="Earlier versions"
+            more={
+              <p>
+                Sets 7 to 15 tested earlier versions on files picked after each was frozen.{' '}
+                <a className="underline underline-offset-2 hover:text-ink" href="#past-versions">
+                  Past versions
+                </a>{' '}
+                has every result.
+              </p>
+            }
+          >
+            <Meter label="Set 9, good above dirty" value={LAYER1.heldout.set9GoodAboveDirtyPct} of={100} text={pct(LAYER1.heldout.set9GoodAboveDirtyPct)} color="neutral" />
+            <Meter label="Set 7, good above dirty" value={LAYER1.heldout.set7GoodAboveDirtyPct} of={100} text={pct(LAYER1.heldout.set7GoodAboveDirtyPct)} color="neutral" />
+            <Meter label="Samples that keep their file&rsquo;s score" value={LAYER1.heldout.stabilityHeld} of={LAYER1.heldout.stabilityDraws} />
+          </ResultCard>
+
+          <ResultCard
+            id="attacks-0-14"
+            title="Attack cases"
+            note="Files built to raise a score they should not get. Each break found becomes a case."
+            moreLabel="What the cases are"
+            more={
+              <p>
+                Property cases must hold for a version to ship; {LAST_V} holds all {LAYER1.attacks.propertyOf}, against{' '}
+                {LAYER1.attacks.before} for 0.13. Design cases check the score charges what it should; the one miss is a label
+                column chosen by name or position.
+              </p>
+            }
+          >
+            <Meter label="Property cases held" value={LAYER1.attacks.property} of={LAYER1.attacks.propertyOf} />
+            <Meter label="Design cases found" value={LAYER1.attacks.design} of={LAYER1.attacks.designOf} />
+          </ResultCard>
+
+          <ResultCard
+            id="cleanml-0-14"
+            title="CleanML and Raha pairs"
+            note="The same table before and after its authors cleaned it."
+            moreLabel={`All ${PAIRS.length} pairs`}
+            more={<PairsChart />}
+          >
+            <Meter label="Clean copy scored higher" value={PAIRS_HIGHER} of={PAIRS.length} />
+            <Meter label="Scored level" value={PAIRS_LEVEL.length} of={PAIRS.length} color="neutral" />
+            <Meter label="Copy with errors scored higher" value={PAIRS_LOWER} of={PAIRS.length} color="dirty" />
+            <p className="text-body-sm text-ink-secondary">
+              Fall in score against the share of cells changed, rank correlation{' '}
+              <span className="font-medium text-ink">{LAYER1.cleanml.rankCorrelation}</span> ({LAYER1.cleanml.counted} CleanML pairs;
+              0.13: {LAYER1.cleanml.before}).
+            </p>
+          </ResultCard>
+        </div>
+        <p className="mt-4 text-body-sm text-ink-muted">
+          <a className="underline underline-offset-2 hover:text-ink" href={RELEASE_PAGE} {...NEW_TAB}>
+            The {LAST_V} release record
+          </a>{' '}
+          has every figure and how it was measured.
+        </p>
+      </Section>
+
       <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="unseen">
         <SectionHeader
           id="unseen"
@@ -1075,89 +1190,6 @@ const BenchmarksPage = () => {
           </li>
 
         </ul>
-      </Section>
-
-      <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="agreement">
-        <SectionHeader
-          id="agreement"
-          title="Does the score agree with what was known?"
-          lede="Before scoring, each dataset was labelled known good or known dirty from its reputation. A good one should score 90 or more, a dirty one under 70."
-        />
-        <Figures
-          items={[
-            { value: `${GOOD_AT_90} of ${GOOD.length}`, note: 'known-good datasets scored 90 or more' },
-            { value: `${DIRTY_UNDER_70} of ${DIRTY.length}`, note: 'known-dirty datasets scored under 70' },
-            { value: MISSES.length, note: 'datasets where the score disagreed, all listed below' },
-          ]}
-        />
-        <div className="space-y-6">
-          <ChartCard
-            id="chart-agreement"
-            title="Known good against known dirty"
-            note="Every labelled dataset on the board, split by band. The rules were tuned on these files, so this shows fit, not proof."
-            shown={`${LABELLED.length} datasets`}
-            legend={BAND_LEGEND}
-          >
-            <AgreementBars />
-          </ChartCard>
-
-          <ChartCard
-            id="chart-size"
-            title="Score against size"
-            note="One dot per labelled dataset with a confirmed row count. Known-good datasets should sit near the top, known-dirty ones lower."
-            shown={`${SIZED.length} datasets`}
-            legend={
-              <>
-                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Known good</Key>
-                <Key swatch={<span className="h-2.5 w-2.5 rounded-full border-[1.75px] border-ink-secondary" />}>Known dirty</Key>
-                {BAND_LEGEND}
-              </>
-            }
-          >
-            <SizeScatter />
-          </ChartCard>
-
-          <ChartCard
-            id="chart-misses"
-            title="Where the score disagreed"
-            note="Known-good datasets under 90 and known-dirty ones at 70 or more, worst first, with the check that cost each one most where the board notes it."
-            shown={`${MISSES.length} datasets`}
-          >
-            <MissTable />
-          </ChartCard>
-        </div>
-      </Section>
-
-      <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="pairs">
-        <SectionHeader
-          id="pairs"
-          title="Same table, before and after cleaning"
-          lede="Research pairs from the Raha and CleanML benchmarks: one copy with known errors, one cleaned by the benchmark's authors. A working score never puts the copy with errors above the clean one."
-        />
-        <Figures
-          items={[
-            { value: PAIRS_HIGHER, note: 'pairs where the clean copy scored higher' },
-            { value: PAIRS_LEVEL.length, note: "pairs scored level: the score didn't see those errors" },
-            { value: PAIRS_LOWER, note: 'pairs where the copy with errors scored higher' },
-          ]}
-        />
-        <ChartCard
-          id="chart-pairs"
-          title="Clean copy against copy with errors"
-          note={`The ${PAIRS.length} pairs whose errors the benchmarks labelled, biggest difference first. Lines mark the bands at 50, 70 and 90.`}
-          shown={`${PAIRS.length} pairs`}
-          legend={
-            <>
-              <Key swatch={<span className="h-3 w-3 rounded-full border-[1.75px] border-ink-secondary" />}>Copy with errors</Key>
-              <Key swatch={<span className={`h-3 w-3 rounded-full ${BAND_COLOR.ready.bg}`} />}>Cleaned copy, in its band&rsquo;s colour</Key>
-            </>
-          }
-          footer={`A cleaned copy can still score low: the benchmark's authors fixed the errors they listed, and the score counts every problem it finds. Level pairs: ${list(
-            PAIRS_LEVEL.map((p) => `${p.name} (${p.errors})`)
-          )}. ${BOARD_PAIRS.length - PAIRS.length} more pairs, whose errors the benchmarks didn't label, aren't counted.`}
-        >
-          <PairsChart />
-        </ChartCard>
       </Section>
 
       <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="versions">
