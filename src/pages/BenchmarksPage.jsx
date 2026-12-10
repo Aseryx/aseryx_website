@@ -27,7 +27,7 @@ import { PAGE_META } from '../config/pageMeta.js';
  * dataset under every version as a dot map, the rank chart, the board by band and by size, the cleaning pairs, the
  * attack cases and the held-out sets, with the past versions' tables behind an expander. Layer 2, signal: what
  * damage costs a fine-tuned model and what label signal sees, which reading ranks the training sets as the model
- * does, agreement by damage, and the separation flag. Then a lookup of every dataset on the Dataset Readiness Board,
+ * does, agreement by damage, and whether one column predicts the label. Then a lookup of every dataset on the Dataset Readiness Board,
  * what comes next, how each test is run, the dated results and how the score works. The chart components live in
  * src/components/benchmarks/. The market benchmark waits at /benchmarks/market-mock (dev only) for a fair sample.
  *
@@ -213,7 +213,7 @@ const LAYERS = [
     title: 'Signal',
     lede: 'What can a model learn from the table? Tested against models trained on clean and damaged copies of real tables.',
     rows: [
-      ['Gives', 'Label signal, strong, moderate or weak, and the separation flag'],
+      ['Gives', 'Label signal (strong, moderate or weak), and whether one column predicts the label'],
       ['Reads', 'The label column you name, or the one detected'],
       ['Trust', 'Measured inside an attested enclave; it never changes the score'],
     ],
@@ -1397,9 +1397,9 @@ const BenchmarksPage = () => {
           <div className="lg:col-span-2">
             <ChartCard
               id="signal-separation"
-              title="Separation flag"
-              note="Raised when one column alone separates the label almost perfectly, which is how a copy of the label shows up."
-              footer={`A copy of the label was planted as a number column and as a text column in ${SEPARATION.planted.of} tables; the flag missed three whose smallest class has one row. The same tables clean, ${fmt(
+              title="One column predicts the label"
+              note="Shown when one column alone separates the labels almost perfectly, which is how a copy of the label shows up."
+              footer={`A copy of the label was planted as a number column and as a text column in ${SEPARATION.planted.of} tables; the check missed three whose smallest class has one row. The same tables clean, ${fmt(
                 SEPARATION.realFiles.of
               )} real files and both sides of ${SEPARATION.pairSides.of / 2} CleanML pairs show how often it fires without a planted copy.`}
             >

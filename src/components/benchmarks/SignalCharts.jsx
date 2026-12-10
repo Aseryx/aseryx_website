@@ -212,7 +212,7 @@ const Cell = ({ count, of, text, cells }) => (
   </div>
 );
 
-/** Where the separation flag fired: on tables built for the test, with and without a planted copy of the label, and on real files. */
+/** Where "one column predicts the label" was shown: on tables built for the test, with and without a planted copy of the label, and on real files. */
 export const SeparationMatrix = ({ planted, clean, realFiles, pairSides }) => (
   <div className="grid gap-6 sm:grid-cols-2">
     <div className="space-y-3">
