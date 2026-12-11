@@ -283,7 +283,7 @@ const DatasetPage = () => {
       <PageClose
         id="ask"
         title="Check the data before you pay"
-        lede="Run a threshold check to see how much of the data meets your conditions, as a count checked against the data, then make an offer."
+        lede="Run a threshold check to see roughly what share of the data meets your conditions, and whether it passes, then make an offer."
         actions={
           <>
             <CtaButton action="runThresholdCheck" href={buyerAccessFor(slug)} />

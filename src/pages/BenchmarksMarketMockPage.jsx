@@ -840,8 +840,8 @@ const BenchmarksMarketMockPage = () => {
   return (
     <PageLayout>
       <PageHero
-        title="How ready each dataset is for training"
-        lede="One formula scores every dataset in a domain, and datasets are compared only with their own domain. Scores show how ready a dataset is for training."
+        title="How ready each dataset is"
+        lede="One formula scores every dataset in a domain, and datasets are compared only with their own domain. Scores show how ready a dataset is."
         actions={
           <Button href="#method" variant="standard">
             See how the score works

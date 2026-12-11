@@ -1367,7 +1367,7 @@ const BenchmarksPage = () => {
           <ChartCard
             id="signal-rank"
             title="Which reading ranks the training sets as the model does"
-            note="Ranks whole training sets, with the damages mixed: how closely each reading orders a model's five sets as its accuracy does, from 0 (no relation) to 1 (the same order). The score ranks the 9B's blank and duplicated sets lowest, though the model learns more from them than from 30% wrong labels."
+            note="Ranks whole training sets, with the damages mixed: how closely each reading orders a model's five sets as its accuracy does, from 0 (no relation) to 1 (the same order). The score measures how clean a table is, so it ranks the 9B's blank and duplicated sets lowest, though the model learns more from them than from 30% wrong labels."
             legend={
               <>
                 <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Score</Key>
