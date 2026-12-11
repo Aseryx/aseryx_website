@@ -37,7 +37,7 @@ export const HOME_COPY = {
       figure: { value: 80, prefix: 'You keep ', suffix: '%' },
       line: 'of every license. Aseryx earns only when a team pays.',
     },
-    { label: 'You approve', line: "Nothing is shared until you approve an offer, and it’s scored in your browser." },
+    { label: 'You approve', line: "Nothing is shared until you approve an offer, and it’s scored in a secure enclave." },
     { label: 'Quality certificate', line: 'AI companies review it before they pay, without seeing the data.' },
   ],
   howTitle: 'Three steps to a paid license',
@@ -85,7 +85,7 @@ export const HOME_COPY = {
     {
       question: 'Where does my data sit?',
       answer:
-        "When you lock a dataset, Aseryx stores a locked copy of it. Only a team whose offer you approve can open it, and Aseryx can’t. Its quality score is worked out in your browser.",
+        "When you lock a dataset, Aseryx stores a locked copy of it. Only a team whose offer you approve can open it, and Aseryx can’t. Its quality score is worked out in a secure enclave.",
     },
     { question: 'When can I start?', answer: 'Aseryx opens in beta soon. List your dataset now and get its profile ready.' },
   ],
