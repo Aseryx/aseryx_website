@@ -30,7 +30,7 @@ const BEFORE_AND_AFTER = [
       { title: 'The facts', body: 'How big it is, how many duplicates it has and how complete it is.' },
       {
         title: 'Threshold checks',
-        body: 'How much of the data meets your conditions, as a count checked against the data, on listings where the owner allows threshold checks (100 rows or more, up to 5 threshold checks per team).',
+        body: 'Roughly what share of the data meets your conditions, and whether it passes, on listings where the owner allows threshold checks (100 rows or more, up to 5 threshold checks per team).',
       },
     ],
   },
@@ -65,7 +65,7 @@ const BuyersPage = () => {
     <PageLayout>
       <PageHero
         title="Know what you’re getting before you pay"
-        lede="Read the quality certificate and run a threshold check: how much of the data meets your conditions, as a count checked against the data. Then make an offer. Your payment is held until the owner approves."
+        lede="Read the quality certificate and run a threshold check: roughly what share of the data meets your conditions, and whether it passes. Then make an offer. Your payment is held until the owner approves."
         actions={
           <>
             <CtaButton action="exploreDatasets" />

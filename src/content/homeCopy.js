@@ -61,7 +61,7 @@ export const HOME_COPY = {
     {
       question: "How do teams know it’s good?",
       answer:
-        'Every dataset gets a quality certificate: what it contains and how clean and well-structured it is, worked out from that exact data. Teams can also run a threshold check before they pay: how much of the data meets their conditions, as a count checked against the data.',
+        'Every dataset gets a quality certificate: what it contains and how clean and well-structured it is, worked out from that exact data. Teams can also run a threshold check before they pay: roughly what share of the data meets their conditions, and whether it passes.',
     },
     {
       question: 'Who sees my data?',
