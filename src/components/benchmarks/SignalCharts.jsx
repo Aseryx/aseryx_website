@@ -189,9 +189,14 @@ export const AgreementDots = ({ rows }) => {
                   </text>
                 </g>
               ) : (
-                <text x={x(r.score) + 10} y={cy + 4} fontSize="11" className="fill-ink-muted">
-                  {r.score.toFixed(1)}; label signal: no pairs
-                </text>
+                <>
+                  <text x={x(r.score) + 10} y={cy + 1} fontSize="11" className="fill-ink-secondary">
+                    {r.score.toFixed(1)}
+                  </text>
+                  <text x={x(r.score) + 10} y={cy + 14} fontSize="11" className="fill-ink-muted">
+                    label signal: no pairs
+                  </text>
+                </>
               )}
             </g>
           );
