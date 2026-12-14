@@ -34,9 +34,9 @@ export const PAGE_META = {
       'Datasets from the people and companies who own them. Each profile is approved by its owner and says whether it carries a quality certificate.',
   },
   '/benchmarks': {
-    title: titled('How we test the quality score'),
+    title: titled('How we test the appraisal'),
     description:
-      'How we test the quality score on both layers: readiness on datasets labelled before scoring, signal against what models learn from damaged tables, and every version from 0.6 to 0.14 on the same files.',
+      'How we test the appraisal on both layers: readiness on datasets labelled before scoring, signal against what models learn from damaged tables, and every version from 0.6 to 0.14 on the same files.',
   },
   '/buyers': {
     title: titled('License AI training data you can check first'),
@@ -45,7 +45,7 @@ export const PAGE_META = {
   },
   '/appraisal': {
     title: titled('See how ready your dataset is'),
-    description: 'See how ready your dataset is, in minutes. A preview of your quality score that never sets a price.',
+    description: 'See how ready your dataset is, in minutes. A preview of your readiness score that never sets a price.',
   },
   '/blog': {
     title: titled('Notes on private data licensing'),

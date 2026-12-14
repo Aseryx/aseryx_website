@@ -1,5 +1,5 @@
 /**
- * Quality score 0.14 on both layers: the figures behind the layer containers on /benchmarks.
+ * Appraisal 0.14 on both layers: the figures behind the layer containers on /benchmarks.
  *
  * Layer 1 (readiness, the proven score) and the CleanML rank correlation come from the public release page
  * (aseryx_research 0-14/release.md); held-out set 7's development reading from aseryx_benchmarks

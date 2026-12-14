@@ -117,7 +117,7 @@ export const RankDots = ({ rows }) => {
   const x = (v) => P.l + v * (W - P.l - P.r);
   return (
     <div ref={box} className="min-w-0">
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.model}: score ${r.score}, label signal ${r.signal}`).join('; ')}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.model}: readiness ${r.score}, label signal ${r.signal}`).join('; ')}>
         {[0, 0.5, 1].map((t) => (
           <g key={t}>
             <line x1={x(t)} x2={x(t)} y1={P.t - 6} y2={H - 20} className="stroke-border" />
@@ -160,7 +160,7 @@ export const AgreementDots = ({ rows }) => {
 
   return (
     <div ref={box} className="min-w-0">
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.damage}: score ${r.score}%, label signal ${r.signal ?? 'no pairs'}`).join('; ')}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.damage}: readiness ${r.score}%, label signal ${r.signal ?? 'no pairs'}`).join('; ')}>
         {[50, 75, 100].map((t) => (
           <g key={t}>
             <line x1={x(t)} x2={x(t)} y1={P.t} y2={H - 20} strokeDasharray={t === 50 ? '4 4' : undefined} className={t === 50 ? 'stroke-ink-muted' : 'stroke-border'} />

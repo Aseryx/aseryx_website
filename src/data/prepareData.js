@@ -28,9 +28,9 @@ export const EVERY_DATASET = [
 ];
 
 /**
- * One entry per kind of data: whether it can get a quality score today,
+ * One entry per kind of data: whether it can get a readiness score today,
  * the formats to ship it in, how to lay it out, and what to fix first.
- * `scored` marks the kinds the quality score reads today, and `status` says
+ * `scored` marks the kinds the readiness score reads today, and `status` says
  * so on the kind's chip.
  */
 export const KINDS = [
@@ -38,7 +38,7 @@ export const KINDS = [
     id: 'tables',
     title: 'Tables',
     scored: true,
-    status: 'Quality score today',
+    status: 'Readiness score today',
     formats: [
       'CSV, JSON or JSONL, up to about 8 GB a file.',
       'A JSON file over 256 MB must be JSONL: one record per line.',
@@ -63,9 +63,9 @@ export const KINDS = [
     id: 'text',
     title: 'Text',
     scored: true,
-    status: 'Quality score for CSV or JSONL records',
+    status: 'Readiness score for CSV or JSONL records',
     formats: [
-      'JSONL, one record per line, in UTF-8: the common way to ship text for training. Records in CSV or JSONL can get a quality score.',
+      'JSONL, one record per line, in UTF-8: the common way to ship text for training. Records in CSV or JSONL can get a readiness score.',
       'Plain text or Markdown files for long documents, listed in a manifest.',
     ],
     structure: [

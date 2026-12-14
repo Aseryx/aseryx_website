@@ -23,7 +23,7 @@ import { usePageMeta } from '../hooks/usePageMeta.jsx';
 import { PAGE_META } from '../config/pageMeta.js';
 
 /**
- * Benchmarks: how we test the quality score, one band per layer. Layer 1, readiness (the proven score): every labelled
+ * Benchmarks: how we test the appraisal, one band per layer. Layer 1, readiness (the proven score): every labelled
  * dataset under every version as a dot map, the rank chart, the board by band and by size, the cleaning pairs, the
  * attack cases and the held-out sets, with the past versions' tables behind an expander. Layer 2, signal: what
  * damage costs a fine-tuned model and what label signal sees, which reading ranks the training sets as the model
@@ -107,7 +107,7 @@ const span = (values) => `${pct(Math.min(...values))} to ${pct(Math.max(...value
 const SOURCED = BOARD_ROWS.filter((r) => r.source).length;
 
 const RUN = [
-  { label: 'Live now', text: `Quality score ${BOARD.version}, since ${BOARD.frozen}` },
+  { label: 'Live now', text: `Appraisal ${BOARD.version}, since ${BOARD.frozen}` },
   {
     label: 'Board',
     text: `${BOARD_ROWS.length} public tables in ${BOARD_FIELDS.length} industries; ${SOURCED} from OpenML and Hugging Face, ${BOARD_ROWS.length - SOURCED} with no recorded download source`,
@@ -365,7 +365,7 @@ const SizeScatter = () => {
   return (
     <ScrollX>
       <div className="relative min-w-[36rem]">
-        <svg viewBox={`0 0 ${SC.W} ${SC.H}`} className="block w-full" role="img" aria-label={`Score against rows for ${SIZED.length} labelled datasets`}>
+        <svg viewBox={`0 0 ${SC.W} ${SC.H}`} className="block w-full" role="img" aria-label={`Readiness against rows for ${SIZED.length} labelled datasets`}>
           {[0, 50, 70, 90, 100].map((s) => (
             <g key={s}>
               <line x1={SC.l} x2={SC.W - SC.r} y1={sy(s)} y2={sy(s)} className={s === 0 ? 'stroke-ink-muted' : 'stroke-border'} />
@@ -427,7 +427,7 @@ const MissTable = () => (
         <tr className="border-b border-ink">
           <Head>Dataset</Head>
           <Head>Picked as</Head>
-          <Head>Score</Head>
+          <Head>Readiness</Head>
           <Head>Weakest check</Head>
           <Head>Industry</Head>
         </tr>
@@ -963,7 +963,7 @@ const Lookup = () => {
                 <Head>Dataset</Head>
                 <Head>Industry</Head>
                 <Head>Source</Head>
-                <Head>Score</Head>
+                <Head>Readiness</Head>
                 <Head>Rows</Head>
                 <Head>Picked as</Head>
                 <Head>State</Head>
@@ -1050,7 +1050,7 @@ const BenchmarksPage = () => {
   return (
     <PageLayout>
       <PageHero
-        title="How we test the quality score"
+        title="How we test the appraisal"
         lede="We scored public datasets whose quality was written down before scoring, and we publish how the score lined up, including where it got it wrong."
         actions={
           <>
@@ -1142,7 +1142,7 @@ const BenchmarksPage = () => {
 
           <ChartCard
             id="chart-size"
-            title="Score against size"
+            title="Readiness against size"
             note="One dot per labelled dataset with a confirmed row count. Known good should sit near the top, known dirty lower."
             shown={`${SIZED.length} datasets`}
             legend={
@@ -1370,7 +1370,7 @@ const BenchmarksPage = () => {
             note="Ranks whole training sets, with the damages mixed: how closely each reading orders a model's five sets as its accuracy does, from 0 (no relation) to 1 (the same order). The score measures how clean a table is, so it ranks the 9B's blank and duplicated sets lowest, though the model learns more from them than from 30% wrong labels."
             legend={
               <>
-                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Score</Key>
+                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Readiness</Key>
                 <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal</Key>
               </>
             }
@@ -1385,7 +1385,7 @@ const BenchmarksPage = () => {
             note="Compares two copies of one table with one kind of damage: how often a reading orders the pair as a tree model trained on each copy does; 50% is chance. Within one damage the score orders pairs more often than label signal."
             legend={
               <>
-                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Score</Key>
+                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Readiness</Key>
                 <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal</Key>
               </>
             }
