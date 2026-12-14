@@ -10,7 +10,6 @@ import CtaButton from '../components/common/CtaButton.jsx';
 import PageClose from '../components/common/PageClose.jsx';
 import { BANDS, CHECKS, METHOD, bandOf, versionStage } from '../data/benchmarks.js';
 import BOARD_ROWS, { BOARD, BOARD_FIELDS, BOARD_MARKS, BOARD_PAIRS } from '../data/readinessBoard.js';
-import { BOARD_SIGNAL } from '../data/boardSignal.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
 import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
 import { BRIDGE, DAMAGE_AGREEMENT, LAYER1, RANK_AGREEMENT, RELEASE_PAGE, SEPARATION, SIGNAL_BANDS, TRAINING_SETS } from '../data/layerTests.js';
@@ -928,16 +927,6 @@ const INDUSTRY_OPTIONS = [
 ];
 const FIRST = 10;
 
-/** A board dataset's label signal band, or that it was not measured: the census read the labelled files only. */
-const SignalCell = ({ ppm }) =>
-  ppm == null ? (
-    <span className="text-ink-muted">Not measured</span>
-  ) : (
-    <span className="text-ink" title={`AUC ${(ppm / 1e6).toFixed(3)}`}>
-      {ppm >= SIGNAL_BANDS.strong ? 'Strong' : ppm >= SIGNAL_BANDS.moderate ? 'Moderate' : 'Weak'}
-    </span>
-  );
-
 /** Every dataset on the board, searchable by name or source and filtered by industry. */
 const Lookup = () => {
   const [query, setQuery] = useState('');
@@ -973,7 +962,7 @@ const Lookup = () => {
         <p className="text-body text-ink-secondary">No dataset matches. Try another name, or all industries.</p>
       ) : (
         <ScrollX>
-          <table className={`w-full min-w-[70rem] text-left text-body-sm ${STICKY_FIRST}`}>
+          <table className={`w-full min-w-[64rem] text-left text-body-sm ${STICKY_FIRST}`}>
             <caption className="sr-only">Datasets on the board, highest readiness first</caption>
             <thead>
               <tr className="border-b border-ink">
@@ -981,7 +970,6 @@ const Lookup = () => {
                 <Head>Industry</Head>
                 <Head>Source</Head>
                 <Head>Readiness</Head>
-                <Head>Label signal</Head>
                 <Head>Rows</Head>
                 <Head>Picked as</Head>
                 <Head>State</Head>
@@ -1001,9 +989,6 @@ const Lookup = () => {
                   <td className="py-3 pr-4">
                     <ScoreCell score={r.score} />
                   </td>
-                  <td className="py-3 pr-4">
-                    <SignalCell ppm={BOARD_SIGNAL[r.key]} />
-                  </td>
                   <td className="py-3 pr-4 tabular-nums text-ink">{r.rows ? fmt(r.rows) : 'Not confirmed'}</td>
                   <td className="py-3 pr-4 text-ink-secondary">{r.group ? `Known ${r.group}` : 'Not labelled'}</td>
                   <td className="py-3 text-ink-secondary">{STATE[r.state]}</td>
@@ -1013,10 +998,6 @@ const Lookup = () => {
           </table>
         </ScrollX>
       )}
-      <p className="mt-4 max-w-3xl text-body-sm text-ink-muted">
-        Label signal is moderate at an AUC of {(SIGNAL_BANDS.moderate / 1e6).toFixed(2)} or more and strong at {(SIGNAL_BANDS.strong / 1e6).toFixed(2)}, read on the label each
-        file&rsquo;s record names, in the label census of {Object.keys(BOARD_SIGNAL).length} of these {BOARD_ROWS.length} datasets. Not measured means the file was not in that census.
-      </p>
       {rows.length > FIRST && (
         <div className="mt-4">
           <TextButton onClick={() => setAll(!all)}>{all ? `Show the first ${FIRST}` : `Show all ${rows.length}`}</TextButton>
@@ -1505,7 +1486,7 @@ const BenchmarksPage = () => {
         <SectionHeader
           id="lookup-title"
           title="Look up a dataset"
-          lede="Every dataset on the board, with its readiness, its label signal where we measured one, and a link to it on its source, so you can check our work."
+          lede="Every dataset on the board, with its readiness and a link to its source, so you can check our work."
         />
         <Lookup />
       </Section>
