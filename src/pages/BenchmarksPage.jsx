@@ -219,7 +219,7 @@ const LAYERS = [
       ['Trust', 'Measured inside an attested enclave; it never changes the score'],
     ],
     figures: [
-      { value: String(RANK_9B.signal), note: 'how closely label signal ranks the 9B model\'s training sets as the model does (1 is the same order)' },
+      { value: String(RANK_9B.signal), note: 'how closely label signal ranks the 9B model\'s training sets as the model does (1 is the same order), over five training sets per model' },
       { value: (CLEAN_17.accuracy - WRONG_30.accuracy).toFixed(2), note: 'points of accuracy the 1.7B model lost at 30% wrong labels' },
       { value: `${SEPARATION.planted.flagged} of ${SEPARATION.planted.of}`, note: 'planted copies of the label caught' },
     ],
@@ -1422,7 +1422,7 @@ const BenchmarksPage = () => {
                 <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal</Key>
               </>
             }
-            footer="Spearman rank correlation from B9 of the 0.14 confirmation, on 0.14. Five sets per model, so one swapped pair moves it a long way. On 0.13 label signal read 0.9 on the 9B too."
+            footer="Spearman rank correlation from B9 of the 0.14 confirmation, on 0.14. Five sets per model, so one swapped pair moves it a long way, and a random order reaches 0.9 or better about 1 time in 24 (5 of the 120 orders). On 0.13 label signal read 0.9 on the 9B too."
           >
             <RankDots rows={RANK_AGREEMENT.map((r) => ({ ...r, model: `${r.model} model` }))} />
           </ChartCard>
