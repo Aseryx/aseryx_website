@@ -226,6 +226,15 @@ const LAYERS = [
   },
 ];
 
+/** How label signal is read, for "How the score works". */
+const LABEL_SIGNAL_RULES = [
+  ['Measures', 'How well the other columns predict the label, as a five-fold cross-validated AUC over a sample of the rows.'],
+  ['Bands', `Strong at ${(SIGNAL_BANDS.strong / 1e6).toFixed(2)} or more, moderate at ${(SIGNAL_BANDS.moderate / 1e6).toFixed(2)} or more, weak below.`],
+  ['Not measured', 'When no label is named or detected, the label has one value, or fewer than 20 rows are sampled.'],
+  ['Separation flag', 'One column alone separates the labels almost perfectly. A copy of the label shows up this way, but so can a key.'],
+  ['Trust', 'Measured inside a secure enclave and attested. The proof covers readiness, not label signal.'],
+];
+
 /** A layer's heading band: what the layer does, beside its headline figures. */
 const LayerBand = ({ layer }) => (
   <Section tone="secondary" spacing="compact" aria-labelledby={layer.id}>
@@ -1522,7 +1531,7 @@ const BenchmarksPage = () => {
         <SectionHeader
           id="method-title"
           title="How the score works"
-          lede={`100 times the product of ${CHECKS.length} checks, rounded down. ${METHOD.version}, live since ${METHOD.since}.`}
+          lede={`Readiness is 100 times the product of ${CHECKS.length} checks, rounded down. Label signal sits beside it. ${METHOD.version}, live since ${METHOD.since}.`}
         />
         <ol className="grid gap-x-12 md:grid-cols-2">
           {CHECKS.map((c) => (
@@ -1535,6 +1544,20 @@ const BenchmarksPage = () => {
             </li>
           ))}
         </ol>
+        <div id="method-label-signal" className="mt-12 grid gap-x-12 gap-y-6 border-t border-border pt-8 md:mt-16 md:grid-cols-2">
+          <div>
+            <h3 className="text-heading-lg text-ink">Label signal</h3>
+            <p className="mt-2 max-w-md text-body text-ink-secondary">What a model can learn from the label. It sits beside readiness and never changes it.</p>
+          </div>
+          <dl className="divide-y divide-border-light border-y border-border-light">
+            {LABEL_SIGNAL_RULES.map(([term, text]) => (
+              <div key={term} className="grid gap-x-4 gap-y-1 py-3 sm:grid-cols-[8rem_1fr]">
+                <dt className="text-body-sm text-ink-muted">{term}</dt>
+                <dd className="text-body-sm text-ink">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </Section>
 
       <PageClose
