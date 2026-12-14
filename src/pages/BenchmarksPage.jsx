@@ -184,6 +184,7 @@ const ChartCard = ({ id, title, note, shown, legend, footer, children }) => (
 const WRONG_30 = TRAINING_SETS[0].sets.find((t) => t.damage === 'wrong' && t.rate === 30);
 const CLEAN_17 = TRAINING_SETS[0].sets.find((t) => t.damage === 'clean');
 const RANK_9B = RANK_AGREEMENT.find((r) => r.model === '9B');
+const RANK_17B = RANK_AGREEMENT.find((r) => r.model === '1.7B');
 
 /** Each layer's job and its headline figures, every one from layerTests.js, readinessBoard.js or benchmarks.js. */
 const LAYERS = [
@@ -1419,8 +1420,8 @@ const BenchmarksPage = () => {
         <div className="grid gap-6 lg:grid-cols-2">
           <ChartCard
             id="signal-rank"
-            title="Which reading ranks the training sets as the model does"
-            note="Ranks whole training sets, with the damages mixed: how closely each reading orders a model's five sets as its accuracy does, from 0 (no relation) to 1 (the same order). The score measures how clean a table is, so it ranks the 9B's blank and duplicated sets lowest, though the model learns more from them than from 30% wrong labels."
+            title={`Label signal ranks the 9B model's training sets at ${RANK_9B.signal}, readiness at ${RANK_9B.score}`}
+            note={`Spearman rank correlation with each model's mean accuracy over its five training sets, damages mixed. The 1.7B model: label signal ${RANK_17B.signal}, readiness ${RANK_17B.score}. Readiness ranks the 9B's blank and duplicated sets lowest, though the model learns more from them than from 30% wrong labels.`}
             legend={
               <>
                 <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Readiness</Key>
@@ -1453,7 +1454,7 @@ const BenchmarksPage = () => {
             <ChartCard
               id="signal-separation"
               title="One column predicts the label"
-              note="Shown when one column alone separates the labels almost perfectly, which is how a copy of the label shows up."
+              note={`A column that separates the labels almost perfectly is flagged: ${SEPARATION.planted.flagged} of ${SEPARATION.planted.of} planted copies of the label, ${SEPARATION.clean.flagged} of ${SEPARATION.clean.of} clean tables and ${SEPARATION.realFiles.flagged} of ${fmt(SEPARATION.realFiles.of)} real files.`}
               footer={
                 <>
                   <p>
@@ -1486,7 +1487,7 @@ const BenchmarksPage = () => {
         <SectionHeader
           id="lookup-title"
           title="Look up a dataset"
-          lede="Every dataset on the board, with its readiness and a link to its source, so you can check our work."
+          lede={`${BOARD_ROWS.length} datasets, each with its readiness and a link to its source.`}
         />
         <Lookup />
       </Section>
@@ -1545,7 +1546,7 @@ const BenchmarksPage = () => {
         <SectionHeader
           id="method-title"
           title="How the score works"
-          lede={`Readiness is 100 times the product of ${CHECKS.length} checks, rounded down. Label signal sits beside it. ${METHOD.version}, live since ${METHOD.since}.`}
+          lede={`Readiness is 100 times the product of ${CHECKS.length} checks, rounded down. ${METHOD.version}, live since ${METHOD.since}.`}
         />
         <ol className="grid gap-x-12 md:grid-cols-2">
           {CHECKS.map((c) => (
@@ -1561,7 +1562,7 @@ const BenchmarksPage = () => {
         <div id="method-label-signal" className="mt-12 grid gap-x-12 gap-y-6 border-t border-border pt-8 md:mt-16 md:grid-cols-2">
           <div>
             <h3 className="text-heading-lg text-ink">Label signal</h3>
-            <p className="mt-2 max-w-md text-body text-ink-secondary">What a model can learn from the label. It sits beside readiness and never changes it.</p>
+            <p className="mt-2 max-w-md text-body text-ink-secondary">Label signal measures what a model can learn from the label. It does not change readiness.</p>
           </div>
           <dl className="divide-y divide-border-light border-y border-border-light">
             {LABEL_SIGNAL_RULES.map(([term, text]) => (
