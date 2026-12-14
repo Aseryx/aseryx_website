@@ -16,7 +16,7 @@ import { BRIDGE, DAMAGE_AGREEMENT, LAYER1, RANK_AGREEMENT, RELEASE_PAGE, SEPARAT
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
 import AttackGrid from '../components/benchmarks/AttackGrid.jsx';
 import { MarkIntervals, SetLines, StabilityGrid } from '../components/benchmarks/HeldoutCharts.jsx';
-import { AgreementDots, DamageChart, RankDots, SeparationMatrix } from '../components/benchmarks/SignalCharts.jsx';
+import { AgreementDots, DamageChart, RankDots, SeparationBars } from '../components/benchmarks/SignalCharts.jsx';
 import ReadingLines from '../components/benchmarks/ReadingLines.jsx';
 import VersionDots from '../components/benchmarks/VersionDots.jsx';
 import { NEW_TAB } from '../utils/links.js';
@@ -177,11 +177,7 @@ const ChartCard = ({ id, title, note, shown, legend, footer, children }) => (
     </figcaption>
     {legend && <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-body-sm text-ink-secondary">{legend}</ul>}
     <div className="mt-5">{children}</div>
-    {footer && (
-      <More>
-        <p>{footer}</p>
-      </More>
-    )}
+    {footer && <More>{typeof footer === 'string' ? <p>{footer}</p> : footer}</More>}
   </Card>
 );
 
@@ -1458,11 +1454,29 @@ const BenchmarksPage = () => {
               id="signal-separation"
               title="One column predicts the label"
               note="Shown when one column alone separates the labels almost perfectly, which is how a copy of the label shows up."
-              footer={`A copy of the label was planted as a number column and as a text column in ${SEPARATION.planted.of} tables; the check missed three whose smallest class has one row. The same tables clean, ${fmt(
-                SEPARATION.realFiles.of
-              )} real files and both sides of ${SEPARATION.pairSides.of / 2} CleanML pairs show how often it fires without a planted copy.`}
+              footer={
+                <>
+                  <p>
+                    A copy of the label was planted as a number column and as a text column in {SEPARATION.planted.of} tables; it flagged {SEPARATION.planted.flagged} of
+                    {SEPARATION.planted.of} for each copy and missed three whose smallest class has one row. The same tables clean,{' '}
+                    {fmt(SEPARATION.realFiles.of)} real files and both sides of {SEPARATION.pairSides.of / 2} CleanML pairs show how often it fires without a planted copy.
+                  </p>
+                  <p className="mt-3">
+                    The {SEPARATION.realFiles.flagged} real files it flagged, with the column that separates the labels. Tracing them, {SEPARATION.traceKinds.key} are a key or an
+                    order that tracks the label, {SEPARATION.traceKinds.faultyLabel} a faulty saved label and {SEPARATION.traceKinds.feature} a real strong feature. The flag says what was
+                    measured, one column alone separates the labels; it cannot tell a key from a copy.
+                  </p>
+                  <ul className="mt-3 grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+                    {SEPARATION.flaggedFiles.map(([file, column]) => (
+                      <li key={file} className="min-w-0 break-words">
+                        <span className="text-ink">{file}</span> <span className="text-ink-muted">{column}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              }
             >
-              <SeparationMatrix {...SEPARATION} />
+              <SeparationBars {...SEPARATION} />
             </ChartCard>
           </div>
         </div>

@@ -201,53 +201,58 @@ export const AgreementDots = ({ rows }) => {
   );
 };
 
-const Cells = ({ n, filled, className, size = 'h-3 w-3' }) => (
-  <ul className="mt-3 flex flex-wrap gap-[3px]" aria-hidden="true">
-    {Array.from({ length: n }, (_, i) => (
-      <li key={i} className={`${size} rounded-[2px] ${i < filled ? className : 'border border-border'}`} />
-    ))}
-  </ul>
-);
+const ROW = 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 sm:grid-cols-[12rem_minmax(0,1fr)_6.5rem]';
 
-const Cell = ({ count, of, text, cells }) => (
-  <div className="rounded-xl border border-border-light p-4">
-    <p className="text-body-sm text-ink-secondary">
-      <span className="text-heading-lg font-semibold tabular-nums text-ink">
-        {count} of {of}
-      </span>{' '}
-      {text}
-    </p>
-    {cells}
-  </div>
-);
-
-/** Where "one column predicts the label" was shown: on tables built for the test, with and without a planted copy of the label, and on real files. */
-export const SeparationMatrix = ({ planted, clean, realFiles, pairSides }) => (
-  <div className="grid gap-6 sm:grid-cols-2">
-    <div className="space-y-3">
-      <p className="text-body-sm font-medium text-ink">Tables built for the test</p>
-      <Cell count={planted.flagged} of={planted.of} text="with a planted copy of the label: caught" cells={<Cells n={planted.of} filled={planted.flagged} className={TEAL.bg} />} />
-      <Cell count={clean.flagged} of={clean.of} text="the same tables, clean: flagged" cells={<Cells n={clean.of} filled={clean.flagged} className={CORAL.bg} />} />
-    </div>
-    <div className="space-y-3">
-      <p className="text-body-sm font-medium text-ink">Real files</p>
-      <Cell
-        count={realFiles.flagged}
-        of={realFiles.of}
-        text="files in the census: flagged"
-        cells={
+/** One share on a track from 0 to 100%. A share of zero is a tick at the track's start with its own label. */
+const ShareRow = ({ label, flagged, of, bar }) => {
+  const share = (flagged / of) * 100;
+  return (
+    <li className={ROW}>
+      <span className="text-body-sm text-ink-secondary">{label}</span>
+      <span className="relative order-3 col-span-2 block h-3 rounded-full bg-border sm:order-none sm:col-span-1" aria-hidden="true">
+        {flagged === 0 ? (
           <>
-            {/* On narrow screens a single bar stands in for the grid of every file. */}
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-border sm:hidden" aria-hidden="true">
-              <div className="h-full bg-ink-secondary" style={{ width: `${(realFiles.flagged / realFiles.of) * 100}%` }} />
-            </div>
-            <div className="hidden sm:block">
-              <Cells n={realFiles.of} filled={realFiles.flagged} className="bg-ink-secondary" size="h-1.5 w-1.5" />
-            </div>
+            <span className="absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap bg-card pl-3 pr-2 text-body-sm text-ink-muted">0, never flagged</span>
+            <span className="absolute -inset-y-1 left-0 w-[3px] rounded-full bg-ink" />
           </>
-        }
-      />
-      <Cell count={pairSides.flagged} of={pairSides.of} text="CleanML table sides: flagged" cells={<Cells n={pairSides.of} filled={pairSides.flagged} className={CORAL.bg} />} />
+        ) : (
+          <span className={`absolute inset-y-0 left-0 rounded-full ${bar}`} style={{ width: `max(${share}%, 4px)` }} />
+        )}
+      </span>
+      <span className="text-body-sm tabular-nums text-ink sm:text-right">
+        <span className="font-semibold">
+          {flagged} of {of}
+        </span>
+        {flagged > 0 && <span className="ml-1.5 text-ink-muted">{share >= 10 ? Math.round(share) : share.toFixed(1)}%</span>}
+      </span>
+    </li>
+  );
+};
+
+/** Where "one column predicts the label" fired: caught on planted copies of the label, and not fired on clean tables and real files. */
+export const SeparationBars = ({ planted, clean, realFiles, pairSides }) => (
+  <div className="space-y-6">
+    <div>
+      <p className="text-body-sm font-medium text-ink">Caught when it should be</p>
+      <ul className="mt-3 space-y-3">
+        <ShareRow label="Planted copies of the label" flagged={planted.flagged} of={planted.of} bar={TEAL.bg} />
+      </ul>
+    </div>
+    <div>
+      <p className="text-body-sm font-medium text-ink">Fired when it shouldn&rsquo;t</p>
+      <ul className="mt-3 space-y-3">
+        <ShareRow label="The same tables, clean" flagged={clean.flagged} of={clean.of} bar={CORAL.bg} />
+        <ShareRow label="CleanML table sides" flagged={pairSides.flagged} of={pairSides.of} bar={CORAL.bg} />
+        <ShareRow label="Real files in the census" flagged={realFiles.flagged} of={realFiles.of} bar="bg-ink-secondary" />
+      </ul>
+    </div>
+    <div className={`${ROW} text-body-sm text-ink-muted`} aria-hidden="true">
+      <span className="hidden sm:block" />
+      <span className="col-span-2 flex justify-between sm:col-span-1">
+        <span>0%</span>
+        <span>50%</span>
+        <span>100%</span>
+      </span>
     </div>
   </div>
 );

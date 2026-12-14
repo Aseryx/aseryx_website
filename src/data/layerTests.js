@@ -101,6 +101,26 @@ export const SEPARATION = {
   clean: { flagged: 0, of: 36 },
   realFiles: { flagged: 15, of: 641 },
   pairSides: { flagged: 0, of: 30 },
+  // The 15 census files it flagged: file and column, from 0.14l-separation.md; the trace in 0.14l-2-text-codes.md puts 6 down to
+  // a key or an order that tracks the label, 2 to a faulty saved label and 7 to a real strong feature
+  flaggedFiles: [
+    ['iris.csv', 'Id'],
+    ['titanic.csv', 'pclass'],
+    ['northwind_order_details.csv', 'OrderID'],
+    ['chinook_track.csv', 'GenreId'],
+    ['pokemon.csv', 'Total'],
+    ['a63_uci_phiusiil.csv', 'URLSimilarityIndex'],
+    ['a69_uci_seoul_bike.csv', 'Rented Bike Count'],
+    ['a72_us_fta_ntd_monthly.csv', 'NTD ID'],
+    ['a14_metropt3.csv', 'column_1'],
+    ['a36_uci_room_occupancy.csv', 'S1_Light'],
+    ['a26_us_fiscal_rates_of_exchange.json', 'record_fiscal_quarter'],
+    ['b04_fr_ameli_comorbidites.json', 'top'],
+    ['b16_fr_baac_usagers_2023.csv', 'locp'],
+    ['b13_gppd.json', 'estimated_generation_note_2017'],
+    ['r02_eia930_2024h1.jsonl', 'Balancing Authority'],
+  ],
+  traceKinds: { key: 6, faultyLabel: 2, feature: 7 },
 };
 
 export const SIGNAL_BANDS = { strong: 960000, moderate: 860000 };
