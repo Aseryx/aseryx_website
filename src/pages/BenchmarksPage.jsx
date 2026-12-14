@@ -1420,7 +1420,7 @@ const BenchmarksPage = () => {
         <div className="grid gap-6 lg:grid-cols-2">
           <ChartCard
             id="signal-rank"
-            title={`Label signal ranks the 9B model's training sets at ${RANK_9B.signal}, readiness at ${RANK_9B.score}`}
+            title="Label signal orders the 9B model's training sets as the model does; readiness does not"
             note={`Spearman rank correlation with each model's mean accuracy over its five training sets, damages mixed. The 1.7B model: label signal ${RANK_17B.signal}, readiness ${RANK_17B.score}. Readiness ranks the 9B's blank and duplicated sets lowest, though the model learns more from them than from 30% wrong labels.`}
             legend={
               <>
@@ -1435,8 +1435,8 @@ const BenchmarksPage = () => {
 
           <ChartCard
             id="signal-harm"
-            title="Label signal and the score against training harm"
-            note="Compares two copies of one table with one kind of damage: how often a reading orders the pair as a tree model trained on each copy does; 50% is chance. Within one damage the score orders pairs more often than label signal."
+            title="Within one kind of damage, readiness orders pairs more often than label signal"
+            note="Two copies of one table, each with one kind of damage. Share of pairs each reading orders as a tree model trained on each copy does; 50% is chance."
             legend={
               <>
                 <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Readiness</Key>
