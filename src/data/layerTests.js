@@ -31,15 +31,15 @@ export const LAYER1 = {
   cleanml: { pairs: 15, counted: 10, rankCorrelation: 0.831, before: 0.806 },
 };
 
-/** Readiness and label signal on one table as one thing changes; each is on a scale of 0 to 100, label signal as an AUC percentage. */
+/** Readiness (0 to 100) and label signal (an AUC) on one table as one thing changes; each has its own scale. */
 export const BRIDGE = {
   wrongLabels: {
     table: 'HEART score',
     rows: 184,
     steps: [
-      { label: '0%', readiness: 98, signal: 85.9 },
-      { label: '15%', readiness: 98, signal: 77.1, range: [76.4, 78.3] },
-      { label: '30%', readiness: 98, signal: 65.4, range: [63.6, 67.0] },
+      { label: '0%', readiness: 98, signal: 0.859 },
+      { label: '15%', readiness: 98, signal: 0.771, range: [0.764, 0.783] },
+      { label: '30%', readiness: 98, signal: 0.654, range: [0.636, 0.67] },
     ],
   },
   repeatedRows: {
@@ -47,8 +47,8 @@ export const BRIDGE = {
     notes: 493,
     rows: 884,
     steps: [
-      { label: 'One row per note', readiness: 86, signal: 85.7 },
-      { label: 'Every row kept', readiness: 44, signal: 85.7 },
+      { label: 'One row per note', readiness: 86, signal: 0.857 },
+      { label: 'Every row kept', readiness: 44, signal: 0.857 },
     ],
   },
 };

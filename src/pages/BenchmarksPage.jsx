@@ -17,7 +17,7 @@ import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
 import AttackGrid from '../components/benchmarks/AttackGrid.jsx';
 import { MarkIntervals, SetLines, StabilityGrid } from '../components/benchmarks/HeldoutCharts.jsx';
 import { AgreementDots, DamageChart, RankDots, SeparationBars } from '../components/benchmarks/SignalCharts.jsx';
-import ReadingLines from '../components/benchmarks/ReadingLines.jsx';
+import ReadingPanel from '../components/benchmarks/ReadingPanel.jsx';
 import VersionDots from '../components/benchmarks/VersionDots.jsx';
 import { NEW_TAB } from '../utils/links.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
@@ -1345,50 +1345,50 @@ const BenchmarksPage = () => {
       </Section>
 
       <Section spacing="none" className="py-12 md:py-16" aria-labelledby="two-readings">
-        <SectionHeader
-          id="two-readings"
-          title="Two readings, never combined"
-          lede="Readiness reads defects in the file. Label signal reads what a model can learn from the label. A table can move one and not the other, so the appraisal shows both and never blends them into one number."
-        />
-        <ChartCard
-          id="bridge-chart"
-          title="One table, two readings"
-          note="On these tables, wrong labels leave readiness where it was and cost label signal. Repeated rows cost readiness and leave label signal."
-          legend={
-            <>
-              <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Readiness</Key>
-              <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal</Key>
-            </>
-          }
-          footer={`Two of the tables built from the 2,090 notes of a public medical-calculator dataset: the note's values as columns, the answer as the label. Wrong labels: ${BRIDGE.wrongLabels.steps[1].label} and ${BRIDGE.wrongLabels.steps[2].label} of the answers replaced by another answer of the same calculator, three copies each; the label signal shown is their mean, over a range of ${BRIDGE.wrongLabels.steps[1].range.join(' to ')} and ${BRIDGE.wrongLabels.steps[2].range.join(' to ')} across the copies. Readiness stays at 98 on every copy because it charges label conflicts in proportion to how finely a table's columns tell rows apart, and the ${BRIDGE.wrongLabels.table} inputs are coarse, so it cannot tell damage from natural label noise there. Repeated rows: one row per note scores ${BRIDGE.repeatedRows.steps[0].readiness}; keeping every row (${fmt(BRIDGE.repeatedRows.rows)} rows for ${BRIDGE.repeatedRows.notes} notes) scores ${BRIDGE.repeatedRows.steps[1].readiness}, and label signal reads the same. Both appraised by ${LAST_V}.0 with the label column declared; development readings, not a held-out test.`}
-        >
+        <SectionHeader id="two-readings" title="Wrong labels lower label signal. Repeated rows lower readiness." />
+        <Card as="figure" aria-labelledby="two-readings" className="p-5 md:p-6">
           <div className="grid gap-10 md:grid-cols-2 [&>*]:min-w-0">
             <div>
-              <h4 className="text-body font-semibold text-ink">Wrong labels</h4>
+              <h3 className="text-body font-semibold text-ink">
+                {BRIDGE.wrongLabels.table}, {BRIDGE.wrongLabels.rows} rows
+              </h3>
               <p className="mt-1 text-body-sm text-ink-muted">
-                {BRIDGE.wrongLabels.table} table, {BRIDGE.wrongLabels.rows} rows. Across, the share of answers replaced.
+                With {BRIDGE.wrongLabels.steps.slice(0, -1).map((t) => t.label).join(', ')} and {BRIDGE.wrongLabels.steps.at(-1).label} of the answers replaced.
               </p>
-              <div className="mt-3">
-                <ReadingLines
-                  steps={BRIDGE.wrongLabels.steps}
-                  ariaLabel={`Wrong labels on the ${BRIDGE.wrongLabels.table} table: ${BRIDGE.wrongLabels.steps.map((t) => `at ${t.label}, readiness ${t.readiness}, label signal ${t.signal}`).join('; ')}`}
-                />
+              <div className="mt-4 space-y-5">
+                {['readiness', 'signal'].map((reading) => (
+                  <ReadingPanel
+                    key={reading}
+                    steps={BRIDGE.wrongLabels.steps}
+                    reading={reading}
+                    ariaLabel={`${BRIDGE.wrongLabels.table} table, ${reading === 'readiness' ? 'readiness' : 'label signal'}: ${BRIDGE.wrongLabels.steps.map((t) => `${t.label} replaced, ${reading === 'readiness' ? t.readiness : t.signal}`).join('; ')}`}
+                  />
+                ))}
               </div>
             </div>
             <div>
-              <h4 className="text-body font-semibold text-ink">Repeated rows</h4>
+              <h3 className="text-body font-semibold text-ink">
+                {BRIDGE.repeatedRows.table}, {BRIDGE.repeatedRows.notes} notes
+              </h3>
               <p className="mt-1 text-body-sm text-ink-muted">
-                {BRIDGE.repeatedRows.table} table, {BRIDGE.repeatedRows.notes} notes. Across, how many rows each note keeps.
+                Kept as one row per note and as {fmt(BRIDGE.repeatedRows.rows)} rows.
               </p>
-              <div className="mt-3">
-                <ReadingLines
-                  steps={BRIDGE.repeatedRows.steps}
-                  ariaLabel={`Repeated rows on the ${BRIDGE.repeatedRows.table} table: ${BRIDGE.repeatedRows.steps.map((t) => `${t.label}, readiness ${t.readiness}, label signal ${t.signal}`).join('; ')}`}
-                />
+              <div className="mt-4 space-y-5">
+                {['readiness', 'signal'].map((reading) => (
+                  <ReadingPanel
+                    key={reading}
+                    steps={BRIDGE.repeatedRows.steps}
+                    reading={reading}
+                    ariaLabel={`${BRIDGE.repeatedRows.table} table, ${reading === 'readiness' ? 'readiness' : 'label signal'}: ${BRIDGE.repeatedRows.steps.map((t) => `${t.label}, ${reading === 'readiness' ? t.readiness : t.signal}`).join('; ')}`}
+                  />
+                ))}
               </div>
             </div>
           </div>
-        </ChartCard>
+          <More>
+            <p>{`Two of the tables built from the 2,090 notes of a public medical-calculator dataset: the note's values as columns, the answer as the label. Wrong labels: ${BRIDGE.wrongLabels.steps[1].label} and ${BRIDGE.wrongLabels.steps[2].label} of the answers replaced by another answer of the same calculator, three copies each; the label signal shown is their mean, over a range of ${BRIDGE.wrongLabels.steps[1].range.join(' to ')} and ${BRIDGE.wrongLabels.steps[2].range.join(' to ')} across the copies. Readiness stays at 98 on every copy because it charges label conflicts in proportion to how finely a table's columns tell rows apart, and the ${BRIDGE.wrongLabels.table} inputs are coarse, so it cannot tell damage from natural label noise there. Repeated rows: one row per note scores ${BRIDGE.repeatedRows.steps[0].readiness}; keeping every row (${fmt(BRIDGE.repeatedRows.rows)} rows for ${BRIDGE.repeatedRows.notes} notes) scores ${BRIDGE.repeatedRows.steps[1].readiness}, and label signal reads the same. Both appraised by ${LAST_V}.0 with the label column declared; development readings, not a held-out test.`}</p>
+          </More>
+        </Card>
       </Section>
 
       <LayerBand layer={LAYERS[1]} />
