@@ -15,6 +15,12 @@
  *   sets on one (formula/tabular/prototypes/0.14-confirmation/b9-readings.json); five sets per model; no intervals.
  * - SEPARATION: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14l-2-text-codes.md, the build 0.14 ships
  *   (the release equals it on every output, release-compare above).
+ * - BRIDGE: tables built from the 2,090 notes of a public medical-calculator dataset, appraised by 0.14.0 (engine 0.19.1) with
+ *   the label column declared. wrongLabels is the HEART score table, 184 rows: label signal and readiness from
+ *   aseryx_benchmarks benchmarks/reports/runs/2026-12-11-halo-medcalc-qwen.md, section 8 (clean 85.9; 15% and 30% of
+ *   answers replaced, the mean of three copies each, the range of the three in brackets; readiness 98 on every copy,
+ *   traced in 2026-12-11-heart-score-trace.md). repeatedRows is CHA2DS2-VASc, 493 notes: 2026-12-12-halo-medcalc-g-label-tables.md,
+ *   Results (one row per note, 86 and 85.68; every row kept, 884 rows, 44 and 85.68).
  */
 
 export const RELEASE_PAGE = 'https://github.com/Aseryx/aseryx_research/blob/main/0-14/release.md';
@@ -23,6 +29,28 @@ export const LAYER1 = {
   heldout: { set7GoodAboveDirtyPct: 95.6, stabilityHeld: 225, stabilityDraws: 240 },
   attacks: { property: 70, propertyOf: 70, design: 29, designOf: 30, before: 59 },
   cleanml: { pairs: 15, counted: 10, rankCorrelation: 0.831, before: 0.806 },
+};
+
+/** Readiness and label signal on one table as one thing changes; each is on a scale of 0 to 100, label signal as an AUC percentage. */
+export const BRIDGE = {
+  wrongLabels: {
+    table: 'HEART score',
+    rows: 184,
+    steps: [
+      { label: '0%', readiness: 98, signal: 85.9 },
+      { label: '15%', readiness: 98, signal: 77.1, range: [76.4, 78.3] },
+      { label: '30%', readiness: 98, signal: 65.4, range: [63.6, 67.0] },
+    ],
+  },
+  repeatedRows: {
+    table: 'CHA2DS2-VASc',
+    notes: 493,
+    rows: 884,
+    steps: [
+      { label: 'One row per note', readiness: 86, signal: 85.7 },
+      { label: 'Every row kept', readiness: 44, signal: 85.7 },
+    ],
+  },
 };
 
 /** Share of pairs ordered as the tree model's accuracy, risk arm, 0.14.0. */
