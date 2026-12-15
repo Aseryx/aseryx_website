@@ -1524,7 +1524,7 @@ const BenchmarksPage = () => {
           <div className="lg:col-span-2">
             <ChartCard
               id="selection-gain"
-              title="The five blocks label signal picks beat five random blocks; readiness does not"
+              title="The five blocks label signal picks beat five random blocks; readiness’s picks gain little"
               note={`Label signal picked no wrong-label block in ${SELECTION.fb.pools} of ${SELECTION.fb.pools} pools. Gain over a random pick, in macro AUC on clean test rows. Half the data, picked by label signal, also beat all ten blocks at 30%.`}
               legend={
                 <>
