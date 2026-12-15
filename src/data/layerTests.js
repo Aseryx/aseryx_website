@@ -21,6 +21,16 @@
  *   answers replaced, the mean of three copies each, the range of the three in brackets; readiness 98 on every copy,
  *   traced in 2026-12-11-heart-score-trace.md). repeatedRows is CHA2DS2-VASc, 493 notes: 2026-12-12-halo-medcalc-g-label-tables.md,
  *   Results (one row per note, 86 and 85.68; every row kept, 884 rows, 44 and 85.68).
+ *
+ * Choosing training data (SELECTION), from the merged reports in aseryx_benchmarks benchmarks/reports/runs/:
+ * - fb: 2026-12-15-phase-fb-selection.md (Phase F-b, #423): the mean macro AUC difference against five random blocks
+ *   with a 95% interval from a bootstrap over tasks, on the 4 primary Track T tables (5 block seeds each) at 30% wrong
+ *   labels and the same 4 at 15%; label signal is arm L, readiness (the Score) arm S; vsAll is arm L minus all ten blocks.
+ * - llm: 2026-12-15-f-llm.md (F-LLM, #422): Qwen3.5-2B fine-tuned on the five blocks label signal picks or five random
+ *   blocks, hotel_reservations and house16, 3 block seeds, 2 training seeds; accuracy in %, the gap in points.
+ * - phaseF: 2026-12-14-phase-f-selection.md (Phase F, #415): CleanML, 12 tasks; the mean gain of the five clean blocks over
+ *   five random blocks (O minus R, macro AUC) per task, with the number of five block seeds on which its interval is above 0.
+ * - labelSpelling: 2026-12-15-0.15a-model-test.md (F1 model test, #421): Wells' PE, Qwen3.5-2B, 3 training seeds per arm.
  */
 
 export const RELEASE_PAGE = 'https://github.com/Aseryx/aseryx_research/blob/main/0-14/release.md';
@@ -124,3 +134,49 @@ export const SEPARATION = {
 };
 
 export const SIGNAL_BANDS = { strong: 960000, moderate: 860000 };
+
+export const SELECTION = {
+  fb: {
+    pools: 75,
+    // Gain over five random blocks, mean macro AUC difference with its 95% interval: [value, low, high].
+    groups: [
+      { label: '30% of labels wrong, tree model', signal: [0.0422, 0.024, 0.0672], readiness: [0.0037, -0.0096, 0.0169] },
+      { label: '30% of labels wrong, linear model', signal: [0.0126, 0.008, 0.0153], readiness: [-0.0025, -0.0062, 0.0041] },
+      { label: '15% of labels wrong, tree model', signal: [0.0216, 0.0121, 0.0331], readiness: [0.0028, 0.0011, 0.0053] },
+      { label: '15% of labels wrong, linear model', signal: [0.0057, 0.0035, 0.0078], readiness: [0.0017, 0.0014, 0.002] },
+    ],
+    // Label signal's pick minus all ten blocks, at 30%.
+    vsAll: [
+      { label: 'Against all ten blocks, tree model', signal: [0.0194, 0.0117, 0.0272] },
+      { label: 'Against all ten blocks, linear model', signal: [0.0038, 0.0011, 0.0079] },
+    ],
+  },
+  llm: {
+    // Accuracy in %: label signal's pick, a random pick, the table's majority-class rate; gap in points with its interval (pooled only).
+    pooled: { signal: 76.8, random: 70.7, gap: [6.1, 4.2, 8.1] },
+    tables: [
+      { name: 'hotel_reservations', signal: 74.1, random: 67.7, majority: 67.0, gap: 6.4 },
+      { name: 'house16', signal: 79.4, random: 73.6, majority: 68.0, gap: 5.8 },
+    ],
+    collapsed: { random: 5, signal: 2, of: 12 },
+  },
+  phaseF: {
+    headroomPairs: 1,
+    pairs: 24,
+    tasks: [
+      { task: 'inconsistency_Company', tree: [0.005, 0], linear: [0.004, 1] },
+      { task: 'inconsistency_Movie', tree: [0.003, 0], linear: [-0.002, 0] },
+      { task: 'inconsistency_Restaurant', tree: [0.003, 1], linear: [0.005, 0] },
+      { task: 'mislabel_Credit_major', tree: [0.038, 3], linear: [0.004, 1] },
+      { task: 'mislabel_EEG_major', tree: [0.002, 2], linear: [-0.002, 1] },
+      { task: 'mislabel_USCensus_major', tree: [0.004, 1], linear: [0.001, 0] },
+      { task: 'mv_Airbnb', tree: [-0.003, 0], linear: [-0.001, 0] },
+      { task: 'mv_Credit', tree: [0.004, 0], linear: [-0.003, 0] },
+      { task: 'mv_Marketing', tree: [-0.007, 0], linear: [0.001, 0] },
+      { task: 'mv_USCensus', tree: [0.001, 0], linear: [0.001, 1] },
+      { task: 'outlier_Airbnb', tree: [-0.012, 0], linear: [-0.004, 0] },
+      { task: 'outlier_Credit', tree: [-0.011, 0], linear: [0.092, 5] },
+    ],
+  },
+  labelSpelling: { canonical: 70.0, mixed: 70.8, gap: [-0.8, -3.0, 1.1], detectable: 2.9 },
+};

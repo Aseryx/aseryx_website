@@ -12,11 +12,12 @@ import { BANDS, CHECKS, METHOD, bandOf, versionStage } from '../data/benchmarks.
 import BOARD_ROWS, { BOARD, BOARD_FIELDS, BOARD_MARKS, BOARD_PAIRS } from '../data/readinessBoard.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
 import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
-import { BRIDGE, DAMAGE_AGREEMENT, LAYER1, RANK_AGREEMENT, RELEASE_PAGE, SEPARATION, SIGNAL_BANDS, TRAINING_SETS } from '../data/layerTests.js';
+import { BRIDGE, DAMAGE_AGREEMENT, LAYER1, RANK_AGREEMENT, RELEASE_PAGE, SELECTION, SEPARATION, SIGNAL_BANDS, TRAINING_SETS } from '../data/layerTests.js';
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
 import AttackGrid from '../components/benchmarks/AttackGrid.jsx';
 import { MarkIntervals, SetLines, StabilityGrid } from '../components/benchmarks/HeldoutCharts.jsx';
 import { AgreementDots, DamageChart, RankDots, SeparationBars } from '../components/benchmarks/SignalCharts.jsx';
+import { GainRows, HeadroomStrip } from '../components/benchmarks/SelectionCharts.jsx';
 import ReadingPanel from '../components/benchmarks/ReadingPanel.jsx';
 import VersionDots from '../components/benchmarks/VersionDots.jsx';
 import { NEW_TAB } from '../utils/links.js';
@@ -28,7 +29,8 @@ import { PAGE_META } from '../config/pageMeta.js';
  * dataset under every version as a dot map, the rank chart, the board by band and by size, the cleaning pairs, the
  * attack cases and the held-out sets, with the past versions' tables behind an expander. Layer 2, signal: what
  * damage costs a fine-tuned model and what label signal sees, which reading ranks the training sets as the model
- * does, agreement by damage, and whether one column predicts the label. Then a lookup of every dataset on the Dataset Readiness Board,
+ * does, agreement by damage, and whether one column predicts the label; then what choosing training rows by label signal
+ * gained over a random choice, and where there was nothing to gain. Then a lookup of every dataset on the Dataset Readiness Board,
  * what comes next, how each test is run, the dated results and how the score works. The chart components live in
  * src/components/benchmarks/. The market benchmark waits at /benchmarks/market-mock (dev only) for a fair sample.
  *
@@ -185,6 +187,34 @@ const WRONG_30 = TRAINING_SETS[0].sets.find((t) => t.damage === 'wrong' && t.rat
 const CLEAN_17 = TRAINING_SETS[0].sets.find((t) => t.damage === 'clean');
 const RANK_9B = RANK_AGREEMENT.find((r) => r.model === '9B');
 const RANK_17B = RANK_AGREEMENT.find((r) => r.model === '1.7B');
+
+const pts = (v) => `${v < 0 ? '-' : '+'}${Math.abs(v).toFixed(1)}`;
+const GAIN = (v) => `${v < 0 ? '-' : '+'}${Math.abs(v).toFixed(3)}`;
+const GAIN_ROWS = SELECTION.fb.groups.map((g) => ({
+  label: g.label,
+  rows: [
+    { name: 'Label signal', value: g.signal, tone: 'signal' },
+    { name: 'Readiness', value: g.readiness, tone: 'readiness' },
+  ],
+}));
+const VS_ALL_ROWS = [
+  { label: 'Label signal’s five blocks against all ten, 30% of labels wrong', rows: SELECTION.fb.vsAll.map((v) => ({ name: v.label.endsWith('tree model') ? 'Tree model' : 'Linear model', value: v.signal, tone: 'signal' })) },
+];
+const LLM_ROWS = [
+  {
+    label: 'Label signal’s pick against a random pick',
+    rows: [
+      { name: 'Both tables', value: SELECTION.llm.pooled.gap, tone: 'signal' },
+      ...SELECTION.llm.tables.map((t) => ({ name: t.name, value: [t.gap], tone: 'signal' })),
+    ],
+  },
+];
+const PHASE_F_TOP = [...SELECTION.phaseF.tasks]
+  .flatMap((t) => [
+    { task: t.task, model: 'tree', value: t.tree[0], seeds: t.tree[1] },
+    { task: t.task, model: 'linear', value: t.linear[0], seeds: t.linear[1] },
+  ])
+  .sort((a, b) => b.value - a.value);
 
 /** Each layer's job and its headline figures, every one from layerTests.js, readinessBoard.js or benchmarks.js. */
 const LAYERS = [
@@ -1480,6 +1510,82 @@ const BenchmarksPage = () => {
               <SeparationBars {...SEPARATION} />
             </ChartCard>
           </div>
+        </div>
+      </Section>
+
+      <Section spacing="none" id="training-data" className="pb-12 md:pb-16" aria-labelledby="training-data-title">
+        <SectionHeader
+          id="training-data-title"
+          title="Label signal picks the cleaner half of a training set"
+          lede="Take ten blocks of training rows, half of them with wrong labels. Keep the five a reading ranks highest, train a model on them, and compare it with a model trained on five random blocks."
+        />
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="lg:col-span-2">
+            <ChartCard
+              id="selection-gain"
+              title="The five blocks label signal picks beat five random blocks; readiness does not"
+              note={`Label signal picked no wrong-label block in ${SELECTION.fb.pools} of ${SELECTION.fb.pools} pools. Gain over a random pick, in macro AUC on clean test rows. Half the data, picked by label signal, also beat all ten blocks at 30%.`}
+              legend={
+                <>
+                  <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal, interval above 0</Key>
+                  <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Readiness, interval above 0</Key>
+                  <Key swatch={<span className="h-2.5 w-2.5 rounded-full border-2 border-ink-secondary" />}>Interval includes 0</Key>
+                  <Key swatch={<span className="h-3 w-0.5 bg-ink-muted" />}>95% interval</Key>
+                </>
+              }
+              footer={
+                <>
+                  <p>
+                    Phase F-b: four tables (1486_nomao, adult_census, bank_marketing, hotel_reservations), five block seeds each, a pool of ten blocks of 700 rows per seed, half with{' '}
+                    30% of labels flipped, and again at 15%; a gradient-boosted tree and a logistic regression, scored on 3,000 clean test rows. Intervals are from a bootstrap over the four tasks.
+                    Readiness is the Score, which does not read the label. At 15%, readiness is above random by a small margin ({GAIN(SELECTION.fb.groups[2].readiness[0])} and {GAIN(SELECTION.fb.groups[3].readiness[0])}); against all ten
+                    blocks, label signal’s five are above under both models at 30% (shown) and, at 15%, above under the tree model (+0.005) and level under the linear model. On eleven more tables at 30%, read under the tree model only, label signal gained +0.047 [+0.035, +0.060].
+                  </p>
+                  <p className="mt-3">
+                    The pools are built with a fixed share of damaged blocks, so these are tables where the wrong labels are known; the result says label signal sees that damage, not how often real tables carry it.
+                  </p>
+                </>
+              }
+            >
+              <GainRows
+                groups={[...GAIN_ROWS, ...VS_ALL_ROWS]}
+                domain={[-0.02, 0.07]}
+                ticks={[-0.02, 0, 0.02, 0.04, 0.06]}
+                digits={3}
+                tickLabel={(t) => (t === 0 ? '0' : GAIN(t).replace(/0$/, ''))}
+              />
+            </ChartCard>
+          </div>
+
+          <ChartCard
+            id="selection-llm"
+            title="A fine-tuned 2B model scores 6.1 points higher on the blocks label signal picks"
+            note={`Qwen3.5-2B, ${SELECTION.llm.pooled.signal}% against ${SELECTION.llm.pooled.random}% on 600 questions from two tables. Part of the gain is that clean data kept this small model from collapsing to the majority class: ${SELECTION.llm.collapsed.random} of ${SELECTION.llm.collapsed.of} runs on a random pick answered one class for at least 90% of the questions, against ${SELECTION.llm.collapsed.signal} of ${SELECTION.llm.collapsed.of} on label signal’s pick.`}
+            legend={
+              <>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Gain, points of accuracy</Key>
+                <Key swatch={<span className="h-3 w-0.5 bg-ink-muted" />}>95% interval</Key>
+              </>
+            }
+            footer={`F-LLM: hotel_reservations and house16, three block seeds each, two training seeds, 750 rows for two epochs. The gap is label signal’s pick minus a random pick; the interval is from resampling the 600 questions, and the detectable gap is 2.7 points. The interval is pooled; each table’s gap is a point. Accuracy by table: hotel_reservations ${SELECTION.llm.tables[0].signal}% against ${SELECTION.llm.tables[0].random}% (majority rate ${SELECTION.llm.tables[0].majority}%), house16 ${SELECTION.llm.tables[1].signal}% against ${SELECTION.llm.tables[1].random}% (${SELECTION.llm.tables[1].majority}%). A random five of ten blocks holds 12% to 17% wrong labels, so the comparison is clean data against about 15% damage. One small model, one recipe, two tables.`}
+          >
+            <GainRows groups={LLM_ROWS} domain={[0, 10]} ticks={[0, 5, 10]} digits={1} valuesWidth="8.5rem" tickLabel={(t) => String(t)} />
+          </ChartCard>
+
+          <ChartCard
+            id="selection-cleanml"
+            title="On CleanML damage no pick beat random, because clean blocks barely helped these models"
+            note={`Phase F: 12 tasks, two models each. Training on the five clean blocks instead of five random blocks raised the macro AUC by enough to count on ${SELECTION.phaseF.headroomPairs} of ${SELECTION.phaseF.pairs} task and model pairs, so there was nothing for a pick to find.`}
+            legend={
+              <>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Interval above 0 on four or more of five seeds</Key>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full border-[1.75px] ${BAND_COLOR.ready.border}`} />}>Fewer</Key>
+              </>
+            }
+            footer={`Each dot is one task: the mean gain of the five clean blocks over five random blocks, over five block seeds. ${PHASE_F_TOP[0].task} under the ${PHASE_F_TOP[0].model} model (${GAIN(PHASE_F_TOP[0].value)}, ${PHASE_F_TOP[0].seeds} of 5 seeds) is the one pair that counts; the next largest is ${PHASE_F_TOP[1].task} under the ${PHASE_F_TOP[1].model} model (${GAIN(PHASE_F_TOP[1].value)}, ${PHASE_F_TOP[1].seeds} of 5), below the bar. No pick by label signal, readiness or both beat a random pick on any of the 12 tasks. Where it could see the damage, label signal picked nearly all clean blocks on two of the three wrong-label tasks (0.0 and 0.4 wrong-label blocks of five, against 2.5 for a random pick). Using all ten blocks beat every five-block pick.`}
+          >
+            <HeadroomStrip tasks={SELECTION.phaseF.tasks} />
+          </ChartCard>
         </div>
       </Section>
 
