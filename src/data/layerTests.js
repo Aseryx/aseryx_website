@@ -28,6 +28,8 @@
  *   labels and the same 4 at 15%; label signal is arm L, readiness (the Score) arm S; vsAll is arm L minus all ten blocks.
  * - llm: 2026-12-15-f-llm.md (F-LLM, #422): Qwen3.5-2B fine-tuned on the five blocks label signal picks or five random
  *   blocks, hotel_reservations and house16, 3 block seeds, 2 training seeds; accuracy in %, the gap in points.
+ * - llm2: 2026-12-15-f-llm-2.md (F-LLM-2, #443): the same test with every training item repeated three times, block seeds 4 to 6, and
+ *   all ten blocks as a third arm; gaps in points with 95% intervals; label signal's pick trains on 750 rows and 282 steps, all ten on 1,500 and 563.
  * - phaseF: 2026-12-14-phase-f-selection.md (Phase F, #415): CleanML, 12 tasks; the mean gain of the five clean blocks over
  *   five random blocks (O minus R, macro AUC) per task, with the number of five block seeds on which its interval is above 0.
  * - labelSpelling: 2026-12-15-0.15a-model-test.md (F1 model test, #421): Wells' PE, Qwen3.5-2B, 3 training seeds per arm.
@@ -159,6 +161,13 @@ export const SELECTION = {
       { name: 'house16', signal: 79.4, random: 73.6, majority: 68.0, gap: 5.8 },
     ],
     collapsed: { random: 5, signal: 2, of: 12 },
+  },
+  llm2: {
+    // Label signal's pick minus a random pick, and minus all ten blocks, in points: [value, low, high].
+    gap: [3.4, 1.7, 5.0],
+    vsAll: [0.7, -0.6, 1.9],
+    collapsed: 0,
+    of: 36,
   },
   phaseF: {
     headroomPairs: 1,

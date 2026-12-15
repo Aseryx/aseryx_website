@@ -11,6 +11,7 @@ import PageClose from '../components/common/PageClose.jsx';
 import { BANDS, CHECKS, METHOD, bandOf, versionStage } from '../data/benchmarks.js';
 import BOARD_ROWS, { BOARD, BOARD_FIELDS, BOARD_MARKS, BOARD_PAIRS } from '../data/readinessBoard.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
+import { BOARD_LABEL_SIGNAL } from '../data/boardLabelSignal.js';
 import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
 import { BRIDGE, DAMAGE_AGREEMENT, LAYER1, RANK_AGREEMENT, RELEASE_PAGE, SELECTION, SEPARATION, SIGNAL_BANDS, TRAINING_SETS } from '../data/layerTests.js';
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
@@ -189,6 +190,7 @@ const RANK_9B = RANK_AGREEMENT.find((r) => r.model === '9B');
 const RANK_17B = RANK_AGREEMENT.find((r) => r.model === '1.7B');
 
 const pts = (v) => `${v < 0 ? '-' : '+'}${Math.abs(v).toFixed(1)}`;
+const GAIN1 = (v) => `${v < 0 ? '-' : '+'}${Math.abs(v).toFixed(1)}`;
 const GAIN = (v) => `${v < 0 ? '-' : '+'}${Math.abs(v).toFixed(3)}`;
 const GAIN_ROWS = SELECTION.fb.groups.map((g) => ({
   label: g.label,
@@ -959,6 +961,25 @@ const INDUSTRY_OPTIONS = [
 ];
 const FIRST = 10;
 
+const SIGNAL_BAND_LABEL = { strong: 'Strong', moderate: 'Moderate', weak: 'Weak' };
+const SIGNAL_BAND_CROSSERS = BOARD_ROWS.filter((r) => (BOARD_LABEL_SIGNAL[r.key]?.[2] ?? 1) > 1).map((r) => r.name);
+const SIGNAL_MEASURED = BOARD_ROWS.filter((r) => BOARD_LABEL_SIGNAL[r.key]).length;
+const joinNames = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
+
+/** A dataset's label signal at the registered sample key; a dataset with no declared label has none to show. */
+const LabelSignalCell = ({ rowKey }) => {
+  const signal = BOARD_LABEL_SIGNAL[rowKey];
+  if (!signal) return <span className="text-ink-muted">Not measured: no label declared</span>;
+  const [ppm, band, bands] = signal;
+  return (
+    <span className="block whitespace-nowrap">
+      <span className="font-medium text-ink">{SIGNAL_BAND_LABEL[band]}</span>
+      <span className="ml-2 tabular-nums text-ink-secondary">{(ppm / 1e6).toFixed(3)}</span>
+      {bands > 1 && <span className="block whitespace-normal text-ink-muted">Band changes with the sample key</span>}
+    </span>
+  );
+};
+
 /** Every dataset on the board, searchable by name or source and filtered by industry. */
 const Lookup = () => {
   const [query, setQuery] = useState('');
@@ -994,14 +1015,15 @@ const Lookup = () => {
         <p className="text-body text-ink-secondary">No dataset matches. Try another name, or all industries.</p>
       ) : (
         <ScrollX>
-          <table className={`w-full min-w-[64rem] text-left text-body-sm ${STICKY_FIRST}`}>
-            <caption className="sr-only">Datasets on the board, highest readiness first</caption>
+          <table className={`w-full min-w-[68rem] text-left text-body-sm ${STICKY_FIRST}`}>
+            <caption className="sr-only">Datasets on the board, highest readiness first, with label signal where a label is declared</caption>
             <thead>
               <tr className="border-b border-ink">
                 <Head>Dataset</Head>
                 <Head>Industry</Head>
                 <Head>Source</Head>
                 <Head>Readiness</Head>
+                <Head>Label signal</Head>
                 <Head>Rows</Head>
                 <Head>Picked as</Head>
                 <Head>State</Head>
@@ -1021,6 +1043,9 @@ const Lookup = () => {
                   <td className="py-3 pr-4">
                     <ScoreCell score={r.score} />
                   </td>
+                  <td className="py-3 pr-4">
+                    <LabelSignalCell rowKey={r.key} />
+                  </td>
                   <td className="py-3 pr-4 tabular-nums text-ink">{r.rows ? fmt(r.rows) : 'Not confirmed'}</td>
                   <td className="py-3 pr-4 text-ink-secondary">{r.group ? `Known ${r.group}` : 'Not labelled'}</td>
                   <td className="py-3 text-ink-secondary">{STATE[r.state]}</td>
@@ -1030,6 +1055,10 @@ const Lookup = () => {
           </table>
         </ScrollX>
       )}
+      <p className="mt-4 max-w-prose text-body-sm text-ink-muted">
+        Label signal is the AUC of a model that predicts the declared label from the other columns, read from the released appraisal at one sample key. {SIGNAL_MEASURED} datasets declare a label.{' '}
+        {SIGNAL_BAND_CROSSERS.length > 0 && `${joinNames(SIGNAL_BAND_CROSSERS)} fall in a different band under other sample keys.`}
+      </p>
       {rows.length > FIRST && (
         <div className="mt-4">
           <TextButton onClick={() => setAll(!all)}>{all ? `Show the first ${FIRST}` : `Show all ${rows.length}`}</TextButton>
@@ -1561,7 +1590,7 @@ const BenchmarksPage = () => {
           <ChartCard
             id="selection-llm"
             title="A fine-tuned 2B model scores 6.1 points higher on the blocks label signal picks"
-            note={`Qwen3.5-2B, ${SELECTION.llm.pooled.signal}% against ${SELECTION.llm.pooled.random}% on 600 questions from two tables. Part of the gain is that clean data kept this small model from collapsing to the majority class: ${SELECTION.llm.collapsed.random} of ${SELECTION.llm.collapsed.of} runs on a random pick answered one class for at least 90% of the questions, against ${SELECTION.llm.collapsed.signal} of ${SELECTION.llm.collapsed.of} on label signal’s pick.`}
+            note={`Qwen3.5-2B, ${SELECTION.llm.pooled.signal}% against ${SELECTION.llm.pooled.random}% on 600 questions from two tables. Part of the gain is that clean data kept this small model from collapsing to the majority class: ${SELECTION.llm.collapsed.random} of ${SELECTION.llm.collapsed.of} runs on a random pick answered one class for at least 90% of the questions, against ${SELECTION.llm.collapsed.signal} of ${SELECTION.llm.collapsed.of} on label signal’s pick. With each training item repeated three times (F-LLM-2, three new block seeds) the gap is ${GAIN1(SELECTION.llm2.gap[0])} points, interval ${GAIN1(SELECTION.llm2.gap[1])} to ${GAIN1(SELECTION.llm2.gap[2])}, and ${SELECTION.llm2.collapsed} of ${SELECTION.llm2.of} runs collapse; label signal’s pick is level with all ten blocks (${GAIN1(SELECTION.llm2.vsAll[0])}, interval ${GAIN1(SELECTION.llm2.vsAll[1])} to ${GAIN1(SELECTION.llm2.vsAll[2])}) on half the rows and half the steps.`}
             legend={
               <>
                 <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Gain, points of accuracy</Key>
@@ -1594,7 +1623,7 @@ const BenchmarksPage = () => {
         <SectionHeader
           id="lookup-title"
           title="Look up a dataset"
-          lede={`${BOARD_ROWS.length} datasets, each with its readiness and a link to its source.`}
+          lede={`${BOARD_ROWS.length} datasets, each with its readiness and a link to its source. The ${SIGNAL_MEASURED} that declare a label column also show their label signal.`}
         />
         <Lookup />
       </Section>
