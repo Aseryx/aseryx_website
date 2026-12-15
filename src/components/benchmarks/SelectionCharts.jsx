@@ -13,7 +13,7 @@ const sign = (v, digits) => `${v < 0 ? '-' : '+'}${Math.abs(v).toFixed(digits)}`
  * Rows of one gain each on a shared axis. A row is [value, low, high] or [value] when it has no interval; its dot is filled
  * when the interval (or the value, with none) is above 0 and a ring when it includes 0. `tone` picks the dot's colour.
  */
-export const GainRows = ({ groups, domain, ticks, digits, tickLabel, valuesWidth }) => {
+export const GainRows = ({ groups, domain, ticks, digits, tickLabel, valuesWidth, axisTitle }) => {
   const span = domain[1] - domain[0];
   const at = (v) => `${((v - domain[0]) / span) * 100}%`;
   return (
@@ -67,6 +67,12 @@ export const GainRows = ({ groups, domain, ticks, digits, tickLabel, valuesWidth
           ))}
         </span>
       </div>
+      {axisTitle && (
+        <div className={`${ROW} mt-1`} aria-hidden="true">
+          <span className="hidden sm:block" />
+          <span className="order-3 col-span-2 block text-center text-body-sm text-ink-muted sm:order-none sm:col-span-1">{axisTitle}</span>
+        </div>
+      )}
     </div>
   );
 };

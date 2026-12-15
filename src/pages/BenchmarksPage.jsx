@@ -1570,7 +1570,7 @@ const BenchmarksPage = () => {
             }
             footer={`F-LLM: hotel_reservations and house16, three block seeds each, two training seeds, 750 rows for two epochs. The gap is label signal’s pick minus a random pick; the interval is from resampling the 600 questions, and the detectable gap is 2.7 points. The interval is pooled; each table’s gap is a point. Accuracy by table: hotel_reservations ${SELECTION.llm.tables[0].signal}% against ${SELECTION.llm.tables[0].random}% (majority rate ${SELECTION.llm.tables[0].majority}%), house16 ${SELECTION.llm.tables[1].signal}% against ${SELECTION.llm.tables[1].random}% (${SELECTION.llm.tables[1].majority}%). A random five of ten blocks holds 12% to 17% wrong labels, so the comparison is clean data against about 15% damage. One small model, one recipe, two tables.`}
           >
-            <GainRows groups={LLM_ROWS} domain={[0, 10]} ticks={[0, 5, 10]} digits={1} valuesWidth="8.5rem" tickLabel={(t) => String(t)} />
+            <GainRows groups={LLM_ROWS} domain={[0, 10]} ticks={[0, 5, 10]} digits={1} valuesWidth="8.5rem" tickLabel={(t) => String(t)} axisTitle="points of accuracy" />
           </ChartCard>
 
           <ChartCard
