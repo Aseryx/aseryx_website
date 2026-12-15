@@ -78,7 +78,10 @@ export function metaForBlogPost(post) {
     // A title's own full stop ("The Training Data Dead End.") reads oddly before
     // the bar. A post whose title runs past 60 characters gives a shorter seoTitle.
     title: titled((post.seoTitle ?? post.title).replace(/\.$/, '')),
-    description: post.excerpt,
+    // A post may word its search snippet apart from its blog-list excerpt
+    description: post.seoDescription ?? post.excerpt,
+    // A post with a share image shows it in link previews; others keep the site card
+    ...(post.shareImage && { image: { ...post.shareImage, url: `${SITE_URL}${post.shareImage.src}` } }),
   };
 }
 

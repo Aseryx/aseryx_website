@@ -48,7 +48,7 @@ export const blogPostingData = (post) => {
     datePublished: post.date,
     url,
     mainEntityOfPage: url,
-    image: `${SITE_URL}/aseryx-card.png`,
+    image: `${SITE_URL}${post.shareImage?.src ?? '/aseryx-card.png'}`,
     articleSection: post.category,
     author: ASERYX,
     publisher: ASERYX,

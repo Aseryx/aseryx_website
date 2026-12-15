@@ -66,7 +66,32 @@ function replaceLiteral(html, pattern, replacement) {
   return html.replace(pattern, () => replacement);
 }
 
-function injectMeta(html, { title, description }, route, { noIndex = false } = {}) {
+/**
+ * A page with its own share image swaps it in for index.html's site card
+ * (aseryx-card.png, 1200x630) and adds its alt text after each image tag.
+ * Pages without one keep the card. Crawlers read only this prerendered HTML,
+ * so the browser-side meta hook never touches these tags.
+ */
+function shareImageTags({ url, width, height, alt }) {
+  const u = escapeHtml(url);
+  const a = alt ? escapeHtml(alt) : null;
+  return [
+    [/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${u}" />`],
+    [/<meta property="og:image:width" content="[^"]*"\s*\/>/, `<meta property="og:image:width" content="${width}" />`],
+    [
+      /<meta property="og:image:height" content="[^"]*"\s*\/>/,
+      `<meta property="og:image:height" content="${height}" />` +
+        (a ? `\n  <meta property="og:image:alt" content="${a}" />` : ''),
+    ],
+    [
+      /<meta name="twitter:image" content="[^"]*"\s*\/>/,
+      `<meta name="twitter:image" content="${u}" />` +
+        (a ? `\n  <meta name="twitter:image:alt" content="${a}" />` : ''),
+    ],
+  ];
+}
+
+function injectMeta(html, { title, description, image }, route, { noIndex = false } = {}) {
   const t = escapeHtml(title);
   const d = escapeHtml(description);
   const url = canonicalUrl(route);
@@ -83,6 +108,7 @@ function injectMeta(html, { title, description }, route, { noIndex = false } = {
     [/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${url}" />`],
     [/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${url}" />`],
     [/<meta name="twitter:url" content="[^"]*"\s*\/>/, `<meta name="twitter:url" content="${url}" />`],
+    ...(image ? shareImageTags(image) : []),
   ];
 
   let out = html;
