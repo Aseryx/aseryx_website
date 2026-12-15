@@ -71,7 +71,7 @@ export const DamageChart = ({ model, sets }) => {
         viewBox={`0 0 ${W} ${H}`}
         className="mt-1 block w-full"
         role="img"
-        aria-label={`${model} model: ${sets.map((s) => `${DAMAGE_NAME[s.damage]}${s.rate ? ` ${s.rate}%` : ''}, accuracy ${s.accuracy}%, label signal ${s.signal}`).join('; ')}`}
+        aria-label={`${model} model: ${sets.map((s) => `${DAMAGE_NAME[s.damage]}${s.rate ? ` ${s.rate}%` : ''}, accuracy ${s.accuracy}%, label signal ${(s.signal / 1e6).toFixed(3)}`).join('; ')}`}
       >
         <text x={P.l} y={top.t - 2} fontSize="11" className="fill-ink-muted">
           Mean accuracy, %
@@ -87,7 +87,7 @@ export const DamageChart = ({ model, sets }) => {
         <text x={P.l} y={bot.t - 8} fontSize="11" className="fill-ink-muted">
           Mean label signal (AUC)
         </text>
-        <Grid W={W} l={P.l} r={P.r} y={ys} ticks={[500000, 700000, 900000]} label={(t) => (t / 1e6).toFixed(1)} />
+        <Grid W={W} l={P.l} r={P.r} y={ys} ticks={[500000, 700000, 900000]} label={(t) => (t / 1e6).toFixed(3)} />
         <polyline points={line.map((s) => `${x(s.rate)},${ys(s.signal)}`).join(' ')} fill="none" strokeWidth="2" className={TEAL.stroke} />
         {sets.map((s) => (
           <Mark
@@ -150,7 +150,12 @@ export const RankDots = ({ rows }) => {
   );
 };
 
-/** For each kind of damage, how often the score and label signal order damaged copies as the model does; 50% is chance. */
+const fmtPairs = (n) => (n == null ? 'no' : n.toLocaleString('en-US'));
+
+/**
+ * For each kind of damage, how often the score and label signal order damaged copies as the model does; 50% is chance.
+ * Below the dots, the number of pairs each reading was graded on.
+ */
 export const AgreementDots = ({ rows }) => {
   const [box, W] = useWidth(520);
   const P = { l: 120, r: 36, t: 8 };
@@ -160,7 +165,7 @@ export const AgreementDots = ({ rows }) => {
 
   return (
     <div ref={box} className="min-w-0">
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.damage}: readiness ${r.score}%, label signal ${r.signal ?? 'no pairs'}`).join('; ')}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.damage}: readiness ${r.score}% of ${fmtPairs(r.scorePairs)} pairs, label signal ${r.signal == null ? 'no pairs' : `${r.signal}% of ${fmtPairs(r.signalPairs)} pairs`}`).join('; ')}>
         {[50, 75, 100].map((t) => (
           <g key={t}>
             <line x1={x(t)} x2={x(t)} y1={P.t} y2={H - 20} strokeDasharray={t === 50 ? '4 4' : undefined} className={t === 50 ? 'stroke-ink-muted' : 'stroke-border'} />
@@ -202,6 +207,33 @@ export const AgreementDots = ({ rows }) => {
           );
         })}
       </svg>
+      <table className="mt-4 w-full text-body-sm">
+        <caption className="pb-2 text-left font-medium text-ink">Pairs each reading was graded on</caption>
+        <thead>
+          <tr className="border-b border-border text-ink-muted">
+            <th scope="col" className="py-1.5 pr-4 text-left font-normal">
+              Kind of damage
+            </th>
+            <th scope="col" className="py-1.5 pr-4 text-right font-normal">
+              Readiness
+            </th>
+            <th scope="col" className="py-1.5 text-right font-normal">
+              Label signal
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.damage} className="border-b border-border-light">
+              <th scope="row" className="py-1.5 pr-4 text-left font-normal text-ink">
+                {r.damage}
+              </th>
+              <td className="py-1.5 pr-4 text-right tabular-nums text-ink-secondary">{fmtPairs(r.scorePairs)}</td>
+              <td className="py-1.5 text-right tabular-nums text-ink-secondary">{r.signalPairs == null ? 'None' : fmtPairs(r.signalPairs)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 };

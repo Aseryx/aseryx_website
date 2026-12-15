@@ -13,7 +13,7 @@ import BOARD_ROWS, { BOARD, BOARD_FIELDS, BOARD_MARKS, BOARD_PAIRS } from '../da
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
 import { BOARD_LABEL_SIGNAL } from '../data/boardLabelSignal.js';
 import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
-import { BRIDGE, DAMAGE_AGREEMENT, LAYER1, RANK_AGREEMENT, RELEASE_PAGE, SELECTION, SEPARATION, SIGNAL_BANDS, TRAINING_SETS } from '../data/layerTests.js';
+import { BRIDGE, DAMAGE_AGREEMENT, LAYER1, RANK_AGREEMENT, RELEASES, RELEASE_PAGE, SELECTION, SEPARATION, SIGNAL_BANDS, TRAINING_SETS } from '../data/layerTests.js';
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
 import AttackGrid from '../components/benchmarks/AttackGrid.jsx';
 import { MarkIntervals, SetLines, StabilityGrid } from '../components/benchmarks/HeldoutCharts.jsx';
@@ -26,14 +26,16 @@ import { usePageMeta } from '../hooks/usePageMeta.jsx';
 import { PAGE_META } from '../config/pageMeta.js';
 
 /**
- * Benchmarks: how we test the appraisal, one band per layer. Layer 1, readiness (the proven score): every labelled
- * dataset under every version as a dot map, the rank chart, the board by band and by size, the cleaning pairs, the
- * attack cases and the held-out sets, with the past versions' tables behind an expander. Layer 2, signal: what
- * damage costs a fine-tuned model and what label signal sees, which reading ranks the training sets as the model
- * does, agreement by damage, and whether one column predicts the label; then what choosing training rows by label signal
- * gained over a random choice, and where there was nothing to gain. Then a lookup of every dataset on the Dataset Readiness Board,
- * what comes next, how each test is run, the dated results and how the score works. The chart components live in
- * src/components/benchmarks/. The market benchmark waits at /benchmarks/market-mock (dev only) for a fair sample.
+ * Benchmarks: how we test the appraisal. The page opens with both readings and the two research releases (Zenodo DOIs),
+ * a summary card for each layer with a jump link, and the two-readings bridge; then the training data results (what choosing
+ * training rows by label signal gained over a random choice, and where there was nothing to gain). Then one band per layer.
+ * Layer 1, readiness (the proven score): the board by band, the cleaning pairs, the attack cases and the held-out sets,
+ * with the dot map, the rank chart, the size chart and the past versions' tables behind one expander. Layer 2, signal:
+ * what damage costs a fine-tuned model and what label signal sees, which reading ranks the training sets as the model
+ * does, agreement by damage with the pairs each reading was graded on, and whether one column predicts the label. Then a
+ * lookup of every dataset on the Dataset Readiness Board, how the score works, how each test is run, the dated results
+ * and what comes next. The chart components live in src/components/benchmarks/. The market benchmark waits at
+ * /benchmarks/market-mock (dev only) for a fair sample.
  *
  * Ids meant to be linked from outside the page, so they stay as they are:
  * #heldout9, #intervals, #heldout8, #how-we-test, #registration, #gate,
@@ -117,6 +119,21 @@ const RUN = [
     text: `${BOARD_ROWS.length} public tables in ${BOARD_FIELDS.length} industries; ${SOURCED} from OpenML and Hugging Face, ${BOARD_ROWS.length - SOURCED} with no recorded download source`,
   },
   { label: 'Unseen data', text: `No held-out set has scored ${LAST_V} yet; sets 7 to 15 tested earlier versions` },
+  {
+    label: 'Archived',
+    text: (
+      <>
+        {RELEASES.map((r) => (
+          <span key={r.id} className="block">
+            Research release {r.id}:{' '}
+            <a className="underline underline-offset-2 hover:text-ink-secondary" href={`https://doi.org/${r.doi}`} {...NEW_TAB}>
+              {r.doi}
+            </a>
+          </span>
+        ))}
+      </>
+    ),
+  },
 ];
 
 /** Values lead, names follow; absolutely placed by its chart. */
@@ -206,8 +223,15 @@ const LLM_ROWS = [
   {
     label: 'Label signal’s pick against a random pick',
     rows: [
-      { name: 'Both tables', value: SELECTION.llm.pooled.gap, tone: 'signal' },
-      ...SELECTION.llm.tables.map((t) => ({ name: t.name, value: [t.gap], tone: 'signal' })),
+      { name: 'Both tables', value: SELECTION.llm2.gap, tone: 'signal' },
+      ...SELECTION.llm2.tables.map((t) => ({ name: t.name, value: [t.gap], tone: 'signal' })),
+    ],
+  },
+  {
+    label: 'Label signal’s pick against all ten blocks',
+    rows: [
+      { name: 'Both tables', value: SELECTION.llm2.vsAll, tone: 'signal' },
+      ...SELECTION.llm2.tables.map((t) => ({ name: t.name, value: [t.vsAll], tone: 'signal' })),
     ],
   },
 ];
@@ -224,6 +248,8 @@ const LAYERS = [
     id: 'readiness',
     eyebrow: 'Layer 1',
     title: 'Readiness',
+    summaryTitle: 'Readiness score',
+    jump: 'Jump to the readiness tests',
     lede: `Is the table clean and well-formed? ${LAST_V} on every test group: the board, the attack cases, the cleaning pairs and the held-out sets.`,
     rows: [
       ['Gives', 'A score from 0 to 100 and its band'],
@@ -241,6 +267,8 @@ const LAYERS = [
     id: 'signal',
     eyebrow: 'Layer 2',
     title: 'Signal',
+    summaryTitle: 'Label signal',
+    jump: 'Jump to the label signal tests',
     lede: 'What can a model learn from the table? Tested against models trained on clean and damaged copies of real tables.',
     rows: [
       ['Gives', 'Label signal (strong, moderate or weak), and whether one column predicts the label'],
@@ -248,6 +276,10 @@ const LAYERS = [
       ['Trust', 'Measured inside an attested enclave; it never changes the score'],
     ],
     figures: [
+      {
+        value: `+${SELECTION.llm2.gap[0].toFixed(1)}`,
+        note: `points of accuracy on Qwen3.5-2B for the half of a training set label signal picks over a random half; level with all ten blocks on half the data`,
+      },
       { value: String(RANK_9B.signal), note: 'how closely label signal ranks the 9B model\'s training sets as the model does (1 is the same order), over five training sets per model' },
       { value: (CLEAN_17.accuracy - WRONG_30.accuracy).toFixed(2), note: 'points of accuracy the 1.7B model lost at 30% wrong labels' },
       { value: `${SEPARATION.planted.flagged} of ${SEPARATION.planted.of}`, note: 'planted copies of the label caught' },
@@ -258,7 +290,7 @@ const LAYERS = [
 /** How label signal is read, for "How the score works". */
 const LABEL_SIGNAL_RULES = [
   ['Measures', 'How well the other columns predict the label, as a five-fold cross-validated AUC over a sample of the rows.'],
-  ['Bands', `Strong at ${(SIGNAL_BANDS.strong / 1e6).toFixed(2)} or more, moderate at ${(SIGNAL_BANDS.moderate / 1e6).toFixed(2)} or more, weak below.`],
+  ['Bands', `Strong at ${(SIGNAL_BANDS.strong / 1e6).toFixed(3)} or more, moderate at ${(SIGNAL_BANDS.moderate / 1e6).toFixed(3)} or more, weak below.`],
   ['Not measured', 'When no label is named or detected, the label has one value, or fewer than 20 rows are sampled.'],
   ['Separation flag', 'One column alone separates the labels almost perfectly. A copy of the label shows up this way, but so can a key.'],
   ['Spelling', `A label written 3 or 3.0 trains a model the same: ${SELECTION.labelSpelling.canonical.toFixed(1)}% against ${SELECTION.labelSpelling.mixed.toFixed(1)}% on one table, a gap of ${pts(SELECTION.labelSpelling.gap[0])} points [${pts(SELECTION.labelSpelling.gap[1])}, ${pts(SELECTION.labelSpelling.gap[2])}] that the test cannot tell from none.`],
@@ -841,6 +873,15 @@ const HOW_WE_TEST = [
 // Dated results, newest first
 const RESULTS_LOG = [
   {
+    date: 'Dec 15, 2026',
+    text: `Two research releases archived on Zenodo. Release A (DOI ${RELEASES[0].doi}) holds the held-out set records and the 0.13.1, 0.13.2 and 0.14 version records. Release B (DOI ${RELEASES[1].doi}) holds the training-value tests: models fine-tuned on clean and damaged copies of real tables, whether label signal and the readiness score pick better training data, and where nothing could be gained. On Qwen3.5-2B, the half of a training set label signal picks scored ${SELECTION.llm2.gap[0].toFixed(1)} points above a random half and level with all ten blocks.`,
+    links: [
+      { href: `https://doi.org/${RELEASES[0].doi}`, label: `Release A, ${RELEASES[0].doi}` },
+      { href: `https://doi.org/${RELEASES[1].doi}`, label: `Release B, ${RELEASES[1].doi}` },
+      { href: `${RESEARCH}/tree/main/training-value`, label: 'The training-value record on GitHub' },
+    ],
+  },
+  {
     date: 'Dec 10, 2026',
     text: `${LAST_V} live in the product. No held-out set has scored ${LAST_V} yet. On the tests used while it was developed, which carry no claim about unseen data: 225 of 240 row samples keep their full file's band and score; 70 of 70 property attack cases hold; on set 9, already seen, it is level with ${HELD_V} on every mark.`,
     links: [{ href: `${RESEARCH}/tree/main/0-14`, label: 'The release on GitHub' }],
@@ -1118,7 +1159,7 @@ const BenchmarksPage = () => {
     <PageLayout>
       <PageHero
         title="How we test the appraisal"
-        lede="We scored public datasets whose quality was written down before scoring, and we publish how the score lined up, including where it got it wrong."
+        lede="An appraisal gives two readings. The readiness score says how clean and well-formed a table is. Label signal says how well its other columns predict the label. We test both on public datasets whose quality was written down before scoring, and on models trained on clean and damaged copies, and we publish how each reading lined up, including where it got it wrong."
         actions={
           <>
             <CtaButton action="previewScore" />
@@ -1142,57 +1183,164 @@ const BenchmarksPage = () => {
         }
       />
 
+      <Section spacing="none" className="py-12 md:py-16" aria-labelledby="readings-summary">
+        <SectionHeader id="readings-summary" title="What each reading shows" />
+        <div className="grid gap-6 md:grid-cols-2">
+          {LAYERS.map((layer) => (
+            <Card key={layer.id} as="article" className="flex flex-col p-5 md:p-6">
+              <p className="text-body font-semibold tabular-nums text-ink-secondary">{layer.eyebrow}</p>
+              <h3 className="mt-1 text-heading-lg text-ink">{layer.summaryTitle}</h3>
+              <p className="mt-3 text-body text-ink-secondary">{layer.lede}</p>
+              <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4">
+                {layer.figures.slice(0, 2).map((f) => (
+                  <div key={f.note} className="border-t-2 border-border pt-2">
+                    <dt className="sr-only">{f.note}</dt>
+                    <dd className="text-[2rem] font-semibold leading-none tabular-nums text-ink">{f.value}</dd>
+                    <dd className="mt-2 text-body-sm text-ink-secondary">{f.note}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-auto pt-6">
+                <Button href={`#${layer.id}`} variant="standard">
+                  {layer.jump}
+                </Button>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section spacing="none" className="py-12 md:py-16" aria-labelledby="two-readings">
+        <SectionHeader id="two-readings" title="Wrong labels lower label signal. Repeated rows lower readiness." />
+        <Card as="figure" aria-labelledby="two-readings" className="p-5 md:p-6">
+          <div className="grid gap-10 md:grid-cols-2 [&>*]:min-w-0">
+            <div>
+              <h3 className="text-body font-semibold text-ink">
+                {BRIDGE.wrongLabels.table}, {BRIDGE.wrongLabels.rows} rows
+              </h3>
+              <p className="mt-1 text-body-sm text-ink-muted">
+                With {BRIDGE.wrongLabels.steps.slice(0, -1).map((t) => t.label).join(', ')} and {BRIDGE.wrongLabels.steps.at(-1).label} of the answers replaced.
+              </p>
+              <div className="mt-4 space-y-5">
+                {['readiness', 'signal'].map((reading) => (
+                  <ReadingPanel
+                    key={reading}
+                    steps={BRIDGE.wrongLabels.steps}
+                    reading={reading}
+                    ariaLabel={`${BRIDGE.wrongLabels.table} table, ${reading === 'readiness' ? 'readiness' : 'label signal'}: ${BRIDGE.wrongLabels.steps.map((t) => `${t.label} replaced, ${reading === 'readiness' ? t.readiness : t.signal}`).join('; ')}`}
+                  />
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className="text-body font-semibold text-ink">
+                {BRIDGE.repeatedRows.table}, {BRIDGE.repeatedRows.notes} notes
+              </h3>
+              <p className="mt-1 text-body-sm text-ink-muted">
+                Kept as one row per note and as {fmt(BRIDGE.repeatedRows.rows)} rows.
+              </p>
+              <div className="mt-4 space-y-5">
+                {['readiness', 'signal'].map((reading) => (
+                  <ReadingPanel
+                    key={reading}
+                    steps={BRIDGE.repeatedRows.steps}
+                    reading={reading}
+                    ariaLabel={`${BRIDGE.repeatedRows.table} table, ${reading === 'readiness' ? 'readiness' : 'label signal'}: ${BRIDGE.repeatedRows.steps.map((t) => `${t.label}, ${reading === 'readiness' ? t.readiness : t.signal}`).join('; ')}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+          <More>
+            <p>{`Two of the tables built from the 2,090 notes of a public medical-calculator dataset: the note's values as columns, the answer as the label. Wrong labels: ${BRIDGE.wrongLabels.steps[1].label} and ${BRIDGE.wrongLabels.steps[2].label} of the answers replaced by another answer of the same calculator, three copies each; the label signal shown is their mean, over a range of ${BRIDGE.wrongLabels.steps[1].range.join(' to ')} and ${BRIDGE.wrongLabels.steps[2].range.join(' to ')} across the copies. Readiness stays at 98 on every copy because it charges label conflicts in proportion to how finely a table's columns tell rows apart, and the ${BRIDGE.wrongLabels.table} inputs are coarse, so it cannot tell damage from natural label noise there. Repeated rows: one row per note scores ${BRIDGE.repeatedRows.steps[0].readiness}; keeping every row (${fmt(BRIDGE.repeatedRows.rows)} rows for ${BRIDGE.repeatedRows.notes} notes) scores ${BRIDGE.repeatedRows.steps[1].readiness}, and label signal reads the same. Both appraised by ${LAST_V}.0 with the label column declared; development readings, not a held-out test.`}</p>
+          </More>
+        </Card>
+      </Section>
+
+      <Section spacing="none" id="training-data" className="pb-12 md:pb-16" aria-labelledby="training-data-title">
+        <SectionHeader
+          id="training-data-title"
+          title="Label signal picks the cleaner half of a training set"
+          lede="Take ten blocks of training rows, half of them with wrong labels. Keep the five a reading ranks highest, train a model on them, and compare it with a model trained on five random blocks."
+        />
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="lg:col-span-2">
+            <ChartCard
+              id="selection-gain"
+              title="The five blocks label signal picks beat five random blocks; readiness’s picks gain little"
+              note={`Label signal picked no wrong-label block in ${SELECTION.fb.pools} of ${SELECTION.fb.pools} pools. Gain over a random pick, in macro AUC on clean test rows. Half the data, picked by label signal, also beat all ten blocks at 30%.`}
+              legend={
+                <>
+                  <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal, interval above 0</Key>
+                  <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Readiness, interval above 0</Key>
+                  <Key swatch={<span className="h-2.5 w-2.5 rounded-full border-2 border-ink-secondary" />}>Interval includes 0</Key>
+                  <Key swatch={<span className="h-3 w-0.5 bg-ink-muted" />}>95% interval</Key>
+                </>
+              }
+              footer={
+                <>
+                  <p>
+                    Phase F-b: four tables (1486_nomao, adult_census, bank_marketing, hotel_reservations), five block seeds each, a pool of ten blocks of 700 rows per seed, half with{' '}
+                    30% of labels flipped, and again at 15%; a gradient-boosted tree and a logistic regression, scored on 3,000 clean test rows. Intervals are from a bootstrap over the four tasks.
+                    Readiness is the Score, which does not read the label. At 15%, readiness is above random by a small margin ({GAIN(SELECTION.fb.groups[2].readiness[0])} and {GAIN(SELECTION.fb.groups[3].readiness[0])}); against all ten
+                    blocks, label signal’s five are above under both models at 30% (shown) and, at 15%, above under the tree model (+0.005) and level under the linear model. On eleven more tables at 30%, read under the tree model only, label signal gained +0.047 [+0.035, +0.060].
+                  </p>
+                  <p className="mt-3">
+                    The pools are built with a fixed share of damaged blocks, so these are tables where the wrong labels are known; the result says label signal sees that damage, not how often real tables carry it.
+                  </p>
+                </>
+              }
+            >
+              <GainRows
+                groups={[...GAIN_ROWS, ...VS_ALL_ROWS]}
+                domain={[-0.02, 0.07]}
+                ticks={[-0.02, 0, 0.02, 0.04, 0.06]}
+                digits={3}
+                tickLabel={(t) => (t === 0 ? '0' : GAIN(t).replace(/0$/, ''))}
+              />
+            </ChartCard>
+          </div>
+
+          <ChartCard
+            id="selection-llm"
+            title={`A fine-tuned 2B model scores ${SELECTION.llm2.gap[0].toFixed(1)} points higher on the blocks label signal picks`}
+            note={`Qwen3.5-2B, ${SELECTION.llm2.pooled.signal}% against ${SELECTION.llm2.pooled.random}% on 600 questions from two tables, each training item repeated three times (F-LLM-2). ${SELECTION.llm2.collapsed} of ${SELECTION.llm2.of} runs collapse to one class. Label signal’s pick is level with all ten blocks (${SELECTION.llm2.pooled.all}%; ${GAIN1(SELECTION.llm2.vsAll[0])} points, interval ${GAIN1(SELECTION.llm2.vsAll[1])} to ${GAIN1(SELECTION.llm2.vsAll[2])}) on half the rows (${fmt(SELECTION.llm2.half.rows)} against ${fmt(SELECTION.llm2.all.rows)}) and half the steps (${SELECTION.llm2.half.steps} against ${SELECTION.llm2.all.steps}).`}
+            legend={
+              <>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Gain, points of accuracy</Key>
+                <Key swatch={<span className="h-3 w-0.5 bg-ink-muted" />}>95% interval</Key>
+              </>
+            }
+            footer={`F-LLM-2: hotel_reservations and house16, three block seeds each (4 to 6), two training seeds. The gap is label signal’s pick minus a random pick, or minus all ten blocks; the interval is from resampling the 600 questions, and the detectable gap is ${SELECTION.llm2.detectable} points against a random pick and ${SELECTION.llm2.detectableVsAll} against all ten. The interval is pooled; each table’s gap is a point. Accuracy by table, label signal’s pick against a random pick (all ten blocks): hotel_reservations ${SELECTION.llm2.tables[0].signal}% against ${SELECTION.llm2.tables[0].random}% (${SELECTION.llm2.tables[0].all}%), house16 ${SELECTION.llm2.tables[1].signal}% against ${SELECTION.llm2.tables[1].random}% (${SELECTION.llm2.tables[1].all}%). A random five of ten blocks holds 12% to 17% wrong labels, so the comparison is clean data against about 15% damage. One small model, one method, two tables.`}
+          >
+            <GainRows groups={LLM_ROWS} domain={[-2, 6]} ticks={[-2, 0, 2, 4, 6]} digits={1} valuesWidth="8.5rem" tickLabel={(t) => String(t)} axisTitle="points of accuracy" />
+            <More label="The first test, without repeated items (F-LLM)">
+              <p>
+                {`F-LLM trained on each item once, block seeds 1 to 3, on the same two tables: label signal’s pick ${SELECTION.llm.pooled.signal}% against ${SELECTION.llm.pooled.random}% for a random pick, a gap of ${GAIN1(SELECTION.llm.pooled.gap[0])} points, interval ${GAIN1(SELECTION.llm.pooled.gap[1])} to ${GAIN1(SELECTION.llm.pooled.gap[2])}. Part of that gain is that clean data kept this small model from collapsing to the majority class: ${SELECTION.llm.collapsed.random + SELECTION.llm.collapsed.signal} of ${SELECTION.llm.collapsed.of * 2} runs collapsed, ${SELECTION.llm.collapsed.random} of ${SELECTION.llm.collapsed.of} on a random pick against ${SELECTION.llm.collapsed.signal} of ${SELECTION.llm.collapsed.of} on label signal’s pick. By table, hotel_reservations ${SELECTION.llm.tables[0].signal}% against ${SELECTION.llm.tables[0].random}% (majority rate ${SELECTION.llm.tables[0].majority}%) and house16 ${SELECTION.llm.tables[1].signal}% against ${SELECTION.llm.tables[1].random}% (${SELECTION.llm.tables[1].majority}%). Repeating each item three times stopped the collapse and lifted the random pick more than label signal’s pick, which is why the gap above is smaller. The two tests used different block seeds.`}
+              </p>
+            </More>
+          </ChartCard>
+
+          <ChartCard
+            id="selection-cleanml"
+            title="On CleanML damage no pick beat random, because clean blocks barely helped these models"
+            note={`Phase F: 12 tasks, two models each. Training on the five clean blocks instead of five random blocks raised the macro AUC by enough to count on ${SELECTION.phaseF.headroomPairs} of ${SELECTION.phaseF.pairs} task and model pairs, so there was nothing for a pick to find.`}
+            legend={
+              <>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Interval above 0 on four or more of five seeds</Key>
+                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full border-[1.75px] ${BAND_COLOR.ready.border}`} />}>Fewer</Key>
+              </>
+            }
+            footer={`Each dot is one task: the mean gain of the five clean blocks over five random blocks, over five block seeds. ${PHASE_F_TOP[0].task} under the ${PHASE_F_TOP[0].model} model (${GAIN(PHASE_F_TOP[0].value)}, ${PHASE_F_TOP[0].seeds} of 5 seeds) is the one pair that counts; the next largest is ${PHASE_F_TOP[1].task} under the ${PHASE_F_TOP[1].model} model (${GAIN(PHASE_F_TOP[1].value)}, ${PHASE_F_TOP[1].seeds} of 5), below the bar. No pick by label signal, readiness or both beat a random pick on any of the 12 tasks. On the three wrong-label tasks, where every flip goes from the majority class to the other, label signal’s five held a damaged block in 7 of 15 pools (11 blocks): mislabel_Credit_major 0.0 per pool against 2.2 for random, mislabel_EEG_major 1.8 against 2.6 and mislabel_USCensus_major 0.4 against 2.8. The Track T and language-model pools flipped labels chosen uniformly at random. Using all ten blocks beat every five-block pick.`}
+          >
+            <HeadroomStrip tasks={SELECTION.phaseF.tasks} />
+          </ChartCard>
+        </div>
+      </Section>
+
       <LayerBand layer={LAYERS[0]} />
 
       <Section spacing="none" className="py-12 md:py-16" aria-labelledby={LAYERS[0].id}>
-        <div className="mb-6">
-          <ChartCard
-            id="chart-dots"
-            title="Every dataset under every version"
-            note={`The board's ${LABELLED.length} labelled datasets, scored by each version from ${FIRST_V} to ${LAST_V}. Above each column, how often it put known-good above known-dirty.`}
-            legend={
-              <>
-                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Known good, left</Key>
-                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.serious.bg}`} />}>Known dirty, right</Key>
-                <Key swatch={<span className="h-0 w-4 border-t border-dashed border-ink-muted" />}>70 and 90</Key>
-              </>
-            }
-            footer={`Each file was labelled known good or known dirty before scoring. Within its half of a column a dot's sideways place only separates files with the same score. A file a version could not read has no dot in that column. ${FIRST_V} scored almost every file low; from 0.7 on, most known-good files sit at 90 or above.`}
-          >
-            <ScrollX end>
-              <VersionDots versions={BOARD_VERSIONS} rows={LABELLED} />
-            </ScrollX>
-          </ChartCard>
-        </div>
-        <div className="mb-6">
-          <ChartCard
-            id="chart-versions"
-            title="Rank by version"
-            note={`The ${MOVERS.length} datasets whose rank moved most from ${FIRST_V} to ${LAST_V}. Point at a rank for its score.`}
-            shown={`${MOVERS.length} of ${LABELLED.length} labelled datasets`}
-            legend={
-              <>
-                <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.ready.bg}`} />}>Known good</Key>
-                <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.serious.bg}`} />}>Known dirty</Key>
-              </>
-            }
-            footer={`The ${MOVERS.length / 2} known-good and ${MOVERS.length / 2} known-dirty datasets whose rank moved most from ${
-              BOARD_VERSIONS[0].version
-            } to ${BOARD_VERSIONS[BOARD_VERSIONS.length - 1].version}, ranked among themselves; tied datasets share a rank. The percentages cover all ${
-              BOARD_VERSIONS[0].good + BOARD_VERSIONS[0].dirty
-            } labelled files: the ${BOARD_VERSIONS[0].good} known-good datasets, and ${BOARD_VERSIONS[0].dirty} known-dirty files made of the board's ${
-              DIRTY_ALL.length
-            } known-dirty datasets (${DIRTY_ALL.length - DIRTY.length} shown without a score) and the copy with errors from each of the ${
-              BOARD_MARKS.pairs
-            } research pairs. ${FIRST_V} was the score live before 0.10. Every version since was tuned on this corpus, so the climb from ${pct(
-              BOARD_VERSIONS[0].goodAboveDirtyPct
-            )} to ${pct(BOARD_VERSIONS[BOARD_VERSIONS.length - 1].goodAboveDirtyPct)} shows fit, not accuracy: on files none of them had seen, every version from ${FIRST_V} to ${LAST_TESTED} put the good file higher in ${span(
-              HELDOUT9.goodAboveDirtyRange
-            )} of pairs (held-out sets, below).`}
-          >
-            <VersionRanks />
-          </ChartCard>
-        </div>
         <div className="space-y-6">
           <ChartCard
             id="chart-agreement"
@@ -1205,22 +1353,6 @@ const BenchmarksPage = () => {
             <More label={`Where the score disagreed (${MISSES.length})`}>
               <MissTable />
             </More>
-          </ChartCard>
-
-          <ChartCard
-            id="chart-size"
-            title="Readiness against size"
-            note="One dot per labelled dataset with a confirmed row count. Known good should sit near the top, known dirty lower."
-            shown={`${SIZED.length} datasets`}
-            legend={
-              <>
-                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Known good</Key>
-                <Key swatch={<span className="h-2.5 w-2.5 rounded-full border-[1.75px] border-ink-secondary" />}>Known dirty</Key>
-                {BAND_LEGEND}
-              </>
-            }
-          >
-            <SizeScatter />
           </ChartCard>
 
           <ChartCard
@@ -1299,7 +1431,67 @@ const BenchmarksPage = () => {
             </div>
           </ChartCard>
         </div>
-        <More label={`Past versions: ${FIRST_V} to ${HELD_V} on every test`} className="mt-6 rounded-2xl border border-border p-5 md:p-6">
+        <More label="More charts and the past versions' tests" className="mt-6 rounded-2xl border border-border p-5 md:p-6">
+          <div className="space-y-6 pt-2">
+        <ChartCard
+          id="chart-dots"
+          title="Every dataset under every version"
+          note={`The board's ${LABELLED.length} labelled datasets, scored by each version from ${FIRST_V} to ${LAST_V}. Above each column, how often it put known-good above known-dirty.`}
+          legend={
+            <>
+              <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Known good, left</Key>
+              <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.serious.bg}`} />}>Known dirty, right</Key>
+              <Key swatch={<span className="h-0 w-4 border-t border-dashed border-ink-muted" />}>70 and 90</Key>
+            </>
+          }
+          footer={`Each file was labelled known good or known dirty before scoring. Within its half of a column a dot's sideways place only separates files with the same score. A file a version could not read has no dot in that column. ${FIRST_V} scored almost every file low; from 0.7 on, most known-good files sit at 90 or above.`}
+        >
+          <ScrollX end>
+            <VersionDots versions={BOARD_VERSIONS} rows={LABELLED} />
+          </ScrollX>
+        </ChartCard>
+          <ChartCard
+            id="chart-versions"
+            title="Rank by version"
+            note={`The ${MOVERS.length} datasets whose rank moved most from ${FIRST_V} to ${LAST_V}. Point at a rank for its score.`}
+            shown={`${MOVERS.length} of ${LABELLED.length} labelled datasets`}
+            legend={
+              <>
+                <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.ready.bg}`} />}>Known good</Key>
+                <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.serious.bg}`} />}>Known dirty</Key>
+              </>
+            }
+            footer={`The ${MOVERS.length / 2} known-good and ${MOVERS.length / 2} known-dirty datasets whose rank moved most from ${
+              BOARD_VERSIONS[0].version
+            } to ${BOARD_VERSIONS[BOARD_VERSIONS.length - 1].version}, ranked among themselves; tied datasets share a rank. The percentages cover all ${
+              BOARD_VERSIONS[0].good + BOARD_VERSIONS[0].dirty
+            } labelled files: the ${BOARD_VERSIONS[0].good} known-good datasets, and ${BOARD_VERSIONS[0].dirty} known-dirty files made of the board's ${
+              DIRTY_ALL.length
+            } known-dirty datasets (${DIRTY_ALL.length - DIRTY.length} shown without a score) and the copy with errors from each of the ${
+              BOARD_MARKS.pairs
+            } research pairs. ${FIRST_V} was the score live before 0.10. Every version since was tuned on this corpus, so the climb from ${pct(
+              BOARD_VERSIONS[0].goodAboveDirtyPct
+            )} to ${pct(BOARD_VERSIONS[BOARD_VERSIONS.length - 1].goodAboveDirtyPct)} shows fit, not accuracy: on files none of them had seen, every version from ${FIRST_V} to ${LAST_TESTED} put the good file higher in ${span(
+              HELDOUT9.goodAboveDirtyRange
+            )} of pairs (held-out sets, below).`}
+          >
+            <VersionRanks />
+          </ChartCard>
+          <ChartCard
+            id="chart-size"
+            title="Readiness against size"
+            note="One dot per labelled dataset with a confirmed row count. Known good should sit near the top, known dirty lower."
+            shown={`${SIZED.length} datasets`}
+            legend={
+              <>
+                <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Known good</Key>
+                <Key swatch={<span className="h-2.5 w-2.5 rounded-full border-[1.75px] border-ink-secondary" />}>Known dirty</Key>
+                {BAND_LEGEND}
+              </>
+            }
+          >
+            <SizeScatter />
+          </ChartCard>
           <div id="past-versions" className="space-y-6 pt-2">
             <p>
               Held-out sets were picked after the versions they test were frozen and labelled before download. Set 9 tests{' '}
@@ -1396,6 +1588,7 @@ const BenchmarksPage = () => {
             </ChartCard>
           </div>
           </div>
+          </div>
         </More>
         <p className="mt-4 text-body-sm text-ink-muted">
           <a className="underline underline-offset-2 hover:text-ink" href={RELEASE_PAGE} {...NEW_TAB}>
@@ -1403,53 +1596,6 @@ const BenchmarksPage = () => {
           </a>{' '}
           has every figure and how it was measured.
         </p>
-      </Section>
-
-      <Section spacing="none" className="py-12 md:py-16" aria-labelledby="two-readings">
-        <SectionHeader id="two-readings" title="Wrong labels lower label signal. Repeated rows lower readiness." />
-        <Card as="figure" aria-labelledby="two-readings" className="p-5 md:p-6">
-          <div className="grid gap-10 md:grid-cols-2 [&>*]:min-w-0">
-            <div>
-              <h3 className="text-body font-semibold text-ink">
-                {BRIDGE.wrongLabels.table}, {BRIDGE.wrongLabels.rows} rows
-              </h3>
-              <p className="mt-1 text-body-sm text-ink-muted">
-                With {BRIDGE.wrongLabels.steps.slice(0, -1).map((t) => t.label).join(', ')} and {BRIDGE.wrongLabels.steps.at(-1).label} of the answers replaced.
-              </p>
-              <div className="mt-4 space-y-5">
-                {['readiness', 'signal'].map((reading) => (
-                  <ReadingPanel
-                    key={reading}
-                    steps={BRIDGE.wrongLabels.steps}
-                    reading={reading}
-                    ariaLabel={`${BRIDGE.wrongLabels.table} table, ${reading === 'readiness' ? 'readiness' : 'label signal'}: ${BRIDGE.wrongLabels.steps.map((t) => `${t.label} replaced, ${reading === 'readiness' ? t.readiness : t.signal}`).join('; ')}`}
-                  />
-                ))}
-              </div>
-            </div>
-            <div>
-              <h3 className="text-body font-semibold text-ink">
-                {BRIDGE.repeatedRows.table}, {BRIDGE.repeatedRows.notes} notes
-              </h3>
-              <p className="mt-1 text-body-sm text-ink-muted">
-                Kept as one row per note and as {fmt(BRIDGE.repeatedRows.rows)} rows.
-              </p>
-              <div className="mt-4 space-y-5">
-                {['readiness', 'signal'].map((reading) => (
-                  <ReadingPanel
-                    key={reading}
-                    steps={BRIDGE.repeatedRows.steps}
-                    reading={reading}
-                    ariaLabel={`${BRIDGE.repeatedRows.table} table, ${reading === 'readiness' ? 'readiness' : 'label signal'}: ${BRIDGE.repeatedRows.steps.map((t) => `${t.label}, ${reading === 'readiness' ? t.readiness : t.signal}`).join('; ')}`}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-          <More>
-            <p>{`Two of the tables built from the 2,090 notes of a public medical-calculator dataset: the note's values as columns, the answer as the label. Wrong labels: ${BRIDGE.wrongLabels.steps[1].label} and ${BRIDGE.wrongLabels.steps[2].label} of the answers replaced by another answer of the same calculator, three copies each; the label signal shown is their mean, over a range of ${BRIDGE.wrongLabels.steps[1].range.join(' to ')} and ${BRIDGE.wrongLabels.steps[2].range.join(' to ')} across the copies. Readiness stays at 98 on every copy because it charges label conflicts in proportion to how finely a table's columns tell rows apart, and the ${BRIDGE.wrongLabels.table} inputs are coarse, so it cannot tell damage from natural label noise there. Repeated rows: one row per note scores ${BRIDGE.repeatedRows.steps[0].readiness}; keeping every row (${fmt(BRIDGE.repeatedRows.rows)} rows for ${BRIDGE.repeatedRows.notes} notes) scores ${BRIDGE.repeatedRows.steps[1].readiness}, and label signal reads the same. Both appraised by ${LAST_V}.0 with the label column declared; development readings, not a held-out test.`}</p>
-          </More>
-        </Card>
       </Section>
 
       <LayerBand layer={LAYERS[1]} />
@@ -1477,7 +1623,7 @@ const BenchmarksPage = () => {
             </div>
           </ChartCard>
         </div>
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="space-y-6">
           <ChartCard
             id="signal-rank"
             title="Label signal orders the 9B model's training sets as the model does; readiness does not"
@@ -1496,14 +1642,14 @@ const BenchmarksPage = () => {
           <ChartCard
             id="signal-harm"
             title="Within one kind of damage, readiness orders pairs more often than label signal"
-            note="Two copies of one table, each with one kind of damage. Share of pairs each reading orders as a tree model trained on each copy does; 50% is chance."
+            note="Two copies of one table, each with one kind of damage. Share of pairs each reading orders as a tree model trained on each copy does; 50% is chance. A pair is graded only when the two copies have different accuracy and the reading orders them; tied pairs are left out, so each reading is graded on its own pairs."
             legend={
               <>
                 <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Readiness</Key>
                 <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal</Key>
               </>
             }
-            footer={`Label signal is how well the other columns predict the label, as an AUC: strong at ${(SIGNAL_BANDS.strong / 1e6).toFixed(2)} or more, moderate at ${(SIGNAL_BANDS.moderate / 1e6).toFixed(2)}. The tree model, risk arm, from the ${LAST_V} release record, which has the linear model and every reading. Duplicated rows give label signal nothing to order.`}
+            footer={`Label signal is how well the other columns predict the label, as an AUC: strong at ${(SIGNAL_BANDS.strong / 1e6).toFixed(3)} or more, moderate at ${(SIGNAL_BANDS.moderate / 1e6).toFixed(3)}. The tree model, risk arm, from the ${LAST_V} release record, which has the linear model and every reading. Duplicated rows give label signal nothing to order.`}
           >
             <AgreementDots rows={DAMAGE_AGREEMENT} />
           </ChartCard>
@@ -1543,82 +1689,6 @@ const BenchmarksPage = () => {
         </div>
       </Section>
 
-      <Section spacing="none" id="training-data" className="pb-12 md:pb-16" aria-labelledby="training-data-title">
-        <SectionHeader
-          id="training-data-title"
-          title="Label signal picks the cleaner half of a training set"
-          lede="Take ten blocks of training rows, half of them with wrong labels. Keep the five a reading ranks highest, train a model on them, and compare it with a model trained on five random blocks."
-        />
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div className="lg:col-span-2">
-            <ChartCard
-              id="selection-gain"
-              title="The five blocks label signal picks beat five random blocks; readiness’s picks gain little"
-              note={`Label signal picked no wrong-label block in ${SELECTION.fb.pools} of ${SELECTION.fb.pools} pools. Gain over a random pick, in macro AUC on clean test rows. Half the data, picked by label signal, also beat all ten blocks at 30%.`}
-              legend={
-                <>
-                  <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Label signal, interval above 0</Key>
-                  <Key swatch={<span className="h-2.5 w-2.5 rounded-full bg-ink-secondary" />}>Readiness, interval above 0</Key>
-                  <Key swatch={<span className="h-2.5 w-2.5 rounded-full border-2 border-ink-secondary" />}>Interval includes 0</Key>
-                  <Key swatch={<span className="h-3 w-0.5 bg-ink-muted" />}>95% interval</Key>
-                </>
-              }
-              footer={
-                <>
-                  <p>
-                    Phase F-b: four tables (1486_nomao, adult_census, bank_marketing, hotel_reservations), five block seeds each, a pool of ten blocks of 700 rows per seed, half with{' '}
-                    30% of labels flipped, and again at 15%; a gradient-boosted tree and a logistic regression, scored on 3,000 clean test rows. Intervals are from a bootstrap over the four tasks.
-                    Readiness is the Score, which does not read the label. At 15%, readiness is above random by a small margin ({GAIN(SELECTION.fb.groups[2].readiness[0])} and {GAIN(SELECTION.fb.groups[3].readiness[0])}); against all ten
-                    blocks, label signal’s five are above under both models at 30% (shown) and, at 15%, above under the tree model (+0.005) and level under the linear model. On eleven more tables at 30%, read under the tree model only, label signal gained +0.047 [+0.035, +0.060].
-                  </p>
-                  <p className="mt-3">
-                    The pools are built with a fixed share of damaged blocks, so these are tables where the wrong labels are known; the result says label signal sees that damage, not how often real tables carry it.
-                  </p>
-                </>
-              }
-            >
-              <GainRows
-                groups={[...GAIN_ROWS, ...VS_ALL_ROWS]}
-                domain={[-0.02, 0.07]}
-                ticks={[-0.02, 0, 0.02, 0.04, 0.06]}
-                digits={3}
-                tickLabel={(t) => (t === 0 ? '0' : GAIN(t).replace(/0$/, ''))}
-              />
-            </ChartCard>
-          </div>
-
-          <ChartCard
-            id="selection-llm"
-            title="A fine-tuned 2B model scores 6.1 points higher on the blocks label signal picks"
-            note={`Qwen3.5-2B, ${SELECTION.llm.pooled.signal}% against ${SELECTION.llm.pooled.random}% on 600 questions from two tables. Part of the gain is that clean data kept this small model from collapsing to the majority class: ${SELECTION.llm.collapsed.random} of ${SELECTION.llm.collapsed.of} runs on a random pick answered one class for at least 90% of the questions, against ${SELECTION.llm.collapsed.signal} of ${SELECTION.llm.collapsed.of} on label signal’s pick. With each training item repeated three times (F-LLM-2, three new block seeds) the gap is ${GAIN1(SELECTION.llm2.gap[0])} points, interval ${GAIN1(SELECTION.llm2.gap[1])} to ${GAIN1(SELECTION.llm2.gap[2])}, and ${SELECTION.llm2.collapsed} of ${SELECTION.llm2.of} runs collapse; label signal’s pick is level with all ten blocks (${GAIN1(SELECTION.llm2.vsAll[0])}, interval ${GAIN1(SELECTION.llm2.vsAll[1])} to ${GAIN1(SELECTION.llm2.vsAll[2])}) on half the rows and half the steps.`}
-            legend={
-              <>
-                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Gain, points of accuracy</Key>
-                <Key swatch={<span className="h-3 w-0.5 bg-ink-muted" />}>95% interval</Key>
-              </>
-            }
-            footer={`F-LLM: hotel_reservations and house16, three block seeds each, two training seeds, 750 rows for two epochs. The gap is label signal’s pick minus a random pick; the interval is from resampling the 600 questions, and the detectable gap is 2.7 points. The interval is pooled; each table’s gap is a point. Accuracy by table: hotel_reservations ${SELECTION.llm.tables[0].signal}% against ${SELECTION.llm.tables[0].random}% (majority rate ${SELECTION.llm.tables[0].majority}%), house16 ${SELECTION.llm.tables[1].signal}% against ${SELECTION.llm.tables[1].random}% (${SELECTION.llm.tables[1].majority}%). A random five of ten blocks holds 12% to 17% wrong labels, so the comparison is clean data against about 15% damage. One small model, one recipe, two tables.`}
-          >
-            <GainRows groups={LLM_ROWS} domain={[0, 10]} ticks={[0, 5, 10]} digits={1} valuesWidth="8.5rem" tickLabel={(t) => String(t)} axisTitle="points of accuracy" />
-          </ChartCard>
-
-          <ChartCard
-            id="selection-cleanml"
-            title="On CleanML damage no pick beat random, because clean blocks barely helped these models"
-            note={`Phase F: 12 tasks, two models each. Training on the five clean blocks instead of five random blocks raised the macro AUC by enough to count on ${SELECTION.phaseF.headroomPairs} of ${SELECTION.phaseF.pairs} task and model pairs, so there was nothing for a pick to find.`}
-            legend={
-              <>
-                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.ready.bg}`} />}>Interval above 0 on four or more of five seeds</Key>
-                <Key swatch={<span className={`h-2.5 w-2.5 rounded-full border-[1.75px] ${BAND_COLOR.ready.border}`} />}>Fewer</Key>
-              </>
-            }
-            footer={`Each dot is one task: the mean gain of the five clean blocks over five random blocks, over five block seeds. ${PHASE_F_TOP[0].task} under the ${PHASE_F_TOP[0].model} model (${GAIN(PHASE_F_TOP[0].value)}, ${PHASE_F_TOP[0].seeds} of 5 seeds) is the one pair that counts; the next largest is ${PHASE_F_TOP[1].task} under the ${PHASE_F_TOP[1].model} model (${GAIN(PHASE_F_TOP[1].value)}, ${PHASE_F_TOP[1].seeds} of 5), below the bar. No pick by label signal, readiness or both beat a random pick on any of the 12 tasks. Where it could see the damage, label signal picked nearly all clean blocks on two of the three wrong-label tasks (0.0 and 0.4 wrong-label blocks of five, against 2.5 for a random pick). Using all ten blocks beat every five-block pick.`}
-          >
-            <HeadroomStrip tasks={SELECTION.phaseF.tasks} />
-          </ChartCard>
-        </div>
-      </Section>
-
       <Section spacing="none" id="lookup" className="pb-16 md:pb-24" aria-labelledby="lookup-title">
         <SectionHeader
           id="lookup-title"
@@ -1628,12 +1698,37 @@ const BenchmarksPage = () => {
         <Lookup />
       </Section>
 
-      <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="next">
+      <Section spacing="none" id="method" className="border-t border-border py-16 md:py-24" aria-labelledby="method-title">
         <SectionHeader
-          id="next"
-          title="What comes next"
-          lede="Benchmark the market: how industries and sources compare on clean, ready data. It needs a fair sample first, the same rule for every industry and source, set before any scoring, so no ranking reflects how we picked the files."
+          id="method-title"
+          title="How the score works"
+          lede={`Readiness is 100 times the product of ${CHECKS.length} checks, rounded down. ${METHOD.version}, live since ${METHOD.since}.`}
         />
+        <ol className="grid gap-x-12 md:grid-cols-2">
+          {CHECKS.map((c) => (
+            <li key={c.name} className="border-t border-border py-4">
+              <h3 className="text-heading-lg text-ink">{c.name}</h3>
+              <More label="What it counts" className="mt-2">
+                <p>{c.counts}</p>
+                <p className="mt-2 text-ink-muted">{c.zero ? `Zero at ${c.zero}` : c.limit}</p>
+              </More>
+            </li>
+          ))}
+        </ol>
+        <div id="method-label-signal" className="mt-12 grid gap-x-12 gap-y-6 border-t border-border pt-8 md:mt-16 md:grid-cols-2">
+          <div>
+            <h3 className="text-heading-lg text-ink">Label signal</h3>
+            <p className="mt-2 max-w-md text-body text-ink-secondary">Label signal measures what a model can learn from the label. It does not change readiness.</p>
+          </div>
+          <dl className="divide-y divide-border-light border-y border-border-light">
+            {LABEL_SIGNAL_RULES.map(([term, text]) => (
+              <div key={term} className="grid gap-x-4 gap-y-1 py-3 sm:grid-cols-[8rem_1fr]">
+                <dt className="text-body-sm text-ink-muted">{term}</dt>
+                <dd className="text-body-sm text-ink">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </Section>
 
       <Section spacing="none" id="how-we-test" className="pb-16 md:pb-24" aria-labelledby="how-we-test-title">
@@ -1678,37 +1773,12 @@ const BenchmarksPage = () => {
         </More>
       </Section>
 
-      <Section spacing="none" id="method" className="border-t border-border py-16 md:py-24" aria-labelledby="method-title">
+      <Section spacing="none" className="pb-16 md:pb-24" aria-labelledby="next">
         <SectionHeader
-          id="method-title"
-          title="How the score works"
-          lede={`Readiness is 100 times the product of ${CHECKS.length} checks, rounded down. ${METHOD.version}, live since ${METHOD.since}.`}
+          id="next"
+          title="What comes next"
+          lede="Benchmark the market: how industries and sources compare on clean, ready data. It needs a fair sample first, the same rule for every industry and source, set before any scoring, so no ranking reflects how we picked the files."
         />
-        <ol className="grid gap-x-12 md:grid-cols-2">
-          {CHECKS.map((c) => (
-            <li key={c.name} className="border-t border-border py-4">
-              <h3 className="text-heading-lg text-ink">{c.name}</h3>
-              <More label="What it counts" className="mt-2">
-                <p>{c.counts}</p>
-                <p className="mt-2 text-ink-muted">{c.zero ? `Zero at ${c.zero}` : c.limit}</p>
-              </More>
-            </li>
-          ))}
-        </ol>
-        <div id="method-label-signal" className="mt-12 grid gap-x-12 gap-y-6 border-t border-border pt-8 md:mt-16 md:grid-cols-2">
-          <div>
-            <h3 className="text-heading-lg text-ink">Label signal</h3>
-            <p className="mt-2 max-w-md text-body text-ink-secondary">Label signal measures what a model can learn from the label. It does not change readiness.</p>
-          </div>
-          <dl className="divide-y divide-border-light border-y border-border-light">
-            {LABEL_SIGNAL_RULES.map(([term, text]) => (
-              <div key={term} className="grid gap-x-4 gap-y-1 py-3 sm:grid-cols-[8rem_1fr]">
-                <dt className="text-body-sm text-ink-muted">{term}</dt>
-                <dd className="text-body-sm text-ink">{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
       </Section>
 
       <PageClose

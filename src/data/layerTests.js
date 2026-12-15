@@ -8,7 +8,9 @@
  * Layer 2 (signal, attested):
  * - DAMAGE_AGREEMENT: aseryx_research 0-14/damage-agreement.csv, the risk arm, 0.14.0 columns. For each kind of
  *   damage, the share of pairs of damaged copies of one table that a reading orders as the trained model's accuracy
- *   does; 50% is chance. Duplicated rows give label signal no pairs.
+ *   does; 50% is chance. scorePairs and signalPairs are the pairs each reading was graded on (pairs_0_14_0 of the same
+ *   file, tree model, risk arm): a pair with equal accuracy, or that the reading does not order, is left out. Duplicated
+ *   rows give label signal no pairs.
  * - TRAINING_SETS and RANK_AGREEMENT: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14-confirmation.md,
  *   B9: language models fine-tuned on the same 29 tables, clean and damaged, and the same sets appraised by 0.14.
  *   The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds (3407, 3408), the other
@@ -34,6 +36,12 @@
  *   five random blocks (O minus R, macro AUC) per task, with the number of five block seeds on which its interval is above 0.
  * - labelSpelling: 2026-12-15-0.15a-model-test.md (F1 model test, #421): Wells' PE, Qwen3.5-2B, 3 training seeds per arm.
  */
+
+/** The two research releases on Zenodo (aseryx_research tags research-2026-12-v1 and research-2026-12-v2). */
+export const RELEASES = [
+  { id: 'A', title: 'Held-out tests of the readiness score', doi: '10.5281/zenodo.25254526' },
+  { id: 'B', title: 'Training value of the readiness score and label signal', doi: '10.5281/zenodo.25257427' },
+];
 
 export const RELEASE_PAGE = 'https://github.com/Aseryx/aseryx_research/blob/main/0-14/release.md';
 
@@ -67,11 +75,11 @@ export const BRIDGE = {
 
 /** Share of pairs ordered as the tree model's accuracy, risk arm, 0.14.0. */
 export const DAMAGE_AGREEMENT = [
-  { damage: 'Wrong labels', score: 90.2, signal: 83.5 },
-  { damage: 'Conflicting labels', score: 86.6, signal: 81.5 },
-  { damage: 'Blank cells', score: 75.2, signal: 69.7 },
-  { damage: 'Invalid cells', score: 71.4, signal: 65.5 },
-  { damage: 'Duplicated rows', score: 52.9, signal: null },
+  { damage: 'Wrong labels', score: 90.2, signal: 83.5, scorePairs: 133, signalPairs: 1439 },
+  { damage: 'Conflicting labels', score: 86.6, signal: 81.5, scorePairs: 997, signalPairs: 1439 },
+  { damage: 'Blank cells', score: 75.2, signal: 69.7, scorePairs: 1160, signalPairs: 1434 },
+  { damage: 'Invalid cells', score: 71.4, signal: 65.5, scorePairs: 1160, signalPairs: 1393 },
+  { damage: 'Duplicated rows', score: 52.9, signal: null, scorePairs: 966, signalPairs: null },
 ];
 
 /**
@@ -163,9 +171,21 @@ export const SELECTION = {
     collapsed: { random: 5, signal: 2, of: 12 },
   },
   llm2: {
+    // Accuracy in %: label signal's pick, a random pick, all ten blocks; pooled over the two tables, 600 questions per arm.
+    pooled: { signal: 81.5, random: 78.1, all: 80.8 },
     // Label signal's pick minus a random pick, and minus all ten blocks, in points: [value, low, high].
     gap: [3.4, 1.7, 5.0],
     vsAll: [0.7, -0.6, 1.9],
+    // Per table: accuracy of label signal's pick, a random pick and all ten blocks, and the gap to a random pick in points.
+    tables: [
+      { name: 'hotel_reservations', signal: 80.6, random: 78.1, all: 80.3, gap: 2.4, vsAll: 0.2 },
+      { name: 'house16', signal: 82.4, random: 78.1, all: 81.3, gap: 4.3, vsAll: 1.1 },
+    ],
+    detectable: 2.3,
+    detectableVsAll: 1.8,
+    // Rows and steps per run: label signal's pick and a random pick, then all ten blocks.
+    half: { rows: 750, steps: 282 },
+    all: { rows: 1500, steps: 563 },
     collapsed: 0,
     of: 36,
   },
