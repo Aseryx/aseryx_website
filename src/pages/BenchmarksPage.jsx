@@ -259,7 +259,7 @@ const LABEL_SIGNAL_RULES = [
   ['Bands', `Strong at ${(SIGNAL_BANDS.strong / 1e6).toFixed(2)} or more, moderate at ${(SIGNAL_BANDS.moderate / 1e6).toFixed(2)} or more, weak below.`],
   ['Not measured', 'When no label is named or detected, the label has one value, or fewer than 20 rows are sampled.'],
   ['Separation flag', 'One column alone separates the labels almost perfectly. A copy of the label shows up this way, but so can a key.'],
-  ['Spelling', `A label written 3 or 3.0 trains a model the same: ${SELECTION.labelSpelling.canonical.toFixed(1)}% against ${SELECTION.labelSpelling.mixed.toFixed(1)}% on one table, a gap of ${pts(SELECTION.labelSpelling.gap[0])} points [${pts(SELECTION.labelSpelling.gap[1])}, ${pts(SELECTION.labelSpelling.gap[2])}] that the test cannot tell from none. Label signal in 0.14 counts the two spellings as two classes.`],
+  ['Spelling', `A label written 3 or 3.0 trains a model the same: ${SELECTION.labelSpelling.canonical.toFixed(1)}% against ${SELECTION.labelSpelling.mixed.toFixed(1)}% on one table, a gap of ${pts(SELECTION.labelSpelling.gap[0])} points [${pts(SELECTION.labelSpelling.gap[1])}, ${pts(SELECTION.labelSpelling.gap[2])}] that the test cannot tell from none.`],
   ['Trust', 'Measured inside a secure enclave and attested. The proof covers readiness, not label signal.'],
 ];
 
