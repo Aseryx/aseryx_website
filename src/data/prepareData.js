@@ -1,9 +1,11 @@
 /**
  * How owners prepare a dataset before they list it, for the guide on the
  * Score preview page. The table and text lines follow what the Aseryx
- * engine reads and scores (appraisal 0.14: CSV, JSON and JSONL, a header
- * row, 100 rows to show a score, 400 to drop the low-confidence mark) and
- * the app's upload limits (about 8 GB a file; JSON over 256 MB as JSONL).
+ * engine reads and scores (appraisal 0.14: CSV, JSON and JSONL files read as
+ * tables, a header row, 100 rows to show a score, 400 to drop the
+ * low-confidence mark) and the app's upload limits (about 8 GB a file; JSON
+ * over 256 MB as JSONL). Text kept as records in those files is a table to
+ * the score; document files are not read.
  * The lines for other data name the formats each field already ships in.
  */
 
@@ -63,10 +65,10 @@ export const KINDS = [
     id: 'text',
     title: 'Text',
     scored: true,
-    status: 'Readiness score for CSV or JSONL records',
+    status: 'Readiness score for text kept as records',
     formats: [
-      'JSONL, one record per line, in UTF-8: the common way to ship text for training. Records in CSV or JSONL can get a readiness score.',
-      'Plain text or Markdown files for long documents, listed in a manifest.',
+      'JSONL, one record per line, in UTF-8: the common way to ship text for training. Text kept as records in CSV, JSON or JSONL is scored as a table, one record per row.',
+      'Plain text or Markdown files for long documents, listed in a manifest. Document files are not scored.',
     ],
     structure: [
       'One record per document, conversation or example, with an ID, the text, and its source, language and date.',

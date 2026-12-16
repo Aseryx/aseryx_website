@@ -158,8 +158,8 @@ const AppraisalPage = () => {
               )}
               {result.state === 'unscored' && (
                 <p className="mt-2 text-body-sm text-ink-secondary">
-                  The readiness score covers tables: CSV, TSV, JSON and JSONL files. Your dataset is listed with a
-                  profile you approve: what it holds, how it was made, who owns it and its license terms.
+                  {result.note} Your dataset is listed with a profile you approve: what it holds, how it was made,
+                  who owns it and its license terms.
                 </p>
               )}
             </div>
@@ -214,8 +214,9 @@ const AppraisalPage = () => {
               )}
               {result.tabular && (
                 <p className="text-body-sm text-ink-muted">
-                  A preview from your answers. Your real score is worked out from the dataset itself, and it
-                  never sets a price.
+                  A preview from your answers. It estimates the readiness score only. Your real score is worked out
+                  from the dataset itself, and it never sets a price. A listed table with a label column also gets
+                  label signal on its certificate.
                 </p>
               )}
               <div className="flex flex-wrap gap-3">
