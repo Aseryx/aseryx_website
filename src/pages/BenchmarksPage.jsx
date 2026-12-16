@@ -12,6 +12,7 @@ import { BANDS, CHECKS, METHOD, bandOf, versionStage } from '../data/benchmarks.
 import BOARD_ROWS, { BOARD, BOARD_FIELDS, BOARD_MARKS, BOARD_PAIRS } from '../data/readinessBoard.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../data/boardVersions.js';
 import { BOARD_LABEL_SIGNAL } from '../data/boardLabelSignal.js';
+import { signalReading } from '../components/benchmarks/signalReading.js';
 import { ATTACK_CASES, HELDOUT7_PAIRS, HELDOUT8_PAIRS, HELDOUT8_REBUILT, HELDOUT8_REGISTERED, HELDOUT9, HELDOUT_LATER, PROOFS, STABILITY } from '../data/versionTests.js';
 import { BRIDGE, DAMAGE_AGREEMENT, LAYER1, RANK_AGREEMENT, RELEASES, RELEASE_PAGE, SELECTION, SEPARATION, SIGNAL_BANDS, TRAINING_SETS } from '../data/layerTests.js';
 import { BAND_COLOR, tone } from '../components/benchmarks/bandColor.js';
@@ -1002,21 +1003,19 @@ const INDUSTRY_OPTIONS = [
 ];
 const FIRST = 10;
 
-const SIGNAL_BAND_LABEL = { strong: 'Strong', moderate: 'Moderate', weak: 'Weak' };
 const SIGNAL_BAND_CROSSERS = BOARD_ROWS.filter((r) => (BOARD_LABEL_SIGNAL[r.key]?.[2] ?? 1) > 1).map((r) => r.name);
 const SIGNAL_MEASURED = BOARD_ROWS.filter((r) => BOARD_LABEL_SIGNAL[r.key]).length;
 const joinNames = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
 
 /** A dataset's label signal at the registered sample key; a dataset with no declared label has none to show. */
 const LabelSignalCell = ({ rowKey }) => {
-  const signal = BOARD_LABEL_SIGNAL[rowKey];
+  const signal = signalReading(rowKey);
   if (!signal) return <span className="text-ink-muted">Not measured: no label declared</span>;
-  const [ppm, band, bands] = signal;
   return (
     <span className="block whitespace-nowrap">
-      <span className="font-medium text-ink">{SIGNAL_BAND_LABEL[band]}</span>
-      <span className="ml-2 tabular-nums text-ink-secondary">{(ppm / 1e6).toFixed(3)}</span>
-      {bands > 1 && <span className="block whitespace-normal text-ink-muted">Band changes with the sample key</span>}
+      <span className="font-medium text-ink">{signal.words}</span>
+      <span className="ml-2 tabular-nums text-ink-secondary">{signal.auc}</span>
+      {signal.bands > 1 && <span className="block whitespace-normal text-ink-muted">Band changes with the sample key</span>}
     </span>
   );
 };

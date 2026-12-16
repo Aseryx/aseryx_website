@@ -4,11 +4,27 @@ import ScoreDial from '../motion/certificate/ScoreDial.jsx';
 import { BAND_COLOR } from '../benchmarks/bandColor.js';
 import { bandOf } from '../../data/benchmarks.js';
 import BOARD_ROWS from '../../data/readinessBoard.js';
+import { signalReading } from '../benchmarks/signalReading.js';
 
 // A public table from the readiness board, so the certificate shows a real 0.14
 // result. The board keeps only the weakest check's figure, so that is the one shown.
 const TABLE = BOARD_ROWS.find((r) => r.key === 'diabetes_indicators');
 const BAND = bandOf(TABLE.score);
+
+// The same table's label signal, as the certificate shows it: a band in words and the AUC to
+// three decimals on a sample of up to 20,000 rows, measured in a secure enclave.
+const SAMPLE_CAP = 20000;
+const SIGNAL = signalReading(TABLE.key);
+const SIGNAL_SAMPLE = Math.min(TABLE.rows, SAMPLE_CAP).toLocaleString('en-US');
+
+// What a table with a label column also shows, in the certificate's own words.
+const SIGNAL_LINES = [
+  {
+    name: 'Label signal',
+    counts: `${SIGNAL.words}: how well the other columns predict the label (AUC ${SIGNAL.auc} on a ${SIGNAL_SAMPLE}-row sample)`,
+  },
+  { name: 'One column predicts the label', counts: 'Shown when a single column alone separates the labels. It names that column.' },
+];
 
 // What each check counts, in the score preview's words.
 const CHECKS = [
@@ -25,7 +41,7 @@ const CertificateMoment = () => (
     lift
     className="overflow-hidden"
     role="figure"
-    aria-label={`A quality certificate for ${TABLE.name}: ${TABLE.score}, ${BAND.label}`}
+    aria-label={`A quality certificate for ${TABLE.name}: readiness score ${TABLE.score}, ${BAND.label}; label signal ${SIGNAL.words.toLowerCase()}, AUC ${SIGNAL.auc}`}
   >
     <MomentHeader label="Quality certificate" detail={TABLE.source} />
     {/* The dial fills to the score the first time it's half on screen, then rests */}
@@ -41,6 +57,7 @@ const CertificateMoment = () => (
           {BAND.label}
         </p>
         <p className="mt-1 text-body-sm text-ink-muted">Lowest check: {TABLE.lowest}</p>
+        <p className="mt-1 text-body-sm text-ink-secondary">Label signal: {SIGNAL.words}</p>
       </div>
     </div>
     <ul className="border-t border-border-light">
@@ -51,6 +68,21 @@ const CertificateMoment = () => (
         >
           <span className="text-body text-ink">{check.name}</span>
           <span className="text-body-sm text-ink-muted sm:text-right">{check.counts}</span>
+        </li>
+      ))}
+    </ul>
+    <p className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-border-light px-5 pb-1 pt-4 text-body-sm font-medium text-ink">
+      <span>What it can teach a model</span>
+      <span className="font-normal text-ink-muted">Measured in a secure enclave</span>
+    </p>
+    <ul>
+      {SIGNAL_LINES.map((line) => (
+        <li
+          key={line.name}
+          className="flex flex-col gap-0.5 border-b border-border-light px-5 py-3 last:border-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+        >
+          <span className="text-body text-ink">{line.name}</span>
+          <span className="text-body-sm text-ink-muted sm:max-w-[20rem] sm:text-right">{line.counts}</span>
         </li>
       ))}
     </ul>

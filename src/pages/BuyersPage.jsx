@@ -25,7 +25,7 @@ const BEFORE_AND_AFTER = [
     items: [
       {
         title: 'The certificate',
-        body: 'What the dataset contains and how clean and well-structured it is, worked out from that exact data.',
+        body: 'What the dataset contains and how clean and well-structured it is, worked out from that exact data. For a table with a label column, how well its other columns predict that label, as a band and an AUC.',
       },
       { title: 'The facts', body: 'How big it is, how many duplicates it has and how complete it is.' },
       {
@@ -65,7 +65,7 @@ const BuyersPage = () => {
     <PageLayout>
       <PageHero
         title="Know what you’re getting before you pay"
-        lede="Read the quality certificate and run a threshold check: roughly what share of the data meets your conditions, and whether it passes. Then make an offer. Your payment is held until the owner approves."
+        lede="Read the quality certificate and run a threshold check, then make an offer. Your payment is held until the owner approves."
         actions={
           <>
             <CtaButton action="exploreDatasets" />
@@ -129,7 +129,7 @@ const BuyersPage = () => {
               id="certificate"
               layout="stack"
               title="What the quality certificate checks"
-              lede="Tables are scored from 0 to 100 on five checks, worked out from that exact data, and the certificate shows where a table lost points. The score never sets the price."
+              lede="The readiness score runs from 0 to 100 on five checks, worked out from that exact data, and the certificate shows where a table lost points. A table with a label column also shows label signal: how well its other columns predict the label. The readiness score never sets the price."
               action={<CtaButton action="seeBenchmarks" variant="standard" />}
               className="!mb-0"
             />
