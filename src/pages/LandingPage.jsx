@@ -355,7 +355,7 @@ const LandingPage = () => {
               className="!mb-0"
             />
           </div>
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <BenchmarkTeaser />
           </div>
         </div>

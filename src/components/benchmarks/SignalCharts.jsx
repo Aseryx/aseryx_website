@@ -71,7 +71,7 @@ export const DamageChart = ({ model, sets }) => {
         viewBox={`0 0 ${W} ${H}`}
         className="mt-1 block w-full"
         role="img"
-        aria-label={`${model} model: ${sets.map((s) => `${DAMAGE_NAME[s.damage]}${s.rate ? ` ${s.rate}%` : ''}, accuracy ${s.accuracy}%, label signal ${s.signal}`).join('; ')}`}
+        aria-label={`${model} model: ${sets.map((s) => `${DAMAGE_NAME[s.damage]}${s.rate ? ` ${s.rate}%` : ''}, accuracy ${s.accuracy}%, label signal ${(s.signal / 1e6).toFixed(3)}`).join('; ')}`}
       >
         <text x={P.l} y={top.t - 2} fontSize="11" className="fill-ink-muted">
           Mean accuracy, %
@@ -87,7 +87,7 @@ export const DamageChart = ({ model, sets }) => {
         <text x={P.l} y={bot.t - 8} fontSize="11" className="fill-ink-muted">
           Mean label signal (AUC)
         </text>
-        <Grid W={W} l={P.l} r={P.r} y={ys} ticks={[500000, 700000, 900000]} label={(t) => (t / 1e6).toFixed(1)} />
+        <Grid W={W} l={P.l} r={P.r} y={ys} ticks={[500000, 700000, 900000]} label={(t) => (t / 1e6).toFixed(3)} />
         <polyline points={line.map((s) => `${x(s.rate)},${ys(s.signal)}`).join(' ')} fill="none" strokeWidth="2" className={TEAL.stroke} />
         {sets.map((s) => (
           <Mark
@@ -117,7 +117,7 @@ export const RankDots = ({ rows }) => {
   const x = (v) => P.l + v * (W - P.l - P.r);
   return (
     <div ref={box} className="min-w-0">
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.model}: score ${r.score}, label signal ${r.signal}`).join('; ')}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.model}: readiness score ${r.score}, label signal ${r.signal}`).join('; ')}>
         {[0, 0.5, 1].map((t) => (
           <g key={t}>
             <line x1={x(t)} x2={x(t)} y1={P.t - 6} y2={H - 20} className="stroke-border" />
@@ -150,7 +150,12 @@ export const RankDots = ({ rows }) => {
   );
 };
 
-/** For each kind of damage, how often the score and label signal order damaged copies as the model does; 50% is chance. */
+const fmtPairs = (n) => (n == null ? 'no' : n.toLocaleString('en-US'));
+
+/**
+ * For each kind of damage, how often the score and label signal order damaged copies as the model does; 50% is chance.
+ * Below the dots, the number of pairs each reading was graded on.
+ */
 export const AgreementDots = ({ rows }) => {
   const [box, W] = useWidth(520);
   const P = { l: 120, r: 36, t: 8 };
@@ -160,7 +165,7 @@ export const AgreementDots = ({ rows }) => {
 
   return (
     <div ref={box} className="min-w-0">
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.damage}: score ${r.score}%, label signal ${r.signal ?? 'no pairs'}`).join('; ')}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.damage}: readiness score ${r.score}% of ${fmtPairs(r.scorePairs)} pairs, label signal ${r.signal == null ? 'no pairs' : `${r.signal}% of ${fmtPairs(r.signalPairs)} pairs`}`).join('; ')}>
         {[50, 75, 100].map((t) => (
           <g key={t}>
             <line x1={x(t)} x2={x(t)} y1={P.t} y2={H - 20} strokeDasharray={t === 50 ? '4 4' : undefined} className={t === 50 ? 'stroke-ink-muted' : 'stroke-border'} />
@@ -189,65 +194,102 @@ export const AgreementDots = ({ rows }) => {
                   </text>
                 </g>
               ) : (
-                <text x={x(r.score) + 10} y={cy + 4} fontSize="11" className="fill-ink-muted">
-                  {r.score.toFixed(1)}; label signal: no pairs
-                </text>
+                <>
+                  <text x={x(r.score) + 10} y={cy + 1} fontSize="11" className="fill-ink-secondary">
+                    {r.score.toFixed(1)}
+                  </text>
+                  <text x={x(r.score) + 10} y={cy + 14} fontSize="11" className="fill-ink-muted">
+                    label signal: no pairs
+                  </text>
+                </>
               )}
             </g>
           );
         })}
       </svg>
+      <table className="mt-4 w-full text-body-sm">
+        <caption className="pb-2 text-left font-medium text-ink">Pairs each reading was graded on</caption>
+        <thead>
+          <tr className="border-b border-border text-ink-muted">
+            <th scope="col" className="py-1.5 pr-4 text-left font-normal">
+              Kind of damage
+            </th>
+            <th scope="col" className="py-1.5 pr-4 text-right font-normal">
+              Readiness
+            </th>
+            <th scope="col" className="py-1.5 text-right font-normal">
+              Label signal
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.damage} className="border-b border-border-light">
+              <th scope="row" className="py-1.5 pr-4 text-left font-normal text-ink">
+                {r.damage}
+              </th>
+              <td className="py-1.5 pr-4 text-right tabular-nums text-ink-secondary">{fmtPairs(r.scorePairs)}</td>
+              <td className="py-1.5 text-right tabular-nums text-ink-secondary">{r.signalPairs == null ? 'None' : fmtPairs(r.signalPairs)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 };
 
-const Cells = ({ n, filled, className, size = 'h-3 w-3' }) => (
-  <ul className="mt-3 flex flex-wrap gap-[3px]" aria-hidden="true">
-    {Array.from({ length: n }, (_, i) => (
-      <li key={i} className={`${size} rounded-[2px] ${i < filled ? className : 'border border-border'}`} />
-    ))}
-  </ul>
-);
+const ROW = 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 sm:grid-cols-[12rem_minmax(0,1fr)_6.5rem]';
 
-const Cell = ({ count, of, text, cells }) => (
-  <div className="rounded-xl border border-border-light p-4">
-    <p className="text-body-sm text-ink-secondary">
-      <span className="text-heading-lg font-semibold tabular-nums text-ink">
-        {count} of {of}
-      </span>{' '}
-      {text}
-    </p>
-    {cells}
-  </div>
-);
-
-/** Where "one column predicts the label" was shown: on tables built for the test, with and without a planted copy of the label, and on real files. */
-export const SeparationMatrix = ({ planted, clean, realFiles, pairSides }) => (
-  <div className="grid gap-6 sm:grid-cols-2">
-    <div className="space-y-3">
-      <p className="text-body-sm font-medium text-ink">Tables built for the test</p>
-      <Cell count={planted.flagged} of={planted.of} text="with a planted copy of the label: caught" cells={<Cells n={planted.of} filled={planted.flagged} className={TEAL.bg} />} />
-      <Cell count={clean.flagged} of={clean.of} text="the same tables, clean: flagged" cells={<Cells n={clean.of} filled={clean.flagged} className={CORAL.bg} />} />
-    </div>
-    <div className="space-y-3">
-      <p className="text-body-sm font-medium text-ink">Real files</p>
-      <Cell
-        count={realFiles.flagged}
-        of={realFiles.of}
-        text="files in the census: flagged"
-        cells={
+/** One share on a track from 0 to 100%. A share of zero is a tick at the track's start with its own label. */
+const ShareRow = ({ label, flagged, of, bar }) => {
+  const share = (flagged / of) * 100;
+  return (
+    <li className={ROW}>
+      <span className="text-body-sm text-ink-secondary">{label}</span>
+      <span className="relative order-3 col-span-2 block h-3 rounded-full bg-border sm:order-none sm:col-span-1" aria-hidden="true">
+        {flagged === 0 ? (
           <>
-            {/* On narrow screens a single bar stands in for the grid of every file. */}
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-border sm:hidden" aria-hidden="true">
-              <div className="h-full bg-ink-secondary" style={{ width: `${(realFiles.flagged / realFiles.of) * 100}%` }} />
-            </div>
-            <div className="hidden sm:block">
-              <Cells n={realFiles.of} filled={realFiles.flagged} className="bg-ink-secondary" size="h-1.5 w-1.5" />
-            </div>
+            <span className="absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap bg-card pl-3 pr-2 text-body-sm text-ink-muted">0, never flagged</span>
+            <span className="absolute -inset-y-1 left-0 w-[3px] rounded-full bg-ink" />
           </>
-        }
-      />
-      <Cell count={pairSides.flagged} of={pairSides.of} text="CleanML table sides: flagged" cells={<Cells n={pairSides.of} filled={pairSides.flagged} className={CORAL.bg} />} />
+        ) : (
+          <span className={`absolute inset-y-0 left-0 rounded-full ${bar}`} style={{ width: `max(${share}%, 4px)` }} />
+        )}
+      </span>
+      <span className="text-body-sm tabular-nums text-ink sm:text-right">
+        <span className="font-semibold">
+          {flagged} of {of}
+        </span>
+        {flagged > 0 && <span className="ml-1.5 text-ink-muted">{share >= 10 ? Math.round(share) : share.toFixed(1)}%</span>}
+      </span>
+    </li>
+  );
+};
+
+/** Where "one column predicts the label" fired: caught on planted copies of the label, and not fired on clean tables and real files. */
+export const SeparationBars = ({ planted, clean, realFiles, pairSides }) => (
+  <div className="space-y-6">
+    <div>
+      <p className="text-body-sm font-medium text-ink">Caught when it should be</p>
+      <ul className="mt-3 space-y-3">
+        <ShareRow label="Planted copies of the label" flagged={planted.flagged} of={planted.of} bar={TEAL.bg} />
+      </ul>
+    </div>
+    <div>
+      <p className="text-body-sm font-medium text-ink">Fired when it shouldn&rsquo;t</p>
+      <ul className="mt-3 space-y-3">
+        <ShareRow label="The same tables, clean" flagged={clean.flagged} of={clean.of} bar={CORAL.bg} />
+        <ShareRow label="CleanML table sides" flagged={pairSides.flagged} of={pairSides.of} bar={CORAL.bg} />
+        <ShareRow label="Real files in the census" flagged={realFiles.flagged} of={realFiles.of} bar="bg-ink-secondary" />
+      </ul>
+    </div>
+    <div className={`${ROW} text-body-sm text-ink-muted`} aria-hidden="true">
+      <span className="hidden sm:block" />
+      <span className="col-span-2 flex justify-between sm:col-span-1">
+        <span>0%</span>
+        <span>50%</span>
+        <span>100%</span>
+      </span>
     </div>
   </div>
 );
