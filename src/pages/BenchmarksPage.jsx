@@ -1783,7 +1783,7 @@ const BenchmarksPage = () => {
       <PageClose
         id="close"
         title="See how ready your data is"
-        lede="Preview your score in minutes. It never sets a price."
+        lede="Preview your readiness score in minutes. It never sets a price."
         actions={
           <>
             <CtaButton action="previewScore" />
