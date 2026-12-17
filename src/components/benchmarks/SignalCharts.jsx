@@ -26,7 +26,7 @@ const Mark = ({ damage, cx, cy, className }) => {
 const DAMAGE_NAME = { clean: 'clean', wrong: 'wrong labels', blank: 'blank cells', dup: 'duplicated rows' };
 
 /**
- * One model's training sets: mean accuracy above and mean label signal below, on one axis of the share of rows
+ * One model's training sets: mean accuracy above and mean predictive signal below, on one axis of the share of rows
  * damaged. The wrong-label sets join in a line from the clean set; other damages stand alone in their own shape.
  */
 export const DamageChart = ({ model, sets }) => {
@@ -71,7 +71,7 @@ export const DamageChart = ({ model, sets }) => {
         viewBox={`0 0 ${W} ${H}`}
         className="mt-1 block w-full"
         role="img"
-        aria-label={`${model} model: ${sets.map((s) => `${DAMAGE_NAME[s.damage]}${s.rate ? ` ${s.rate}%` : ''}, accuracy ${s.accuracy}%, label signal ${(s.signal / 1e6).toFixed(3)}`).join('; ')}`}
+        aria-label={`${model} model: ${sets.map((s) => `${DAMAGE_NAME[s.damage]}${s.rate ? ` ${s.rate}%` : ''}, accuracy ${s.accuracy}%, predictive signal ${(s.signal / 1e6).toFixed(3)}`).join('; ')}`}
       >
         <text x={P.l} y={top.t - 2} fontSize="11" className="fill-ink-muted">
           Mean accuracy, %
@@ -85,7 +85,7 @@ export const DamageChart = ({ model, sets }) => {
           </g>
         ))}
         <text x={P.l} y={bot.t - 8} fontSize="11" className="fill-ink-muted">
-          Mean label signal (AUC)
+          Mean predictive signal (AUC)
         </text>
         <Grid W={W} l={P.l} r={P.r} y={ys} ticks={[500000, 700000, 900000]} label={(t) => (t / 1e6).toFixed(3)} />
         <polyline points={line.map((s) => `${x(s.rate)},${ys(s.signal)}`).join(' ')} fill="none" strokeWidth="2" className={TEAL.stroke} />
@@ -108,7 +108,7 @@ export const DamageChart = ({ model, sets }) => {
   );
 };
 
-/** For each model, the rank agreement of the score and of label signal with the model's accuracy, on 0 to 1. */
+/** For each model, the rank agreement of readiness and of predictive signal with the model's accuracy, on 0 to 1. */
 export const RankDots = ({ rows }) => {
   const [box, W] = useWidth(520);
   const P = { l: 52, r: 24, t: 14 };
@@ -117,7 +117,7 @@ export const RankDots = ({ rows }) => {
   const x = (v) => P.l + v * (W - P.l - P.r);
   return (
     <div ref={box} className="min-w-0">
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.model}: readiness score ${r.score}, label signal ${r.signal}`).join('; ')}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.model}: readiness ${r.score}, predictive signal ${r.signal}`).join('; ')}>
         {[0, 0.5, 1].map((t) => (
           <g key={t}>
             <line x1={x(t)} x2={x(t)} y1={P.t - 6} y2={H - 20} className="stroke-border" />
@@ -153,7 +153,7 @@ export const RankDots = ({ rows }) => {
 const fmtPairs = (n) => (n == null ? 'no' : n.toLocaleString('en-US'));
 
 /**
- * For each kind of damage, how often the score and label signal order damaged copies as the model does; 50% is chance.
+ * For each kind of damage, how often readiness and predictive signal order damaged copies as the model does; 50% is chance.
  * Below the dots, the number of pairs each reading was graded on.
  */
 export const AgreementDots = ({ rows }) => {
@@ -165,7 +165,7 @@ export const AgreementDots = ({ rows }) => {
 
   return (
     <div ref={box} className="min-w-0">
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.damage}: readiness score ${r.score}% of ${fmtPairs(r.scorePairs)} pairs, label signal ${r.signal == null ? 'no pairs' : `${r.signal}% of ${fmtPairs(r.signalPairs)} pairs`}`).join('; ')}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={rows.map((r) => `${r.damage}: readiness ${r.score}% of ${fmtPairs(r.scorePairs)} pairs, predictive signal ${r.signal == null ? 'no pairs' : `${r.signal}% of ${fmtPairs(r.signalPairs)} pairs`}`).join('; ')}>
         {[50, 75, 100].map((t) => (
           <g key={t}>
             <line x1={x(t)} x2={x(t)} y1={P.t} y2={H - 20} strokeDasharray={t === 50 ? '4 4' : undefined} className={t === 50 ? 'stroke-ink-muted' : 'stroke-border'} />
@@ -199,7 +199,7 @@ export const AgreementDots = ({ rows }) => {
                     {r.score.toFixed(1)}
                   </text>
                   <text x={x(r.score) + 10} y={cy + 14} fontSize="11" className="fill-ink-muted">
-                    label signal: no pairs
+                    predictive signal: no pairs
                   </text>
                 </>
               )}
@@ -218,7 +218,7 @@ export const AgreementDots = ({ rows }) => {
               Readiness
             </th>
             <th scope="col" className="py-1.5 text-right font-normal">
-              Label signal
+              Predictive signal
             </th>
           </tr>
         </thead>

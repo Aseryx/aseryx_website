@@ -93,7 +93,7 @@ const AppraisalPage = () => {
     <PageLayout>
       <PageHero
         title="See how ready your dataset is"
-        lede="Answer a few questions for a preview of your readiness score: what is likely to score well, and what to fix first."
+        lede="Answer a few questions for a preview of your readiness: what is likely to score well, and what to fix first."
         actions={
           <Button href="#prepare" variant="standard">
             How to prepare your data
@@ -214,9 +214,9 @@ const AppraisalPage = () => {
               )}
               {result.tabular && (
                 <p className="text-body-sm text-ink-muted">
-                  A preview from your answers. It estimates the readiness score only. Your real score is worked out
+                  A preview from your answers. It estimates readiness only. Your real readiness is worked out
                   from the dataset itself, and it never sets a price. A listed table with a label column also gets
-                  label signal on its certificate.
+                  predictive signal on its certificate.
                 </p>
               )}
               <div className="flex flex-wrap gap-3">

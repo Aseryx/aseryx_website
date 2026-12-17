@@ -2,12 +2,12 @@
 // Run it again after the report changes; do not edit by hand.
 
 /**
- * Label signal of each board dataset that declares a label column, from the released engine (0.19.1,
+ * Predictive signal of each board dataset that declares a label column, from the released engine (0.19.1,
  * rules 0.14.0) at sample key 20261205: [AUC in parts per million, band, number of bands the dataset
  * falls in over ten sample keys, range of the AUC over those keys in points of AUC].
- * A dataset not listed declares no label, so its label signal is not measured.
+ * A dataset not listed declares no label, so its predictive signal is not measured.
  */
-export const BOARD_LABEL_SIGNAL = {
+export const BOARD_PREDICTIVE_SIGNAL = {
   acute_inflammation: [500000, 'weak', 1, 0],
   adult_census: [913974, 'moderate', 1, 0.61],
   australian_credit: [925651, 'moderate', 1, 0.77],

@@ -26,7 +26,7 @@ export const PAGE_META = {
   '/': {
     title: 'Aseryx | License your data to AI companies',
     description:
-      "License your data to AI companies. Every dataset gets a quality certificate with a readiness score and, for a table with a label column, label signal.",
+      "License your data to AI companies. Every dataset gets a quality certificate with readiness and, for a table with a label column, predictive signal.",
   },
   '/datasets': {
     title: titled('AI training datasets with a profile you can check'),
@@ -41,11 +41,11 @@ export const PAGE_META = {
   '/buyers': {
     title: titled('License AI training data you can check first'),
     description:
-      "Know what you’re getting before you pay. Read the certificate’s readiness score and label signal, run a threshold check, then make an offer. Payment is held until the owner approves.",
+      "Know what you’re getting before you pay. Read the certificate’s readiness and predictive signal, run a threshold check, then make an offer. Payment is held until the owner approves.",
   },
   '/appraisal': {
     title: titled('See how ready your dataset is'),
-    description: 'See how ready your dataset is, in minutes. A preview of your readiness score that never sets a price.',
+    description: 'See how ready your dataset is, in minutes. A preview of your readiness that never sets a price.',
   },
   '/blog': {
     title: titled('Notes on private data licensing'),

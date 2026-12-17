@@ -129,7 +129,7 @@ const BuyersPage = () => {
               id="certificate"
               layout="stack"
               title="What the quality certificate checks"
-              lede="The readiness score runs from 0 to 100 on five checks, worked out from that exact data, and the certificate shows where a table lost points. A table with a label column also shows label signal: how well its other columns predict the label. The readiness score never sets the price."
+              lede="Readiness runs from 0 to 100 on five checks, worked out from that exact data, and the certificate shows where a table lost points. A table with a label column also shows predictive signal: how well its other columns predict the label. Readiness never sets the price."
               action={<CtaButton action="seeBenchmarks" variant="standard" />}
               className="!mb-0"
             />

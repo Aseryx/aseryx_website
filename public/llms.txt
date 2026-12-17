@@ -16,7 +16,7 @@
 
 ## For AI companies
 
-- The quality certificate shows what a dataset contains and gives two readings, worked out from that exact data: a readiness score from 0 to 100 for how clean and well-structured it is and, for a table with a label column, label signal, how well its other columns predict the label (strong, moderate or weak).
+- The quality certificate shows what a dataset contains and gives two readings, worked out from that exact data: readiness from 0 to 100 for how clean and well-structured it is and, for a table with a label column, predictive signal, how well its other columns predict the label (strong, moderate or weak).
 - Teams can run a threshold check before they pay: roughly what share of the data meets their conditions, and whether it passes.
 - Payment is held until the owner approves. After access, teams have 7 days to check the data against the listing and their threshold check results.
 
@@ -30,9 +30,9 @@
 - [Home](https://aseryx.xyz/)
 - [Datasets](https://aseryx.xyz/datasets): profiles their owners approve, each saying whether it carries a quality certificate
 - [Owners](https://aseryx.xyz/datasets#owners): the people and companies who own the datasets, with every dataset each one lists, on the datasets page
-- [Benchmarks](https://aseryx.xyz/benchmarks): how we test the appraisal on both layers, the readiness score on public datasets labelled good or dirty before scoring and label signal against what models learn from damaged tables, with every version from 0.6 to 0.14 on the same files, and 0.6 to 0.13 on held-out files none of them had seen; the full held-out record, with the registrations, results and proofs, is at https://github.com/Aseryx/aseryx_research (archived on Zenodo, DOI 10.5281/zenodo.24117307)
+- [Benchmarks](https://aseryx.xyz/benchmarks): how we test the appraisal on both layers, readiness on public datasets labelled good or dirty before scoring and predictive signal against what models learn from damaged tables, with every version from 0.6 to 0.14 on the same files, and 0.6 to 0.13 on held-out files none of them had seen; the full held-out record, with the registrations, results and proofs, is at https://github.com/Aseryx/aseryx_research (archived on Zenodo, DOI 10.5281/zenodo.24117307)
 - [For AI companies](https://aseryx.xyz/buyers)
-- [Score preview](https://aseryx.xyz/appraisal): a preview of a dataset's readiness score that never sets a price; a listed table with a label column also gets label signal on its certificate
+- [Score preview](https://aseryx.xyz/appraisal): a preview of a dataset's readiness that never sets a price; a listed table with a label column also gets predictive signal on its certificate
 - [Blog](https://aseryx.xyz/blog)
 
 ## Dataset profiles approved by their owners

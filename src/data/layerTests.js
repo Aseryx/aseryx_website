@@ -10,7 +10,7 @@
  *   damage, the share of pairs of damaged copies of one table that a reading orders as the trained model's accuracy
  *   does; 50% is chance. scorePairs and signalPairs are the pairs each reading was graded on (pairs_0_14_0 of the same
  *   file, tree model, risk arm): a pair with equal accuracy, or that the reading does not order, is left out. Duplicated
- *   rows give label signal no pairs.
+ *   rows give predictive signal no pairs.
  * - TRAINING_SETS and RANK_AGREEMENT: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14-confirmation.md,
  *   B9: language models fine-tuned on the same 29 tables, clean and damaged, and the same sets appraised by 0.14.
  *   The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds (3407, 3408), the other
@@ -18,7 +18,7 @@
  * - SEPARATION: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14l-2-text-codes.md, the build 0.14 ships
  *   (the release equals it on every output, release-compare above).
  * - BRIDGE: tables built from the 2,090 notes of a public medical-calculator dataset, appraised by 0.14.0 (engine 0.19.1) with
- *   the label column declared. wrongLabels is the HEART score table, 184 rows: label signal and readiness from
+ *   the label column declared. wrongLabels is the HEART score table, 184 rows: predictive signal and readiness from
  *   aseryx_benchmarks benchmarks/reports/runs/2026-12-11-halo-medcalc-qwen.md, section 8 (clean 85.9; 15% and 30% of
  *   answers replaced, the mean of three copies each, the range of the three in brackets; readiness 98 on every copy,
  *   traced in 2026-12-11-heart-score-trace.md). repeatedRows is CHA2DS2-VASc, 493 notes: 2026-12-12-halo-medcalc-g-label-tables.md,
@@ -27,11 +27,11 @@
  * Choosing training data (SELECTION), from the merged reports in aseryx_benchmarks benchmarks/reports/runs/:
  * - fb: 2026-12-15-phase-fb-selection.md (Phase F-b, #423): the mean macro AUC difference against five random blocks
  *   with a 95% interval from a bootstrap over tasks, on the 4 primary Track T tables (5 block seeds each) at 30% wrong
- *   labels and the same 4 at 15%; label signal is arm L, readiness (the Score) arm S; vsAll is arm L minus all ten blocks.
- * - llm: 2026-12-15-f-llm.md (F-LLM, #422): Qwen3.5-2B fine-tuned on the five blocks label signal picks or five random
+ *   labels and the same 4 at 15%; predictive signal is arm L, readiness (the Score) arm S; vsAll is arm L minus all ten blocks.
+ * - llm: 2026-12-15-f-llm.md (F-LLM, #422): Qwen3.5-2B fine-tuned on the five blocks predictive signal picks or five random
  *   blocks, hotel_reservations and house16, 3 block seeds, 2 training seeds; accuracy in %, the gap in points.
  * - llm2: 2026-12-15-f-llm-2.md (F-LLM-2, #443): the same test with every training item repeated three times, block seeds 4 to 6, and
- *   all ten blocks as a third arm; gaps in points with 95% intervals; label signal's pick trains on 750 rows and 282 steps, all ten on 1,500 and 563.
+ *   all ten blocks as a third arm; gaps in points with 95% intervals; predictive signal's pick trains on 750 rows and 282 steps, all ten on 1,500 and 563.
  * - phaseF: 2026-12-14-phase-f-selection.md (Phase F, #415): CleanML, 12 tasks; the mean gain of the five clean blocks over
  *   five random blocks (O minus R, macro AUC) per task, with the number of five block seeds on which its interval is above 0.
  * - labelSpelling: 2026-12-15-0.15a-model-test.md (F1 model test, #421): Wells' PE, Qwen3.5-2B, 3 training seeds per arm.
@@ -51,7 +51,7 @@ export const LAYER1 = {
   cleanml: { pairs: 15, counted: 10, rankCorrelation: 0.831, before: 0.806 },
 };
 
-/** Readiness (0 to 100) and label signal (an AUC) on one table as one thing changes; each has its own scale. */
+/** Readiness (0 to 100) and predictive signal (an AUC) on one table as one thing changes; each has its own scale. */
 export const BRIDGE = {
   wrongLabels: {
     table: 'HEART score',
@@ -84,7 +84,7 @@ export const DAMAGE_AGREEMENT = [
 
 /**
  * B9, the 0.14 (stack) column: each training set's mean row accuracy for the model fine-tuned on it, and the same
- * set's mean score and mean label signal (ppm) over its 29 tables. `rate` is the share of damaged rows; `damage`
+ * set's mean score and mean predictive signal (ppm) over its 29 tables. `rate` is the share of damaged rows; `damage`
  * names the damage, `wrong` (TV3, wrong labels), `blank` (TV6) or `dup` (TV1).
  */
 export const TRAINING_SETS = [
@@ -155,14 +155,14 @@ export const SELECTION = {
       { label: '15% of labels wrong, tree model', signal: [0.0216, 0.0121, 0.0331], readiness: [0.0028, 0.0011, 0.0053] },
       { label: '15% of labels wrong, linear model', signal: [0.0057, 0.0035, 0.0078], readiness: [0.0017, 0.0014, 0.002] },
     ],
-    // Label signal's pick minus all ten blocks, at 30%.
+    // Predictive signal's pick minus all ten blocks, at 30%.
     vsAll: [
       { label: 'Against all ten blocks, tree model', signal: [0.0194, 0.0117, 0.0272] },
       { label: 'Against all ten blocks, linear model', signal: [0.0038, 0.0011, 0.0079] },
     ],
   },
   llm: {
-    // Accuracy in %: label signal's pick, a random pick, the table's majority-class rate; gap in points with its interval (pooled only).
+    // Accuracy in %: predictive signal's pick, a random pick, the table's majority-class rate; gap in points with its interval (pooled only).
     pooled: { signal: 76.8, random: 70.7, gap: [6.1, 4.2, 8.1] },
     tables: [
       { name: 'hotel_reservations', signal: 74.1, random: 67.7, majority: 67.0, gap: 6.4 },
@@ -171,19 +171,19 @@ export const SELECTION = {
     collapsed: { random: 5, signal: 2, of: 12 },
   },
   llm2: {
-    // Accuracy in %: label signal's pick, a random pick, all ten blocks; pooled over the two tables, 600 questions per arm.
+    // Accuracy in %: predictive signal's pick, a random pick, all ten blocks; pooled over the two tables, 600 questions per arm.
     pooled: { signal: 81.5, random: 78.1, all: 80.8 },
-    // Label signal's pick minus a random pick, and minus all ten blocks, in points: [value, low, high].
+    // Predictive signal's pick minus a random pick, and minus all ten blocks, in points: [value, low, high].
     gap: [3.4, 1.7, 5.0],
     vsAll: [0.7, -0.6, 1.9],
-    // Per table: accuracy of label signal's pick, a random pick and all ten blocks, and the gap to a random pick in points.
+    // Per table: accuracy of predictive signal's pick, a random pick and all ten blocks, and the gap to a random pick in points.
     tables: [
       { name: 'hotel_reservations', signal: 80.6, random: 78.1, all: 80.3, gap: 2.4, vsAll: 0.2 },
       { name: 'house16', signal: 82.4, random: 78.1, all: 81.3, gap: 4.3, vsAll: 1.1 },
     ],
     detectable: 2.3,
     detectableVsAll: 1.8,
-    // Rows and steps per run: label signal's pick and a random pick, then all ten blocks.
+    // Rows and steps per run: predictive signal's pick and a random pick, then all ten blocks.
     half: { rows: 750, steps: 282 },
     all: { rows: 1500, steps: 563 },
     collapsed: 0,

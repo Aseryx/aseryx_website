@@ -146,7 +146,7 @@ const TONE = { pass: 'Looks fine', watch: 'Worth a look', fix: 'Fix first' };
 // Why a kind of data gets no band. Text kept as records is a table to the score; document files are not read.
 const UNSCORED_NOTES = {
   text: 'Text kept as records in CSV, JSON or JSONL is scored as a table, one record per row, so answer for tables or text records. Document files, such as plain text or Markdown, are not scored.',
-  other: 'The readiness score covers tables in CSV, JSON and JSONL files.',
+  other: 'Readiness covers tables in CSV, JSON and JSONL files.',
 };
 
 export function previewReadiness(answers) {

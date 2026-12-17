@@ -32,7 +32,7 @@ const VersionDots = ({ versions, rows }) => {
         viewBox={`0 0 ${W} ${H}`}
         className="block w-full"
         role="img"
-        aria-label={`Readiness score of ${rows.length} labelled datasets under each version from ${versions[0].version} to ${versions[versions.length - 1].version}, known good against known dirty`}
+        aria-label={`Readiness of ${rows.length} labelled datasets under each version from ${versions[0].version} to ${versions[versions.length - 1].version}, known good against known dirty`}
         onPointerLeave={() => setOn(null)}
       >
         {[0, 50, 70, 90, 100].map((s) => (
