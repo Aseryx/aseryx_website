@@ -1,6 +1,6 @@
 /**
  * How owners prepare a dataset before they list it, for the guide on the
- * Score preview page. The table and text lines follow what the Aseryx
+ * Readiness preview page. The table and text lines follow what the Aseryx
  * engine reads and scores (appraisal 0.14: CSV, JSON and JSONL files read as
  * tables, a header row, 100 rows to show a score, 400 to drop the
  * low-confidence mark) and the app's upload limits (about 8 GB a file; JSON

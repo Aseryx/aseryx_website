@@ -5,7 +5,7 @@
 export const PAGES = {
   datasets: { to: '/datasets', label: 'Datasets' },
   benchmarks: { to: '/benchmarks', label: 'Benchmarks' },
-  scorePreview: { to: '/appraisal', label: 'Score preview' },
+  readinessPreview: { to: '/appraisal', label: 'Readiness preview' },
   blog: { to: '/blog', label: 'Blog' },
   contact: { to: '/contact', label: 'Contact' },
   buyers: { to: '/buyers', label: 'For AI companies' },
