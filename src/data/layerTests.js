@@ -83,6 +83,29 @@ export const DAMAGE_AGREEMENT = [
 ];
 
 /** B9: Spearman rank correlation of each reading with the model's mean accuracy over its five sets, on 0.14. */
+export const TRAINING_SETS = [
+  {
+    model: '1.7B',
+    sets: [
+      { damage: 'clean', rate: 0, accuracy: 53.19, score: 95.66, signal: 872748 },
+      { damage: 'wrong', rate: 5, accuracy: 51.21, score: 95.48, signal: 818903 },
+      { damage: 'wrong', rate: 30, accuracy: 45.54, score: 95.31, signal: 644640 },
+      { damage: 'wrong', rate: 60, accuracy: 36.0, score: 95.24, signal: 546838 },
+      { damage: 'wrong', rate: 80, accuracy: 27.69, score: 95.34, signal: 618153 },
+    ],
+  },
+  {
+    model: '9B',
+    sets: [
+      { damage: 'clean', rate: 0, accuracy: 59.48, score: 95.66, signal: 872748 },
+      { damage: 'wrong', rate: 15, accuracy: 52.58, score: 95.45, signal: 740750 },
+      { damage: 'wrong', rate: 30, accuracy: 47.29, score: 95.31, signal: 644640 },
+      { damage: 'blank', rate: 30, accuracy: 55.54, score: 69.55, signal: 823761 },
+      { damage: 'dup', rate: 30, accuracy: 56.29, score: 71.24, signal: 872748 },
+    ],
+  },
+];
+
 export const RANK_AGREEMENT = [
   { model: '1.7B', score: 0.7, signal: 0.9 },
   { model: '9B', score: 0.2, signal: 0.975 },

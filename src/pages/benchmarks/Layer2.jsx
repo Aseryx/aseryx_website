@@ -1,11 +1,17 @@
 import Section from '../../components/common/Section.jsx';
-import { BAND_COLOR } from '../../components/benchmarks/bandColor.js';
-import { RANK_AGREEMENT, DAMAGE_AGREEMENT, SEPARATION } from '../../data/layerTests.js';
+import { BAND_COLOR, SIGNAL_COLOR } from '../../components/benchmarks/bandColor.js';
+import WrongLabels from '../../components/benchmarks/WrongLabels.jsx';
+import { signalPoints } from '../../components/benchmarks/signalReading.js';
+import { RANK_AGREEMENT, DAMAGE_AGREEMENT, SEPARATION, TRAINING_SETS } from '../../data/layerTests.js';
 import { RankDots, AgreementDots, SeparationBars } from '../../components/benchmarks/SignalCharts.jsx';
 import { LayerBand, ChartCard, Key } from './parts.jsx';
 import { LAYERS, RANK_17B } from './layers.js';
 import { LAST_V } from './boardData.js';
 import { fmt } from './format.js';
+
+const NINE_B = TRAINING_SETS.find((t) => t.model === '9B').sets;
+const BLANK = NINE_B.find((s) => s.damage === 'blank');
+const DUPLICATED = NINE_B.find((s) => s.damage === 'dup');
 
 const Layer2 = () => (
 <>
@@ -13,6 +19,22 @@ const Layer2 = () => (
 
       <Section spacing="none" className="py-12 md:py-16" aria-labelledby={LAYERS[1].id}>
         <div className="space-y-6">
+          <div className="lg:col-span-2">
+            <ChartCard
+              id="signal-wrong-labels"
+              title="Wrong labels lower the model’s accuracy, and predictive signal falls with it"
+              note="Two language models fine-tuned on the same 29 tables. At 80% wrong labels the signal reads higher than at 60%."
+              footer={
+                <>
+                  <p>From the 0.14 confirmation run of 8 December 2026: mean row accuracy on each training set, and the same sets appraised. No intervals. The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds, the other sets on one.</p>
+                  <p className="mt-3">Other damage, 9B model: with 30% blank cells, accuracy {BLANK.accuracy.toFixed(1)}% and signal {signalPoints(BLANK.signal)}; with 30% duplicated rows, {DUPLICATED.accuracy.toFixed(1)}% and {signalPoints(DUPLICATED.signal)}.</p>
+                </>
+              }
+            >
+              <WrongLabels />
+            </ChartCard>
+          </div>
+
           <ChartCard
             id="signal-rank"
             title="Predictive signal orders the 9B model's training sets as the model does; readiness does not"

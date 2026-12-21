@@ -65,7 +65,7 @@ export const More = ({ label = 'Details', className = 'mt-5 border-t border-bord
 export const ChartCard = ({ id, title, note, shown, legend, footer, children }) => (
   <Card as="figure" aria-labelledby={id} className="p-5 md:p-6">
     <figcaption className="flex flex-wrap items-start justify-between gap-x-8 gap-y-2">
-      <span className="block max-w-2xl">
+      <span className="block max-w-4xl">
         <h3 id={id} className="text-heading-lg text-ink">
           {title}
         </h3>

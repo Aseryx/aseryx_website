@@ -73,21 +73,18 @@ export const LAYERS = [
   {
     id: 'signal',
     eyebrow: 'Layer 2',
-    title: 'Signal',
+    title: 'Predictive signal',
     summaryTitle: 'Predictive signal',
     jump: 'Jump to the predictive signal tests',
     lede: 'What can a model learn from the table? Tested against models trained on clean and damaged copies of real tables.',
     rows: [
       ['Gives', 'Predictive signal from 0 to 100, and whether one column predicts the label'],
       ['Reads', 'The label column you name, or the one detected'],
-      ['Trust', 'Measured inside an attested enclave; it never changes the score'],
+      ['Trust', 'Measured inside an attested enclave; it never changes readiness'],
     ],
     figures: [
-      {
-        value: `+${SELECTION.llm2.gap[0].toFixed(1)}`,
-        note: `points of accuracy on Qwen3.5-2B for the half of a training set predictive signal picks over a random half; level with all ten blocks on half the data`,
-      },
-      { value: String(RANK_9B.signal), note: 'how closely predictive signal ranks the 9B model\'s training sets as the model does (1 is the same order), over five training sets per model' },
+      { value: String(RANK_9B.signal), note: 'how closely predictive signal ranks the 9B model\'s training sets as the model does, over five training sets' },
+      { value: `+${SELECTION.llm2.gap[0].toFixed(1)}`, note: 'points of accuracy on Qwen3.5-2B for the half predictive signal picks over a random half, on two tables' },
       { value: `${SEPARATION.planted.flagged} of ${SEPARATION.planted.of}`, note: 'planted copies of the label caught' },
     ],
   },
