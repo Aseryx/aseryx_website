@@ -11,7 +11,7 @@
  *   does; 50% is chance. scorePairs and signalPairs are the pairs each reading was graded on (pairs_0_14_0 of the same
  *   file, tree model, risk arm): a pair with equal accuracy, or that the reading does not order, is left out. Duplicated
  *   rows give predictive signal no pairs.
- * - TRAINING_SETS and RANK_AGREEMENT: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14-confirmation.md,
+ * - RANK_AGREEMENT: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14-confirmation.md,
  *   B9: language models fine-tuned on the same 29 tables, clean and damaged, and the same sets appraised by 0.14.
  *   The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds (3407, 3408), the other
  *   sets on one (formula/tabular/prototypes/0.14-confirmation/b9-readings.json); five sets per model; no intervals.
@@ -51,7 +51,7 @@ export const LAYER1 = {
   cleanml: { pairs: 15, counted: 10, rankCorrelation: 0.831, before: 0.806 },
 };
 
-/** Readiness (0 to 100) and predictive signal (an AUC) on one table as one thing changes; each has its own scale. */
+/** Readiness and predictive signal (held as an AUC, shown as 0 to 100) on one table as one thing changes. */
 export const BRIDGE = {
   wrongLabels: {
     table: 'HEART score',
@@ -80,34 +80,6 @@ export const DAMAGE_AGREEMENT = [
   { damage: 'Blank cells', score: 75.2, signal: 69.7, scorePairs: 1160, signalPairs: 1434 },
   { damage: 'Invalid cells', score: 71.4, signal: 65.5, scorePairs: 1160, signalPairs: 1393 },
   { damage: 'Duplicated rows', score: 52.9, signal: null, scorePairs: 966, signalPairs: null },
-];
-
-/**
- * B9, the 0.14 (stack) column: each training set's mean row accuracy for the model fine-tuned on it, and the same
- * set's mean score and mean predictive signal (ppm) over its 29 tables. `rate` is the share of damaged rows; `damage`
- * names the damage, `wrong` (TV3, wrong labels), `blank` (TV6) or `dup` (TV1).
- */
-export const TRAINING_SETS = [
-  {
-    model: '1.7B',
-    sets: [
-      { damage: 'clean', rate: 0, accuracy: 53.19, score: 95.66, signal: 872748 },
-      { damage: 'wrong', rate: 5, accuracy: 51.21, score: 95.48, signal: 818903 },
-      { damage: 'wrong', rate: 30, accuracy: 45.54, score: 95.31, signal: 644640 },
-      { damage: 'wrong', rate: 60, accuracy: 36.0, score: 95.24, signal: 546838 },
-      { damage: 'wrong', rate: 80, accuracy: 27.69, score: 95.34, signal: 618153 },
-    ],
-  },
-  {
-    model: '9B',
-    sets: [
-      { damage: 'clean', rate: 0, accuracy: 59.48, score: 95.66, signal: 872748 },
-      { damage: 'wrong', rate: 15, accuracy: 52.58, score: 95.45, signal: 740750 },
-      { damage: 'wrong', rate: 30, accuracy: 47.29, score: 95.31, signal: 644640 },
-      { damage: 'blank', rate: 30, accuracy: 55.54, score: 69.55, signal: 823761 },
-      { damage: 'dup', rate: 30, accuracy: 56.29, score: 71.24, signal: 872748 },
-    ],
-  },
 ];
 
 /** B9: Spearman rank correlation of each reading with the model's mean accuracy over its five sets, on 0.14. */
@@ -142,8 +114,6 @@ export const SEPARATION = {
   ],
   traceKinds: { key: 6, faultyLabel: 2, feature: 7 },
 };
-
-export const SIGNAL_BANDS = { strong: 960000, moderate: 860000 };
 
 export const SELECTION = {
   fb: {

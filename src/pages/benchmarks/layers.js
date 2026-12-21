@@ -1,11 +1,7 @@
-import { TRAINING_SETS, RANK_AGREEMENT, SELECTION, LAYER1, SEPARATION, SIGNAL_BANDS } from '../../data/layerTests.js';
+import { RANK_AGREEMENT, SELECTION, LAYER1, SEPARATION } from '../../data/layerTests.js';
 import { CHECKS, METHOD } from '../../data/benchmarks.js';
 import { LAST_V } from './boardData.js';
 import { capital, list, pct } from './format.js';
-
-const WRONG_30 = TRAINING_SETS[0].sets.find((t) => t.damage === 'wrong' && t.rate === 30);
-
-const CLEAN_17 = TRAINING_SETS[0].sets.find((t) => t.damage === 'clean');
 
 const RANK_9B = RANK_AGREEMENT.find((r) => r.model === '9B');
 
@@ -82,7 +78,7 @@ export const LAYERS = [
     jump: 'Jump to the predictive signal tests',
     lede: 'What can a model learn from the table? Tested against models trained on clean and damaged copies of real tables.',
     rows: [
-      ['Gives', 'Predictive signal (strong, moderate or weak), and whether one column predicts the label'],
+      ['Gives', 'Predictive signal from 0 to 100, and whether one column predicts the label'],
       ['Reads', 'The label column you name, or the one detected'],
       ['Trust', 'Measured inside an attested enclave; it never changes the score'],
     ],
@@ -92,7 +88,6 @@ export const LAYERS = [
         note: `points of accuracy on Qwen3.5-2B for the half of a training set predictive signal picks over a random half; level with all ten blocks on half the data`,
       },
       { value: String(RANK_9B.signal), note: 'how closely predictive signal ranks the 9B model\'s training sets as the model does (1 is the same order), over five training sets per model' },
-      { value: (CLEAN_17.accuracy - WRONG_30.accuracy).toFixed(2), note: 'points of accuracy the 1.7B model lost at 30% wrong labels' },
       { value: `${SEPARATION.planted.flagged} of ${SEPARATION.planted.of}`, note: 'planted copies of the label caught' },
     ],
   },
@@ -100,8 +95,8 @@ export const LAYERS = [
 
 /** How predictive signal is read, for "How the score works". */
 export const LABEL_SIGNAL_RULES = [
-  ['Measures', 'How well the other columns predict the label, as a five-fold cross-validated AUC over a sample of the rows.'],
-  ['Bands', `Strong at ${(SIGNAL_BANDS.strong / 1e6).toFixed(3)} or more, moderate at ${(SIGNAL_BANDS.moderate / 1e6).toFixed(3)} or more, weak below.`],
+  ['Measures', 'How well the other columns predict the label, from five-fold cross-validation over a sample of the rows.'],
+  ['Scale', '0 to 100. 0 is no better than chance; 100 is the label told apart every time.'],
   ['Not measured', 'When no label is named or detected, the label has one value, or fewer than 20 rows are sampled.'],
   ['Separation flag', 'One column alone separates the labels almost perfectly. A copy of the label shows up this way, but so can a key.'],
   ['Spelling', `A label written 3 or 3.0 trains a model the same: ${SELECTION.labelSpelling.canonical.toFixed(1)}% against ${SELECTION.labelSpelling.mixed.toFixed(1)}% on one table, a gap of ${pts(SELECTION.labelSpelling.gap[0])} points [${pts(SELECTION.labelSpelling.gap[1])}, ${pts(SELECTION.labelSpelling.gap[2])}] that the test cannot tell from none.`],

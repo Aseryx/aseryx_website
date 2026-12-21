@@ -73,8 +73,5 @@ export const LAST_TESTED = TESTED_VERSIONS[TESTED_VERSIONS.length - 1].version;
 // Board rows with a recorded download source
 export const SOURCED = BOARD_ROWS.filter((r) => r.source).length;
 
-export const SIGNAL_BAND_CROSSERS = BOARD_ROWS.filter((r) => (BOARD_PREDICTIVE_SIGNAL[r.key]?.[2] ?? 1) > 1).map((r) => r.name);
-
 export const SIGNAL_MEASURED = BOARD_ROWS.filter((r) => BOARD_PREDICTIVE_SIGNAL[r.key]).length;
 
-export const joinNames = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);

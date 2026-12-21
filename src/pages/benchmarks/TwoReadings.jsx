@@ -3,6 +3,7 @@ import SectionHeader from '../../components/common/SectionHeader.jsx';
 import Card from '../../components/common/Card.jsx';
 import { BRIDGE } from '../../data/layerTests.js';
 import ReadingPanel from '../../components/benchmarks/ReadingPanel.jsx';
+import { signalPoints } from '../../components/benchmarks/signalReading.js';
 import { fmt } from './format.js';
 import { More } from './parts.jsx';
 import { LAST_V } from './boardData.js';
@@ -25,7 +26,7 @@ const TwoReadings = () => (
                     key={reading}
                     steps={BRIDGE.wrongLabels.steps}
                     reading={reading}
-                    ariaLabel={`${BRIDGE.wrongLabels.table} table, ${reading === 'readiness' ? 'readiness' : 'predictive signal'}: ${BRIDGE.wrongLabels.steps.map((t) => `${t.label} replaced, ${reading === 'readiness' ? t.readiness : t.signal}`).join('; ')}`}
+                    ariaLabel={`${BRIDGE.wrongLabels.table} table, ${reading === 'readiness' ? 'readiness' : 'predictive signal'}: ${BRIDGE.wrongLabels.steps.map((t) => `${t.label} replaced, ${reading === 'readiness' ? t.readiness : signalPoints(t.signal * 1e6)}`).join('; ')}`}
                   />
                 ))}
               </div>
@@ -43,7 +44,7 @@ const TwoReadings = () => (
                     key={reading}
                     steps={BRIDGE.repeatedRows.steps}
                     reading={reading}
-                    ariaLabel={`${BRIDGE.repeatedRows.table} table, ${reading === 'readiness' ? 'readiness' : 'predictive signal'}: ${BRIDGE.repeatedRows.steps.map((t) => `${t.label}, ${reading === 'readiness' ? t.readiness : t.signal}`).join('; ')}`}
+                    ariaLabel={`${BRIDGE.repeatedRows.table} table, ${reading === 'readiness' ? 'readiness' : 'predictive signal'}: ${BRIDGE.repeatedRows.steps.map((t) => `${t.label}, ${reading === 'readiness' ? t.readiness : signalPoints(t.signal * 1e6)}`).join('; ')}`}
                   />
                 ))}
               </div>

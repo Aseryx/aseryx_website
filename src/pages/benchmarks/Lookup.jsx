@@ -4,7 +4,7 @@ import BOARD_ROWS, { BOARD_FIELDS } from '../../data/readinessBoard.js';
 import { signalReading } from '../../components/benchmarks/signalReading.js';
 import { byDesc, fmt } from './format.js';
 import { ScrollX, STICKY_FIRST, Head, DatasetName, ScoreCell, TextButton } from './parts.jsx';
-import { FIELD_LABEL, STATE, SIGNAL_MEASURED, SIGNAL_BAND_CROSSERS, joinNames } from './boardData.js';
+import { FIELD_LABEL, STATE, SIGNAL_MEASURED } from './boardData.js';
 
 /**
  * The industry filter for the lookup: a button that opens every industry in
@@ -92,15 +92,9 @@ const FIRST = 10;
 
 /** A dataset's predictive signal at the registered sample key; a dataset with no declared label has none to show. */
 const LabelSignalCell = ({ rowKey }) => {
-  const signal = signalReading(rowKey);
-  if (!signal) return <span className="text-ink-muted">Not measured: no label declared</span>;
-  return (
-    <span className="block whitespace-nowrap">
-      <span className="font-medium text-ink">{signal.words}</span>
-      <span className="ml-2 tabular-nums text-ink-secondary">{signal.auc}</span>
-      {signal.bands > 1 && <span className="block whitespace-normal text-ink-muted">Band changes with the sample key</span>}
-    </span>
-  );
+  const points = signalReading(rowKey);
+  if (points == null) return <span className="text-ink-muted">Not measured: no label declared</span>;
+  return <span className="font-medium tabular-nums text-ink">{points}</span>;
 };
 
 /** Every dataset on the board, searchable by name or source and filtered by industry. */
@@ -179,8 +173,7 @@ export const Lookup = () => {
         </ScrollX>
       )}
       <p className="mt-4 max-w-prose text-body-sm text-ink-muted">
-        Predictive signal is the AUC of a model that predicts the declared label from the other columns, read from the released appraisal at one sample key. {SIGNAL_MEASURED} datasets declare a label.{' '}
-        {SIGNAL_BAND_CROSSERS.length > 0 && `${joinNames(SIGNAL_BAND_CROSSERS)} fall in a different band under other sample keys.`}
+        Predictive signal is how well a model predicts the declared label from the other columns, from 0 (chance) to 100, read from the released appraisal at one sample key. {SIGNAL_MEASURED} datasets declare a label.
       </p>
       {rows.length > FIRST && (
         <div className="mt-4">
