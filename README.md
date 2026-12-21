@@ -74,7 +74,7 @@ aseryx_website/
 
 - **Blog post:** Add metadata to `src/data/blog/index.js` and content to `src/data/blog/content/{slug}.js`
 - **Benchmarks version history:** with `aseryx_benchmarks` checked out beside this repo, run `npm run board:versions` to rewrite `src/data/boardVersions.js` from its `benchmarks/reports/evolution/evolution.json`. It writes nothing if a board row or the v11 marks in `src/data/readinessBoard.js` disagree with the record. Pass another checkout path as an argument or in `ASERYX_BENCHMARKS`.
-- **Benchmarks label signal column:** with `aseryx_benchmarks` checked out beside this repo, run `npm run board:label-signal` to rewrite `src/data/boardLabelSignal.js` from the table in its `benchmarks/reports/runs/2026-12-15-board-label-signal.md`. It writes nothing if a row of the table is not a board dataset, a score differs from the board's, or a band does not follow from its label signal. Pass another checkout path as an argument or in `ASERYX_BENCHMARKS`.
+- **Benchmarks predictive signal column:** with `aseryx_benchmarks` checked out beside this repo, run `npm run board:predictive-signal` to rewrite `src/data/boardPredictiveSignal.js` from the table in its `benchmarks/reports/runs/2026-12-15-board-label-signal.md`. It writes nothing if a row of the table is not a board dataset, a score differs from the board's, or a band does not follow from its predictive signal. Pass another checkout path as an argument or in `ASERYX_BENCHMARKS`.
 - **New page:** Create a page component, add the route in `AppRoutes.jsx`, and add SEO metadata in `src/config/pageMeta.js`
 
 ## License

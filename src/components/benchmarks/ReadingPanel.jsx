@@ -10,7 +10,7 @@ const MODERATE = SIGNAL_BANDS.moderate / 1e6;
 
 const bandWord = (auc) => (auc >= STRONG ? 'Strong' : auc >= MODERATE ? 'Moderate' : 'Weak');
 
-/** The two readings, each on the scale it is reported in: readiness 0 to 100, label signal an AUC from 0.5 to 1. */
+/** The two readings, each on the scale it is reported in: readiness 0 to 100, predictive signal an AUC from 0.5 to 1. */
 const READINGS = {
   readiness: {
     name: 'Readiness',
@@ -26,7 +26,7 @@ const READINGS = {
     bands: [],
   },
   signal: {
-    name: 'Label signal',
+    name: 'Predictive signal',
     scale: 'AUC, 0.5 to 1',
     domain: [0.5, 1],
     ticks: [0.5, 0.6, 0.7, 0.8, 0.9, 1],
