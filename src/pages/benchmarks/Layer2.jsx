@@ -1,5 +1,6 @@
 import Section from '../../components/common/Section.jsx';
 import { BAND_COLOR, SIGNAL_COLOR } from '../../components/benchmarks/bandColor.js';
+import CleanPairs from '../../components/benchmarks/CleanPairs.jsx';
 import WrongLabels from '../../components/benchmarks/WrongLabels.jsx';
 import { signalPoints } from '../../components/benchmarks/signalReading.js';
 import { RANK_AGREEMENT, DAMAGE_AGREEMENT, SEPARATION, TRAINING_SETS } from '../../data/layerTests.js';
@@ -19,6 +20,31 @@ const Layer2 = () => (
 
       <Section spacing="none" className="py-12 md:py-16" aria-labelledby={LAYERS[1].id}>
         <div className="space-y-6">
+          <div className="lg:col-span-2">
+            <ChartCard
+              id="clean-pairs"
+              title="Of two clean sets, the one with more predictive signal usually trains the better model"
+              note="Each mark is a pair of clean training sets; the pick is the one with more signal. Tree model; model score is AUC, or macro F1 with three or more classes."
+              legend={
+                <>
+                  <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${SIGNAL_COLOR.bg}`} />}>Picked the better set</Key>
+                  <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${BAND_COLOR.serious.bg}`} />}>Picked the worse set</Key>
+                  <Key swatch={<span className="h-2.5 w-2.5 rounded-full border-2 border-ink-muted" />}>No call</Key>
+                  <Key swatch={<span className="h-2 w-2 rotate-45 border border-ink-secondary" />}>One set is a slice of the table</Key>
+                </>
+              }
+              footer={
+                <>
+                  <p>220 pairs from 66 tables, registered before the run. Both sets of a pair score 90 or more on readiness and were scored on the same test rows. Up is the pick’s model score minus the other’s, on a square-root scale. A pair with no call has no pick, so a hash of its name says which set is taken from which.</p>
+                  <p className="mt-3">Predictive signal made a call on 194 pairs, 88.2%, and was right on 182, 93.8% (95% interval 89.0 to 97.9). One pair reads 0 on both sets, as both are below chance; the report calls it on the underlying AUC and counts it as picked wrong. By how the two sets differ: columns removed, 96.7% right on 167 pairs (93.8 to 99.3); values made less detailed, 100% on 35; a slice of the table, 46.2% on 18 (6.2 to 87.5). For a linear model the whole share is 87.0% (79.8 to 93.4).</p>
+                </>
+              }
+            >
+              <CleanPairs />
+              <p className="mt-4 text-body-sm text-ink">Where one set is a slice of the table it called 13 of 18 pairs and picked 6 right: too few to say.</p>
+            </ChartCard>
+          </div>
+
           <div className="lg:col-span-2">
             <ChartCard
               id="signal-wrong-labels"
