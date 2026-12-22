@@ -44,7 +44,7 @@ export const LAYERS = [
       ['Trust', 'Measured inside an attested enclave; it never changes readiness'],
     ],
     figures: [
-      { value: '93.8%', note: 'of called pairs of clean sets, the one with more predictive signal trained the better tree model' },
+      { value: '93.8%', note: 'of called pairs of clean sets, the one with more predictive signal trained the better tree model. Research release to follow.' },
       { value: String(RANK_9B.signal), note: 'how closely predictive signal ranks the 9B model\'s training sets as the model does, over five training sets' },
       { value: `+${SELECTION.llm2.gap[0].toFixed(1)}`, note: 'points of accuracy on Qwen3.5-2B for the half predictive signal picks over a random half, on two tables' },
       { value: `${SEPARATION.planted.flagged} of ${SEPARATION.planted.of}`, note: 'planted copies of the label caught' },

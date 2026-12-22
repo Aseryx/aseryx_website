@@ -11,7 +11,7 @@ import { fmt } from './format.js';
 
 const PICK_TESTS = [
   { label: 'Qwen3.5-2B', test: SELECTION.llm2 },
-  { label: 'Qwen3.5-4B', test: SELECTION.llm4b },
+  { label: 'Qwen3.5-4B', test: SELECTION.llm4b, unreleased: true },
 ];
 
 const pickRows = ({ pooled }) => [
@@ -42,7 +42,7 @@ const Layer2 = () => (
           }
           footer={
             <>
-              <p>220 pairs from 66 tables, registered before the run. Both sets of a pair score 90 or more on readiness and were scored on the same test rows. Up is the pick’s model score minus the other’s, on a square-root scale. A pair with no call has no pick, so a hash of its name says which set is taken from which.</p>
+              <p>Research release to follow. 220 pairs from 66 tables, registered before the run. Both sets of a pair score 90 or more on readiness and were scored on the same test rows. Up is the pick’s model score minus the other’s, on a square-root scale. A pair with no call has no pick, so a hash of its name says which set is taken from which.</p>
               <p className="mt-3">Predictive signal made a call on 194 pairs, 88.2%, and was right on 182, 93.8% (95% interval 89.0 to 97.9). One pair reads 0 on both sets, as both are below chance; the report calls it on the underlying AUC and counts it as picked wrong. By how the two sets differ: columns removed, 96.7% right on 167 pairs (93.8 to 99.3); values made less detailed, 100% on 35; a slice of the table, 46.2% on 18 (6.2 to 87.5). For a linear model the whole share is 87.0% (79.8 to 93.4).</p>
             </>
           }
@@ -65,9 +65,9 @@ const Layer2 = () => (
           note="Half of the pool’s blocks had 30% of labels wrong. Accuracy on 600 test questions from two tables; the scale does not start at zero."
           footer={
             <>
-              {PICK_TESTS.map(({ label, test }) => (
+              {PICK_TESTS.map(({ label, test, unreleased }) => (
                 <p key={label} className="mb-3">
-                  {label}: predictive signal’s half against a random half, {gapText(test.gap)}; against all the data, {gapText(test.vsAll)}.
+                  {label}: predictive signal’s half against a random half, {gapText(test.gap)}; against all the data, {gapText(test.vsAll)}.{unreleased && ' Research release to follow.'}
                 </p>
               ))}
               <p>
