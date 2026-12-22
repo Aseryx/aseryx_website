@@ -5,7 +5,6 @@ import PageLayout from '../components/layout/PageLayout.jsx';
 import Hero from './benchmarks/Hero.jsx';
 import Layer1 from './benchmarks/Layer1.jsx';
 import Layer2 from './benchmarks/Layer2.jsx';
-import Shortfalls from './benchmarks/Shortfalls.jsx';
 import AllResults from './benchmarks/AllResults.jsx';
 import LookupSection from './benchmarks/LookupSection.jsx';
 import Method from './benchmarks/Method.jsx';
@@ -18,10 +17,9 @@ import Closing from './benchmarks/Closing.jsx';
  * Layer 1, readiness (the proven score): the board under every version, the rank chart, known good against known dirty,
  * readiness against size, the cleaning pairs, the attack cases and readiness on new files. Layer 2, predictive signal:
  * pairs of clean training sets, accuracy under wrong labels, choosing training rows, and the flag for one column that
- * predicts the label. Then where each layer falls short, every other result behind one expander, a lookup of every dataset
- * on the Dataset Readiness Board, how the score works, how each test is run, the dated results and what comes next. The
- * chart components live in src/components/benchmarks/. The market benchmark waits at /benchmarks/market-mock (dev only)
- * for a fair sample.
+ * predicts the label. Then every other result behind one expander, a lookup of every dataset on the Dataset Readiness
+ * Board, how the score works, how each test is run, the dated results and what comes next. The chart components live in
+ * src/components/benchmarks/. The market benchmark waits at /benchmarks/market-mock (dev only) for a fair sample.
  *
  * Ids meant to be linked from outside the page, so they stay as they are:
  * #heldout9, #intervals, #heldout8, #how-we-test, #registration, #gate,
@@ -58,7 +56,6 @@ const BenchmarksPage = () => {
       <Hero />
       <Layer1 />
       <Layer2 />
-      <Shortfalls />
       <AllResults />
       <LookupSection />
       <Method />

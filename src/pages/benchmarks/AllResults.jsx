@@ -82,7 +82,10 @@ const AllResults = () => (
 
         <div className="space-y-3">
           <p>
-            In the first language model test each training item was used once: predictive signal’s half scored {SELECTION.llm.pooled.signal}% against {SELECTION.llm.pooled.random}% for a random half, a gap of {GAIN1(SELECTION.llm.pooled.gap[0])} points ({GAIN1(SELECTION.llm.pooled.gap[1])} to {GAIN1(SELECTION.llm.pooled.gap[2])}). Part of it came from fewer runs collapsing to one class.
+            Where wrong labels sit in one slice of a number column, predictive signal ordered damaged copies as the model did on 70.5% of pairs, weaker than for other wrong labels.
+          </p>
+          <p>
+            In the first language model test each training item was used once: predictive signal’s half scored {SELECTION.llm.pooled.signal}% against {SELECTION.llm.pooled.random}% for a random half, a gap of {GAIN1(SELECTION.llm.pooled.gap[0])} points ({GAIN1(SELECTION.llm.pooled.gap[1])} to {GAIN1(SELECTION.llm.pooled.gap[2])}). Part of it came from fewer runs collapsing to one class. The test of choosing training rows for a language model covers two tables.
           </p>
           <p>
             On the damage in CleanML’s 12 tasks no pick beat a random one. The clean blocks themselves helped on only {SELECTION.phaseF.headroomPairs} of {SELECTION.phaseF.pairs} task and model pairs, so there was little for a pick to find.
