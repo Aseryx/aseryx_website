@@ -38,7 +38,7 @@ const Layer1 = () => (
               <Key swatch={<span className="h-0 w-4 border-t border-dashed border-ink-muted" />}>70 and 90</Key>
             </>
           }
-          footer={`Each file was labelled known good or known dirty before scoring. Within its half of a column a dot's sideways place only separates files with the same score. A file a version could not read has no dot in that column. ${FIRST_V} scored almost every file low; from 0.7 on, most known-good files sit at 90 or above.`}
+          footer={`Each file was labelled known good or known dirty before scoring. Within its half of a column a dot's sideways place only separates files with the same score. A file a version could not read has no dot in that column. ${FIRST_V} scored almost every file low; from 0.7 on, most known-good files sit at 90 or above. The history uses the label the engine detected; for Superstore marketing the score elsewhere on this page is at the label its publisher names.`}
         >
           <ScrollX end>
             <VersionDots

@@ -122,5 +122,10 @@ export const BOARD_PREDICTIVE_SIGNAL = {
 /** The datasets with too few rows for a readiness score or a predictive signal. */
 export const BOARD_TOO_FEW_ROWS = new Set(['4_labor', 'student_performance_messy', 'post_operative', 'spect', 'acute_inflammation', 'fertility']);
 
+/** The readiness of each dataset whose score at its publisher's label differs from the board run's. */
+export const BOARD_SCORE_AT_LABEL = {
+  superstore_marketing: 82,
+};
+
 /** The datasets whose answer is a number, which has no predictive signal. */
 export const BOARD_NUMERIC_ANSWER = new Set(['42165_house_prices', 'abalone', 'student_mat', 'car_features', 'usa_real_estate', 'used_devices']);

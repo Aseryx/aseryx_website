@@ -4,12 +4,13 @@ import RollingNumber from '../motion/numbers/RollingNumber.jsx';
 import { BAND_COLOR } from '../benchmarks/bandColor.js';
 import { bandOf } from '../../data/benchmarks.js';
 import { signalReading } from '../benchmarks/signalReading.js';
-import BOARD_ROWS, { BOARD } from '../../data/readinessBoard.js';
+import { BOARD } from '../../data/readinessBoard.js';
+import { ROWS } from '../../data/boardRows.js';
 
 // One table per band, so the teaser shows the spread of the board rather than four ties at 100.
 // The same readiness board, run and colours as /benchmarks.
 const SPREAD = ['diabetes_indicators', '44_spambase', 'framingham', 'stroke'];
-const rows = SPREAD.map((key) => BOARD_ROWS.find((r) => r.key === key)).filter(Boolean);
+const rows = SPREAD.map((key) => ROWS.find((r) => r.key === key)).filter(Boolean);
 
 // A table's predictive signal, or that it has none: the lookup's reading of the same data.
 const signalLine = (signal) => (signal == null ? 'Predictive signal: not measured' : `Predictive signal: ${signal}`);

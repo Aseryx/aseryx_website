@@ -1,6 +1,7 @@
-import BOARD_ROWS, { BOARD_FIELDS, BOARD_PAIRS } from '../../data/readinessBoard.js';
+import { BOARD_FIELDS, BOARD_PAIRS } from '../../data/readinessBoard.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../../data/boardVersions.js';
-import { BOARD_PREDICTIVE_SIGNAL, BOARD_TOO_FEW_ROWS } from '../../data/boardPredictiveSignal.js';
+import { BOARD_PREDICTIVE_SIGNAL } from '../../data/boardPredictiveSignal.js';
+import { ROWS } from '../../data/boardRows.js';
 import { capital } from './format.js';
 
 export const FIELD_LABEL = Object.fromEntries(BOARD_FIELDS.map((f) => [f.id, f.label]));
@@ -14,9 +15,6 @@ export const STATE = {
   held: 'Held back',
   insufficient: 'Insufficient rows',
 };
-
-// The board's datasets as shown: one with too few rows has no readiness score
-export const ROWS = BOARD_ROWS.map((r) => (BOARD_TOO_FEW_ROWS.has(r.key) ? { ...r, score: null } : r));
 
 // Every dataset the board shows a score for, with its score in each version, and those labelled before scoring
 const SCORED = ROWS.filter((r) => r.score != null).map((r) => ({ ...r, history: BOARD_HISTORY[r.key] }));
@@ -74,7 +72,7 @@ const TESTED_VERSIONS = BOARD_VERSIONS.slice(0, 6);
 export const LAST_TESTED = TESTED_VERSIONS[TESTED_VERSIONS.length - 1].version;
 
 // Board rows with a recorded download source
-export const SOURCED = BOARD_ROWS.filter((r) => r.source).length;
+export const SOURCED = ROWS.filter((r) => r.source).length;
 
 export const SIGNAL_MEASURED = Object.keys(BOARD_PREDICTIVE_SIGNAL).length;
 

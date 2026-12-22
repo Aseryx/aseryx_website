@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { ChevronDown, Search } from 'lucide-react';
-import BOARD_ROWS, { BOARD_FIELDS } from '../../data/readinessBoard.js';
+import { BOARD_FIELDS } from '../../data/readinessBoard.js';
+import { ROWS } from '../../data/boardRows.js';
 import { signalReading, signalMissing } from '../../components/benchmarks/signalReading.js';
 import { byDesc, fmt } from './format.js';
 import { ScrollX, STICKY_FIRST, Head, DatasetName, ScoreCell, TextButton } from './parts.jsx';
-import { FIELD_LABEL, STATE, SIGNAL_MEASURED, ROWS } from './boardData.js';
+import { FIELD_LABEL, STATE, SIGNAL_MEASURED } from './boardData.js';
 
 /**
  * The industry filter for the lookup: a button that opens every industry in
@@ -84,8 +85,8 @@ const IndustryMenu = ({ value, options, onChange }) => {
 };
 
 const INDUSTRY_OPTIONS = [
-  { id: '', label: 'All industries', n: BOARD_ROWS.length },
-  ...BOARD_FIELDS.map((f) => ({ id: f.id, label: f.label, n: BOARD_ROWS.filter((r) => r.field === f.id).length })),
+  { id: '', label: 'All industries', n: ROWS.length },
+  ...BOARD_FIELDS.map((f) => ({ id: f.id, label: f.label, n: ROWS.filter((r) => r.field === f.id).length })),
 ];
 
 const FIRST = 10;
@@ -125,7 +126,7 @@ export const Lookup = () => {
         </label>
         <IndustryMenu value={field} options={INDUSTRY_OPTIONS} onChange={setField} />
         <p className="text-body-sm tabular-nums text-ink-muted sm:ml-auto" aria-live="polite">
-          {rows.length} of {BOARD_ROWS.length} datasets
+          {rows.length} of {ROWS.length} datasets
         </p>
       </div>
       {rows.length === 0 ? (

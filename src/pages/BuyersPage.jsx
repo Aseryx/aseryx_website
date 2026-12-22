@@ -25,7 +25,7 @@ const BEFORE_AND_AFTER = [
     items: [
       {
         title: 'The certificate',
-        body: 'What the dataset contains and how clean and well-structured it is, worked out from that exact data. For a table with a label column, how well its other columns predict that label, as a band and an AUC.',
+        body: 'What the dataset contains and how clean and well-structured it is, worked out from that exact data. For a table with a label column, how well its other columns predict that label, from 0 to 100.',
       },
       { title: 'The facts', body: 'How big it is, how many duplicates it has and how complete it is.' },
       {

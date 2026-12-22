@@ -1,4 +1,5 @@
-import BOARD_ROWS, { BOARD, BOARD_FIELDS } from '../../data/readinessBoard.js';
+import { BOARD, BOARD_FIELDS } from '../../data/readinessBoard.js';
+import { ROWS } from '../../data/boardRows.js';
 import { RELEASES, SELECTION } from '../../data/layerTests.js';
 import { NEW_TAB } from '../../utils/links.js';
 import { HELDOUT9, PROOFS } from '../../data/versionTests.js';
@@ -10,7 +11,7 @@ export const RUN = [
   { label: 'Live now', text: `Appraisal ${BOARD.version}, since ${BOARD.frozen}` },
   {
     label: 'Board',
-    text: `${BOARD_ROWS.length} public tables in ${BOARD_FIELDS.length} industries; ${SOURCED} from OpenML and Hugging Face, ${BOARD_ROWS.length - SOURCED} with no recorded download source`,
+    text: `${ROWS.length} public tables in ${BOARD_FIELDS.length} industries; ${SOURCED} from OpenML and Hugging Face, ${ROWS.length - SOURCED} with no recorded download source`,
   },
   { label: 'Unseen data', text: `No held-out set has scored ${LAST_V} yet; sets 7 to 15 tested earlier versions` },
   {

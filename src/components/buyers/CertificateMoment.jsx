@@ -3,12 +3,12 @@ import MomentHeader from '../product/MomentHeader.jsx';
 import ScoreDial from '../motion/certificate/ScoreDial.jsx';
 import { BAND_COLOR } from '../benchmarks/bandColor.js';
 import { bandOf } from '../../data/benchmarks.js';
-import BOARD_ROWS from '../../data/readinessBoard.js';
+import { ROWS } from '../../data/boardRows.js';
 import { signalReading } from '../benchmarks/signalReading.js';
 
 // A public table from the readiness board, so the certificate shows a real 0.14
 // result. The board keeps only the weakest check's figure, so that is the one shown.
-const TABLE = BOARD_ROWS.find((r) => r.key === 'diabetes_indicators');
+const TABLE = ROWS.find((r) => r.key === 'diabetes_indicators');
 const BAND = bandOf(TABLE.score);
 
 // The same table's predictive signal, as the certificate shows it: 0 to 100 on a sample of up to

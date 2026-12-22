@@ -16,7 +16,7 @@
 
 ## For AI companies
 
-- The quality certificate shows what a dataset contains and gives two readings, worked out from that exact data: readiness from 0 to 100 for how clean and well-structured it is and, for a table with a label column, predictive signal, how well its other columns predict the label (strong, moderate or weak).
+- The quality certificate shows what a dataset contains and gives two readings, worked out from that exact data: readiness from 0 to 100 for how clean and well-structured it is and, for a table with a label column, predictive signal, how well its other columns predict the label, from 0 (chance) to 100.
 - Teams can run a threshold check before they pay: roughly what share of the data meets their conditions, and whether it passes.
 - Payment is held until the owner approves. After access, teams have 7 days to check the data against the listing and their threshold check results.
 

@@ -1,6 +1,6 @@
 import Section from '../../components/common/Section.jsx';
 import SectionHeader from '../../components/common/SectionHeader.jsx';
-import BOARD_ROWS from '../../data/readinessBoard.js';
+import { ROWS } from '../../data/boardRows.js';
 import { SIGNAL_MEASURED } from './boardData.js';
 import { Lookup } from './Lookup.jsx';
 
@@ -9,7 +9,7 @@ const LookupSection = () => (
         <SectionHeader
           id="lookup-title"
           title="Look up a dataset"
-          lede={`${BOARD_ROWS.length} datasets, each with its readiness and a link to its source. ${SIGNAL_MEASURED} also show their predictive signal.`}
+          lede={`${ROWS.length} datasets, each with its readiness and a link to its source. ${SIGNAL_MEASURED} also show their predictive signal.`}
         />
         <Lookup />
       </Section>
