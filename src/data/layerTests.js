@@ -34,6 +34,7 @@
  *   blocks, hotel_reservations and house16, 3 block seeds, 2 training seeds; accuracy in %, the gap in points.
  * - llm2: 2026-12-15-f-llm-2.md (F-LLM-2, #443): the same test with every training item repeated three times, block seeds 4 to 6, and
  *   all ten blocks as a third arm; gaps in points with 95% intervals; predictive signal's pick trains on 750 rows and 282 steps, all ten on 1,500 and 563.
+ * - llm4b: 2026-12-15-f-llm-4b.md: llm2's test on Qwen3.5-4B, on the same pools.
  * - phaseF: 2026-12-14-phase-f-selection.md (Phase F, #415): CleanML, 12 tasks; the mean gain of the five clean blocks over
  *   five random blocks (O minus R, macro AUC) per task, with the number of five block seeds on which its interval is above 0.
  * - labelSpelling: 2026-12-15-0.15a-model-test.md (F1 model test, #421): Wells' PE, Qwen3.5-2B, 3 training seeds per arm.
@@ -182,6 +183,14 @@ export const SELECTION = {
     half: { rows: 750, steps: 282 },
     all: { rows: 1500, steps: 563 },
     collapsed: 0,
+    of: 36,
+  },
+  llm4b: {
+    pooled: { signal: 79.8, random: 72.5, all: 80.0 },
+    gap: [7.2, 5.4, 9.2],
+    vsAll: [-0.2, -1.3, 0.9],
+    // Runs that answered one class for 90% or more of the questions, all of them on one random pick.
+    collapsed: 2,
     of: 36,
   },
   phaseF: {

@@ -9,7 +9,10 @@ import { LayerBand, ChartCard, Key } from './parts.jsx';
 import { LAYERS, GAIN1 } from './layers.js';
 import { fmt } from './format.js';
 
-const PICK_TESTS = [{ label: 'Qwen3.5-2B', test: SELECTION.llm2 }];
+const PICK_TESTS = [
+  { label: 'Qwen3.5-2B', test: SELECTION.llm2 },
+  { label: 'Qwen3.5-4B', test: SELECTION.llm4b },
+];
 
 const pickRows = ({ pooled }) => [
   { name: 'A random half', value: pooled.random },
@@ -69,6 +72,9 @@ const Layer2 = () => (
               ))}
               <p>
                 The half is {fmt(SELECTION.llm2.half.rows)} rows against {fmt(SELECTION.llm2.all.rows)} for all the data. Two tables, three block seeds and two training seeds, each training item repeated three times. A random half holds 12% to 17% wrong labels, so the comparison is clean data against about 15% damage.
+              </p>
+              <p className="mt-3">
+                Qwen3.5-4B ran on the same pools. {SELECTION.llm4b.collapsed} of its {SELECTION.llm4b.of} runs, both on one random half, answered one class for almost every question; they are counted. The training recipe was chosen on the 2B.
               </p>
             </>
           }
