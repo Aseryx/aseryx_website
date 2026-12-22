@@ -11,8 +11,8 @@ import { signalReading } from '../benchmarks/signalReading.js';
 const TABLE = BOARD_ROWS.find((r) => r.key === 'diabetes_indicators');
 const BAND = bandOf(TABLE.score);
 
-// The same table's predictive signal, as the certificate shows it: a band in words and the AUC to
-// three decimals on a sample of up to 20,000 rows, measured in a secure enclave.
+// The same table's predictive signal, as the certificate shows it: 0 to 100 on a sample of up to
+// 20,000 rows, measured in a secure enclave.
 const SAMPLE_CAP = 20000;
 const SIGNAL = signalReading(TABLE.key);
 const SIGNAL_SAMPLE = Math.min(TABLE.rows, SAMPLE_CAP).toLocaleString('en-US');
@@ -21,7 +21,7 @@ const SIGNAL_SAMPLE = Math.min(TABLE.rows, SAMPLE_CAP).toLocaleString('en-US');
 const SIGNAL_LINES = [
   {
     name: 'Predictive signal',
-    counts: `${SIGNAL.words}: how well the other columns predict the label (AUC ${SIGNAL.auc} on a ${SIGNAL_SAMPLE}-row sample)`,
+    counts: `${SIGNAL} of 100: how well the other columns predict the label, on a ${SIGNAL_SAMPLE}-row sample`,
   },
   { name: 'One column predicts the label', counts: 'Shown when a single column alone separates the labels. It names that column.' },
 ];
@@ -41,7 +41,7 @@ const CertificateMoment = () => (
     lift
     className="overflow-hidden"
     role="figure"
-    aria-label={`A quality certificate for ${TABLE.name}: readiness ${TABLE.score}, ${BAND.label}; predictive signal ${SIGNAL.words.toLowerCase()}, AUC ${SIGNAL.auc}`}
+    aria-label={`A quality certificate for ${TABLE.name}: readiness ${TABLE.score}, ${BAND.label}; predictive signal ${SIGNAL} of 100`}
   >
     <MomentHeader label="Quality certificate" detail={TABLE.source} />
     {/* The dial fills to the score the first time it's half on screen, then rests */}
@@ -57,7 +57,7 @@ const CertificateMoment = () => (
           {BAND.label}
         </p>
         <p className="mt-1 text-body-sm text-ink-muted">Lowest check: {TABLE.lowest}</p>
-        <p className="mt-1 text-body-sm text-ink-secondary">Predictive signal: {SIGNAL.words}</p>
+        <p className="mt-1 text-body-sm text-ink-secondary">Predictive signal: {SIGNAL} of 100</p>
       </div>
     </div>
     <ul className="border-t border-border-light">

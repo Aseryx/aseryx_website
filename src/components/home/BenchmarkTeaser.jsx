@@ -11,8 +11,8 @@ import BOARD_ROWS, { BOARD } from '../../data/readinessBoard.js';
 const SPREAD = ['diabetes_indicators', '44_spambase', 'framingham', 'stroke'];
 const rows = SPREAD.map((key) => BOARD_ROWS.find((r) => r.key === key)).filter(Boolean);
 
-// A table's predictive signal in words, or why it has none: the lookup's reading of the same data.
-const signalLine = (signal) => (signal ? `Predictive signal: ${signal.words}` : 'Predictive signal: not measured');
+// A table's predictive signal, or that it has none: the lookup's reading of the same data.
+const signalLine = (signal) => (signal == null ? 'Predictive signal: not measured' : `Predictive signal: ${signal}`);
 
 /** Coded moment: a slice of the readiness board. */
 const BenchmarkTeaser = () => (
@@ -42,7 +42,6 @@ const BenchmarkTeaser = () => (
               </span>
               <span className="hidden text-ink-muted sm:block">
                 {signalLine(signal)}
-                {signal && <span className="tabular-nums"> {signal.auc}</span>}
               </span>
             </span>
           </li>
