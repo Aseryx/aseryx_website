@@ -1,6 +1,6 @@
 import BOARD_ROWS, { BOARD_FIELDS, BOARD_PAIRS } from '../../data/readinessBoard.js';
 import { BOARD_HISTORY, BOARD_VERSIONS } from '../../data/boardVersions.js';
-import { BOARD_PREDICTIVE_SIGNAL } from '../../data/boardPredictiveSignal.js';
+import { BOARD_PREDICTIVE_SIGNAL, BOARD_TOO_FEW_ROWS } from '../../data/boardPredictiveSignal.js';
 import { capital } from './format.js';
 
 export const FIELD_LABEL = Object.fromEntries(BOARD_FIELDS.map((f) => [f.id, f.label]));
@@ -15,8 +15,11 @@ export const STATE = {
   insufficient: 'Insufficient rows',
 };
 
+// The board's datasets as shown: one with too few rows has no readiness score
+export const ROWS = BOARD_ROWS.map((r) => (BOARD_TOO_FEW_ROWS.has(r.key) ? { ...r, score: null } : r));
+
 // Every dataset the board shows a score for, with its score in each version, and those labelled before scoring
-const SCORED = BOARD_ROWS.filter((r) => r.score != null).map((r) => ({ ...r, history: BOARD_HISTORY[r.key] }));
+const SCORED = ROWS.filter((r) => r.score != null).map((r) => ({ ...r, history: BOARD_HISTORY[r.key] }));
 
 export const LABELLED = SCORED.filter((r) => r.group);
 
@@ -25,7 +28,7 @@ export const GOOD = LABELLED.filter((r) => r.group === 'good');
 export const DIRTY = LABELLED.filter((r) => r.group === 'dirty');
 
 // Every known-dirty dataset on the board, with or without a score; with each research pair's copy with errors, the corpus's known-dirty files
-export const DIRTY_ALL = BOARD_ROWS.filter((r) => r.group === 'dirty');
+export const DIRTY_ALL = ROWS.filter((r) => r.group === 'dirty');
 
 export const GOOD_AT_90 = GOOD.filter((r) => r.score >= 90).length;
 
@@ -73,5 +76,5 @@ export const LAST_TESTED = TESTED_VERSIONS[TESTED_VERSIONS.length - 1].version;
 // Board rows with a recorded download source
 export const SOURCED = BOARD_ROWS.filter((r) => r.source).length;
 
-export const SIGNAL_MEASURED = BOARD_ROWS.filter((r) => BOARD_PREDICTIVE_SIGNAL[r.key]).length;
+export const SIGNAL_MEASURED = Object.keys(BOARD_PREDICTIVE_SIGNAL).length;
 

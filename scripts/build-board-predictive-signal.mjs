@@ -1,10 +1,11 @@
-// Writes src/data/boardPredictiveSignal.js from the aseryx_benchmarks board predictive signal report: the
-// predictive signal and band of each board dataset that declares a label column.
+// Writes src/data/boardPredictiveSignal.js from the aseryx_benchmarks board data of the label column
+// run: the predictive signal of each board dataset, or why it has none, and the datasets with too few
+// rows for a reading.
 //
 // Usage: node scripts/build-board-predictive-signal.mjs [path to aseryx_benchmarks]
-// (default ../aseryx_benchmarks, or ASERYX_BENCHMARKS). It fails without writing when a row of
-// the report's table is not a board dataset, when a board dataset's score differs from the
-// report's, or when a band does not follow from its predictive signal.
+// (default ../aseryx_benchmarks, or ASERYX_BENCHMARKS). It fails without writing when the record and
+// the board do not hold the same datasets, when a board score differs from the record's, or when a
+// dataset has neither a signal nor a reason for none.
 import { readFileSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
@@ -12,23 +13,8 @@ import BOARD_ROWS from '../src/data/readinessBoard.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const benchmarks = resolve(root, process.argv[2] ?? process.env.ASERYX_BENCHMARKS ?? '../aseryx_benchmarks');
-const reportPath = 'benchmarks/reports/runs/2026-12-15-board-label-signal.md';
+const recordPath = 'benchmarks/reports/runs/2026-12-22-label-columns-board.json';
 const outPath = resolve(root, 'src/data/boardPredictiveSignal.js');
-
-const STRONG_PPM = 960000;
-const MODERATE_PPM = 860000;
-const COLUMNS = [
-  'Dataset',
-  'Board state',
-  'Declared label',
-  'Sample rows',
-  'Classes',
-  'Label signal (ppm)',
-  'Band',
-  'Range over 10 keys (points)',
-  'Bands over 10 keys',
-  'Board Score',
-];
 
 const problems = [];
 const fail = () => {
@@ -36,64 +22,53 @@ const fail = () => {
   process.exit(1);
 };
 
-let text;
+let record;
 try {
-  text = readFileSync(resolve(benchmarks, reportPath), 'utf8');
+  record = JSON.parse(readFileSync(resolve(benchmarks, recordPath), 'utf8'));
 } catch (error) {
-  problems.push(`cannot read ${resolve(benchmarks, reportPath)}: ${error.message}`);
+  problems.push(`cannot read ${resolve(benchmarks, recordPath)}: ${error.message}`);
   fail();
-}
-
-const lines = text.split('\n');
-const start = lines.findIndex((l) => l.startsWith('| Dataset | Board state |'));
-if (start < 0) {
-  problems.push(`${reportPath} has no table headed Dataset | Board state`);
-  fail();
-}
-const header = lines[start].split('|').slice(1, -1).map((c) => c.trim());
-if (header.join('|') !== COLUMNS.join('|')) {
-  problems.push(`the table's columns are not the expected ones: ${header.join(' | ')}`);
-  fail();
-}
-const body = [];
-for (const line of lines.slice(start + 2)) {
-  if (!line.startsWith('|')) break;
-  body.push(line.split('|').slice(1, -1).map((c) => c.trim()));
 }
 
 const boardByKey = new Map(BOARD_ROWS.map((r) => [r.key, r]));
-const bandOf = (ppm) => (ppm >= STRONG_PPM ? 'strong' : ppm >= MODERATE_PPM ? 'moderate' : 'weak');
-const rows = [];
-for (const [key, , , , , ppmText, band, rangeText, bandsText, scoreText] of body) {
-  const board = boardByKey.get(key);
-  const ppm = Number(ppmText);
-  const range = Number(rangeText);
-  const bands = Number(bandsText);
-  if (!board) problems.push(`${key}: not a board dataset`);
-  else if (board.score != null && board.score !== Number(scoreText)) problems.push(`${key}: board score ${board.score}, the report says ${scoreText}`);
-  if (!Number.isInteger(ppm)) problems.push(`${key}: predictive signal "${ppmText}" is not a whole number`);
-  else if (bandOf(ppm) !== band) problems.push(`${key}: ${ppm} ppm is ${bandOf(ppm)}, the report says ${band}`);
-  if (!Number.isFinite(range) || !Number.isInteger(bands) || bands < 1) problems.push(`${key}: range "${rangeText}" or bands "${bandsText}" is not a number`);
-  rows.push([key, ppm, band, bands, range]);
+const signals = [];
+const none = { fewRows: [], numeric: [], noLabel: [] };
+for (const row of record.datasets) {
+  const board = boardByKey.get(row.key);
+  if (!board) problems.push(`${row.key}: not a board dataset`);
+  else if (board.score !== row.old_readiness) problems.push(`${row.key}: board score ${board.score}, the record says ${row.old_readiness}`);
+  // Too few rows comes first: it holds whatever the label.
+  if (row.new_readiness.band === 'insufficient rows') none.fewRows.push(row.key);
+  else if (Number.isInteger(row.new_auc_ppm)) signals.push([row.key, row.new_auc_ppm]);
+  else if (row.label === null) none.noLabel.push(row.key);
+  else if (row.no_signal_reason?.startsWith('the answer is a number')) none.numeric.push(row.key);
+  else problems.push(`${row.key}: no signal and no known reason`);
 }
-if (new Set(rows.map((r) => r[0])).size !== rows.length) problems.push('a dataset appears twice in the table');
-if (rows.length === 0) problems.push('the table has no rows');
+if (record.datasets.length !== BOARD_ROWS.length || new Set(record.datasets.map((r) => r.key)).size !== BOARD_ROWS.length) {
+  problems.push(`the record holds ${record.datasets.length} datasets, the board ${BOARD_ROWS.length}`);
+}
 if (problems.length) fail();
 
-const out = `// Generated by scripts/build-board-label-signal.mjs from aseryx_benchmarks ${reportPath}.
-// Run it again after the report changes; do not edit by hand.
+const name = (key) => (/^[A-Za-z_$][\w$]*$/.test(key) ? key : `'${key}'`);
+const list = (keys) => `[${keys.map((k) => `'${k}'`).join(', ')}]`;
+const out = `// Generated by scripts/build-board-predictive-signal.mjs from aseryx_benchmarks ${recordPath}.
+// Run it again after the record changes; do not edit by hand.
 
 /**
- * Predictive signal of each board dataset that declares a label column, from the released engine (0.19.1,
- * rules 0.14.0) at sample key 20261205: [AUC in parts per million, band, number of bands the dataset
- * falls in over ten sample keys, range of the AUC over those keys in points of AUC].
- * A dataset not listed declares no label, so its predictive signal is not measured.
+ * Predictive signal of each board dataset that has one, from engine 0.22.0 (rules 0.14.1) at sample key
+ * ${record.sample_key}: the AUC in parts per million. The label is the one the dataset's publisher names.
  */
 export const BOARD_PREDICTIVE_SIGNAL = {
-${rows
-  .map(([key, ppm, band, bands, range]) => `  ${/^[A-Za-z_$][\w$]*$/.test(key) ? key : `'${key}'`}: [${ppm}, '${band}', ${bands}, ${range}],`)
-  .join('\n')}
+${signals.map(([key, ppm]) => `  ${name(key)}: ${ppm},`).join('\n')}
 };
+
+/** The datasets with too few rows for a readiness score or a predictive signal. */
+export const BOARD_TOO_FEW_ROWS = new Set(${list(none.fewRows)});
+
+/** The datasets whose answer is a number, which has no predictive signal. */
+export const BOARD_NUMERIC_ANSWER = new Set(${list(none.numeric)});
 `;
 writeFileSync(outPath, out);
-console.log(`build-board-predictive-signal: ${rows.length} of ${BOARD_ROWS.length} board datasets written to src/data/boardPredictiveSignal.js`);
+console.log(
+  `build-board-predictive-signal: ${signals.length} with a signal, ${none.fewRows.length} with too few rows, ${none.numeric.length} numeric answers, ${none.noLabel.length} with no label`
+);

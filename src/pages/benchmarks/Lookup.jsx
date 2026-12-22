@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { ChevronDown, Search } from 'lucide-react';
 import BOARD_ROWS, { BOARD_FIELDS } from '../../data/readinessBoard.js';
-import { signalReading } from '../../components/benchmarks/signalReading.js';
+import { signalReading, signalMissing } from '../../components/benchmarks/signalReading.js';
 import { byDesc, fmt } from './format.js';
 import { ScrollX, STICKY_FIRST, Head, DatasetName, ScoreCell, TextButton } from './parts.jsx';
-import { FIELD_LABEL, STATE, SIGNAL_MEASURED } from './boardData.js';
+import { FIELD_LABEL, STATE, SIGNAL_MEASURED, ROWS } from './boardData.js';
 
 /**
  * The industry filter for the lookup: a button that opens every industry in
@@ -90,10 +90,10 @@ const INDUSTRY_OPTIONS = [
 
 const FIRST = 10;
 
-/** A dataset's predictive signal at the registered sample key; a dataset with no declared label has none to show. */
+/** A dataset's predictive signal at the registered sample key, or why it has none. */
 const LabelSignalCell = ({ rowKey }) => {
   const points = signalReading(rowKey);
-  if (points == null) return <span className="text-ink-muted">Not measured: no label declared</span>;
+  if (points == null) return <span className="text-ink-muted">{signalMissing(rowKey)}</span>;
   return <span className="font-medium tabular-nums text-ink">{points}</span>;
 };
 
@@ -104,7 +104,7 @@ export const Lookup = () => {
   const [all, setAll] = useState(false);
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return BOARD_ROWS.filter(
+    return ROWS.filter(
       (r) => (!field || r.field === field) && (!q || `${r.name} ${r.ref ?? ''} ${r.source ?? ''}`.toLowerCase().includes(q))
     ).sort(byDesc('score'));
   }, [query, field]);
@@ -133,7 +133,7 @@ export const Lookup = () => {
       ) : (
         <ScrollX>
           <table className={`w-full min-w-[68rem] text-left text-body-sm ${STICKY_FIRST}`}>
-            <caption className="sr-only">Datasets on the board, highest readiness first, with predictive signal where a label is declared</caption>
+            <caption className="sr-only">Datasets on the board, highest readiness first, with predictive signal where it is measured</caption>
             <thead>
               <tr className="border-b border-ink">
                 <Head>Dataset</Head>
@@ -173,7 +173,7 @@ export const Lookup = () => {
         </ScrollX>
       )}
       <p className="mt-4 max-w-prose text-body-sm text-ink-muted">
-        Predictive signal is how well a model predicts the declared label from the other columns, from 0 (chance) to 100, read from the released appraisal at one sample key. {SIGNAL_MEASURED} datasets declare a label.
+        Predictive signal is how well a model predicts the declared label from the other columns, from 0 (chance) to 100, read from the released appraisal at one sample key. {SIGNAL_MEASURED} datasets have one.
       </p>
       {rows.length > FIRST && (
         <div className="mt-4">

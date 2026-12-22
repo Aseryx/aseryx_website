@@ -9,7 +9,7 @@ const LookupSection = () => (
         <SectionHeader
           id="lookup-title"
           title="Look up a dataset"
-          lede={`${BOARD_ROWS.length} datasets, each with its readiness and a link to its source. The ${SIGNAL_MEASURED} that declare a label column also show their predictive signal.`}
+          lede={`${BOARD_ROWS.length} datasets, each with its readiness and a link to its source. ${SIGNAL_MEASURED} also show their predictive signal.`}
         />
         <Lookup />
       </Section>
