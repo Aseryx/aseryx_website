@@ -38,6 +38,3 @@ export const span = (values) => `${pct(Math.min(...values))} to ${pct(Math.max(.
 export const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 export const of = (counts, totals) => counts.map((n, i) => `${n} of ${Array.isArray(totals) ? totals[i] : totals}`);
-
-/** Set 9's four marks as shares with intervals, 0.14 joining the pairs mark as a development reading without an interval. */
-export const share = (needed) => (needed.endsWith('%') ? parseFloat(needed) : (100 * Number(needed.split(' of ')[0])) / Number(needed.split(' of ')[1]));

@@ -1,7 +1,7 @@
 import { BOARD_VERSIONS } from '../../data/boardVersions.js';
 import { HELDOUT9, HELDOUT8_PAIRS, HELDOUT7_PAIRS, ATTACK_CASES, STABILITY } from '../../data/versionTests.js';
-import { HELD_VERSIONS, FIRST_V, LAST_TESTED, HELD_V, LAST_V } from './boardData.js';
-import { pct, of, share } from './format.js';
+import { HELD_VERSIONS, FIRST_V, LAST_TESTED, HELD_V } from './boardData.js';
+import { pct, of } from './format.js';
 
 export const EVERY_TEST = [
   {
@@ -55,15 +55,5 @@ export const HELDOUT9_INTERVAL_ROWS = HELDOUT9.intervals.map((m) => ({
     </>
   )),
 }));
-
-// 0.14 read set 9 in development, after the set was seen, and is level with 0.13 on every mark
-// (aseryx_benchmarks benchmarks/reports/runs/2026-12-10-0.14-release-compare.md); it has a share and no interval.
-export const SET9_MARKS = HELDOUT9.intervals.map((m, i) => ({
-  mark: m.mark,
-  need: share(HELDOUT9.marks[i].needed),
-  values: [...m.values, [m.values[m.values.length - 1][0]]],
-}));
-
-export const SET9_SEEN = ['0.12', '0.13', LAST_V];
 
 export const SET9_FILES = HELDOUT9.good + HELDOUT9.dirty + HELDOUT9.usable + HELDOUT9.twins + HELDOUT9.checks;
