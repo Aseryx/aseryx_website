@@ -15,6 +15,8 @@
  *   B9: language models fine-tuned on the same 29 tables, clean and damaged, and the same sets appraised by 0.14.
  *   The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds (3407, 3408), the other
  *   sets on one (formula/tabular/prototypes/0.14-confirmation/b9-readings.json); five sets per model; no intervals.
+ *   The row accuracies in TRAINING_SETS are those of the report's correction of 2026-12-22 (a label written in quotes is
+ *   read as the reply is); the order of the sets and the rank correlations are the same either way.
  * - SEPARATION: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14l-2-text-codes.md, the build 0.14 ships
  *   (the release equals it on every output, release-compare above).
  * - BRIDGE: tables built from the 2,090 notes of a public medical-calculator dataset, appraised by 0.14.0 (engine 0.19.1) with
@@ -87,21 +89,21 @@ export const TRAINING_SETS = [
   {
     model: '1.7B',
     sets: [
-      { damage: 'clean', rate: 0, accuracy: 53.19, score: 95.66, signal: 872748 },
-      { damage: 'wrong', rate: 5, accuracy: 51.21, score: 95.48, signal: 818903 },
-      { damage: 'wrong', rate: 30, accuracy: 45.54, score: 95.31, signal: 644640 },
-      { damage: 'wrong', rate: 60, accuracy: 36.0, score: 95.24, signal: 546838 },
-      { damage: 'wrong', rate: 80, accuracy: 27.69, score: 95.34, signal: 618153 },
+      { damage: 'clean', rate: 0, accuracy: 54.23, score: 95.66, signal: 872748 },
+      { damage: 'wrong', rate: 5, accuracy: 52.25, score: 95.48, signal: 818903 },
+      { damage: 'wrong', rate: 30, accuracy: 45.98, score: 95.31, signal: 644640 },
+      { damage: 'wrong', rate: 60, accuracy: 36.29, score: 95.24, signal: 546838 },
+      { damage: 'wrong', rate: 80, accuracy: 27.98, score: 95.34, signal: 618153 },
     ],
   },
   {
     model: '9B',
     sets: [
-      { damage: 'clean', rate: 0, accuracy: 59.48, score: 95.66, signal: 872748 },
-      { damage: 'wrong', rate: 15, accuracy: 52.58, score: 95.45, signal: 740750 },
-      { damage: 'wrong', rate: 30, accuracy: 47.29, score: 95.31, signal: 644640 },
-      { damage: 'blank', rate: 30, accuracy: 55.54, score: 69.55, signal: 823761 },
-      { damage: 'dup', rate: 30, accuracy: 56.29, score: 71.24, signal: 872748 },
+      { damage: 'clean', rate: 0, accuracy: 60.46, score: 95.66, signal: 872748 },
+      { damage: 'wrong', rate: 15, accuracy: 53.54, score: 95.45, signal: 740750 },
+      { damage: 'wrong', rate: 30, accuracy: 48.23, score: 95.31, signal: 644640 },
+      { damage: 'blank', rate: 30, accuracy: 56.58, score: 69.55, signal: 823761 },
+      { damage: 'dup', rate: 30, accuracy: 57.25, score: 71.24, signal: 872748 },
     ],
   },
 ];

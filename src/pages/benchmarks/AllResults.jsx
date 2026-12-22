@@ -91,7 +91,7 @@ const AllResults = () => (
             {wrongLabels.table} table, {wrongLabels.rows} rows: with {wrongLabels.steps[1].label} and {wrongLabels.steps[2].label} of the answers replaced, readiness stays at {wrongLabels.steps[2].readiness} and predictive signal goes from {signalPoints(wrongLabels.steps[0].signal * 1e6)} to {signalPoints(wrongLabels.steps[2].signal * 1e6)}. {repeatedRows.table}: {repeatedRows.notes} notes kept as {fmt(repeatedRows.rows)} rows take readiness from {repeatedRows.steps[0].readiness} to {repeatedRows.steps[1].readiness}, and predictive signal reads the same. Development readings, not a held-out test.
           </p>
           <p>
-            Other damage, Qwen3.5-9B: with 30% blank cells, accuracy {BLANK.accuracy.toFixed(1)}% and predictive signal {signalPoints(BLANK.signal)}; with 30% duplicated rows, {DUPLICATED.accuracy.toFixed(1)}% and {signalPoints(DUPLICATED.signal)}.
+            Other damage, Qwen3.5-9B: with 30% blank cells, accuracy {BLANK.accuracy.toFixed(1)}% and predictive signal {signalPoints(BLANK.signal)}; with 30% duplicated rows, {DUPLICATED.accuracy.toFixed(1)}% and {signalPoints(DUPLICATED.signal)}. Corrected 2026-12-22: labels written in quotes had been marked wrong.
           </p>
         </div>
 
