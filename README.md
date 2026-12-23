@@ -2,13 +2,9 @@
 
 The public website at [aseryx.xyz](https://aseryx.xyz): React, Vite and Tailwind CSS, prerendered at build time and deployed to Cloudflare Pages.
 
-## Getting Started
-
-### Prerequisites
+## Setup
 
 - Node.js 22 (`.node-version`) and npm
-
-### Installation
 
 ```bash
 npm install
@@ -17,16 +13,21 @@ npm run dev
 
 The site runs at `http://localhost:3000` (set in `vite.config.js`).
 
-## Scripts
+## Usage
 
 | Command | Does |
 |---|---|
 | `npm run dev` | Development server at `http://localhost:3000` |
 | `npm run build` | Production build, then prerenders every route into `dist/` |
 | `npm run preview` | Serves the production build |
+| `npm run deploy` | Builds and deploys `dist/` to Cloudflare Pages |
+
+## Checks
+
+| Command | Does |
+|---|---|
 | `npm run lint` | ESLint |
 | `npm run knip` | Unused files, exports and dependencies (`knip.json`) |
-| `npm run deploy` | Builds and deploys `dist/` to Cloudflare Pages |
 
 ## Deployment
 
