@@ -9,7 +9,7 @@ const BLOG_POSTS = [
     seoDescription:
       'We fine-tuned Qwen3.5-9B on clinical scores, then retrained it on data with 30% wrong answers. It fell from 61.8% to 43.6%, erasing the gain from training.',
     excerpt:
-      'We trained a model on data with 30% wrong answers. It lost its whole gain, and a check before training saw it coming.',
+      'We trained a model on data with 30% wrong answers. It lost its whole gain, and a reading taken before training had ranked that data last.',
     date: '2026-12-15',
     category: 'Data Quality',
     // Leads /blog (Tala, Dec 15 2026). No cover image: posts here are text only.
