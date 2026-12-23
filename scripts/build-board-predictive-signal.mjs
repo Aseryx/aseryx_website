@@ -67,7 +67,7 @@ export const BOARD_PREDICTIVE_SIGNAL = {
 ${signals.map(([key, ppm]) => `  ${name(key)}: ${ppm},`).join('\n')}
 };
 
-/** The datasets with too few rows for a readiness score or a predictive signal. */
+/** The datasets with too few rows for a readiness or a predictive signal. */
 export const BOARD_TOO_FEW_ROWS = new Set(${list(none.fewRows)});
 
 /** The readiness of each dataset whose score at its publisher's label differs from the board run's. */

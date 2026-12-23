@@ -22,7 +22,7 @@ const Method = () => (
             </li>
           ))}
         </ol>
-        <div id="method-label-signal" className="mt-12 grid gap-x-12 gap-y-6 border-t border-border pt-8 md:mt-16 md:grid-cols-2">
+        <div id="method-predictive-signal" className="mt-12 grid gap-x-12 gap-y-6 border-t border-border pt-8 md:mt-16 md:grid-cols-2">
           <div>
             <h3 className="text-heading-lg text-ink">Predictive signal</h3>
             <p className="mt-2 max-w-md text-body text-ink-secondary">Predictive signal measures what a model can learn from the label. It does not change readiness.</p>

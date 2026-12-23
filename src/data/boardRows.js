@@ -2,7 +2,7 @@ import BOARD_ROWS from './readinessBoard.js';
 import { BOARD_TOO_FEW_ROWS, BOARD_SCORE_AT_LABEL } from './boardPredictiveSignal.js';
 
 /**
- * The board's datasets as the site shows them: one with too few rows has no readiness score, and one
+ * The board's datasets as the site shows them: one with too few rows has no readiness, and one
  * whose publisher's label changes its score has the score at that label.
  */
 export const ROWS = BOARD_ROWS.map((r) => {
