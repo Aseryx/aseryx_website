@@ -119,7 +119,7 @@ export const BOARD_PREDICTIVE_SIGNAL = {
   student_performance_math: 942604,
 };
 
-/** The datasets with too few rows for a readiness score or a predictive signal. */
+/** The datasets with too few rows for a readiness or a predictive signal. */
 export const BOARD_TOO_FEW_ROWS = new Set(['4_labor', 'student_performance_messy', 'post_operative', 'spect', 'acute_inflammation', 'fertility']);
 
 /** The readiness of each dataset whose score at its publisher's label differs from the board run's. */
