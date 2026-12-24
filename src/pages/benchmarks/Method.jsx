@@ -3,6 +3,9 @@ import SectionHeader from '../../components/common/SectionHeader.jsx';
 import { CHECKS, METHOD } from '../../data/benchmarks.js';
 import { More } from './parts.jsx';
 import { LABEL_SIGNAL_RULES } from './layers.js';
+import { NEW_TAB } from '../../utils/links.js';
+
+const USABLE_INFORMATION = 'https://proceedings.mlr.press/v162/ethayarajh22a.html';
 
 const Method = () => (
       <Section spacing="none" id="method" className="border-t border-border py-16 md:py-24" aria-labelledby="method-title">
@@ -26,6 +29,13 @@ const Method = () => (
           <div>
             <h3 className="text-heading-lg text-ink">Predictive signal</h3>
             <p className="mt-2 max-w-md text-body text-ink-secondary">Predictive signal measures what a model can learn from the label. It does not change readiness.</p>
+            <p className="mt-3 max-w-md text-body-sm text-ink-muted">
+              The predictive signal builds on the idea of usable information (
+              <a className="underline underline-offset-2 hover:text-ink" href={USABLE_INFORMATION} {...NEW_TAB}>
+                Ethayarajh, Choi and Swayamdipta, 2022
+              </a>
+              ). Our measure is calculated differently.
+            </p>
           </div>
           <dl className="divide-y divide-border-light border-y border-border-light">
             {LABEL_SIGNAL_RULES.map(([term, text]) => (
