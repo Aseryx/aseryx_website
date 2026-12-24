@@ -40,3 +40,13 @@ export const BAND_COLOR = {
 };
 
 export const tone = (score) => BAND_COLOR[bandOf(score).id];
+
+/**
+ * The predictive signal's colour in layer 2's charts, apart from the band colours. Checked against the coral with the
+ * dataviz palette validator in both modes.
+ */
+export const SIGNAL_COLOR = {
+  bg: 'bg-[#6a4fd1] dark:bg-[#8f7ae6]',
+  fill: 'fill-[#6a4fd1] dark:fill-[#8f7ae6]',
+  stroke: 'stroke-[#6a4fd1] dark:stroke-[#8f7ae6]',
+};

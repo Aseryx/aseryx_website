@@ -1,15 +1,10 @@
 # Aseryx Website
 
-Marketing site for Aseryx — built with React, Vite, and Tailwind CSS, deployed to Cloudflare Pages.
+The public website at [aseryx.xyz](https://aseryx.xyz): React, Vite and Tailwind CSS, prerendered at build time and deployed to Cloudflare Pages.
 
-## Getting Started
+## Setup
 
-### Prerequisites
-
-- Node.js 18+
-- npm
-
-### Installation
+- Node.js 22 (`.node-version`) and npm
 
 ```bash
 npm install
@@ -18,63 +13,56 @@ npm run dev
 
 The site runs at `http://localhost:3000` (set in `vite.config.js`).
 
-## Scripts
+## Usage
 
-- `npm run dev` — Start development server
-- `npm run build` — Production build with SSR prerendering
-- `npm run preview` — Preview the production build locally
-- `npm run lint` — Run ESLint
-- `npm run knip` — Find unused files, exports and dependencies (`knip.json`)
-- `npm run deploy` — Build and deploy to Cloudflare Pages
+| Command | Does |
+|---|---|
+| `npm run dev` | Development server at `http://localhost:3000` |
+| `npm run build` | Production build, then prerenders every route into `dist/` |
+| `npm run preview` | Serves the production build |
+| `npm run deploy` | Builds and deploys `dist/` to Cloudflare Pages |
 
-## Deployment (Cloudflare Pages)
+## Checks
 
-Project name: `aseryx-website`
+| Command | Does |
+|---|---|
+| `npm run lint` | ESLint |
+| `npm run knip` | Unused files, exports and dependencies (`knip.json`) |
 
-**Build settings:**
-- Build command: `npm run build`
-- Output directory: `dist`
-- Node.js version: `20`
+## Deployment
 
-Custom domains: `aseryx.xyz` (primary), `www.aseryx.xyz` (redirect to apex).
+Cloudflare Pages, project `aseryx-website` (`wrangler.jsonc`). Build command `npm run build`, output directory `dist`. The domain is `aseryx.xyz`.
 
-## Tech Stack
+## Project layout
 
-- React 18 + React Router
-- Vite 5
-- Tailwind CSS 3
-- Cloudflare Pages + Wrangler
+| Path | Contents |
+|---|---|
+| `src/pages/` | One component per route |
+| `src/components/` | Components, grouped by page or role |
+| `src/data/` | Page data, including generated benchmark data; blog metadata and posts in `data/blog/` |
+| `src/config/` | Page metadata, routes, forms and calls to action |
+| `src/content/` | Home page copy and the legal pages |
+| `src/pageRoutes.js`, `src/AppRoutes.jsx` | The route table |
+| `src/entry-server.jsx` | Server rendering entry, used by `scripts/prerender.mjs` |
+| `public/` | Static files, including `robots.txt`, `llms.txt` and redirects |
+| `scripts/` | Prerendering and the data generators |
+| `docs/messaging/` | Copy and messaging drafts |
 
-## Project Structure
+## Adding content
 
-```
-aseryx_website/
-├── public/                 # Static assets, sitemap, robots.txt
-├── scripts/
-│   ├── build-board-versions.mjs  # Benchmarks version history from aseryx_benchmarks
-│   └── prerender.mjs       # SSR prerender + per-route SEO injection
-├── src/
-│   ├── components/
-│   │   ├── common/         # Shared UI (ParticlesBackground, FaqItem, RiskBand, …)
-│   │   └── layout/         # Navigation, Footer, PageLayout
-│   ├── config/             # Tally URLs, page meta, routes
-│   ├── content/            # Legal page HTML
-│   ├── data/
-│   │   └── blog/           # Blog metadata + lazy-loaded content per post
-│   ├── hooks/              # usePageMeta, useScrollReveal
-│   ├── pages/              # Route-level page components
-│   ├── AppRoutes.jsx       # Shared route definitions
-│   ├── App.jsx
-│   └── entry-server.jsx    # SSR entry (mirrors AppRoutes)
-├── index.html
-└── wrangler.jsonc
-```
+- **Blog post:** metadata in `src/data/blog/index.js`, text in `src/data/blog/content/{slug}.js`, images in `public/images/blog/{slug}/`.
+- **Page:** a component in `src/pages/`, its route in `src/pageRoutes.js`, its metadata in `src/config/pageMeta.js`.
 
-## Adding Content
+## Generated data
 
-- **Blog post:** Add metadata to `src/data/blog/index.js` and content to `src/data/blog/content/{slug}.js`
-- **Benchmarks version history:** with `aseryx_benchmarks` checked out beside this repo, run `npm run board:versions` to rewrite `src/data/boardVersions.js` from its `benchmarks/reports/evolution/evolution.json`. It writes nothing if a board row or the v11 marks in `src/data/readinessBoard.js` disagree with the record. Pass another checkout path as an argument or in `ASERYX_BENCHMARKS`.
-- **New page:** Create a page component, add the route in `AppRoutes.jsx`, and add SEO metadata in `src/config/pageMeta.js`
+Each script reads a sibling checkout (another path can be given as an argument or in `ASERYX_BENCHMARKS` or `ASERYX_RESEARCH`) and writes nothing when its counts or values differ from the source.
+
+| Command | Writes | From |
+|---|---|---|
+| `npm run board:versions` | `src/data/boardVersions.js` | `aseryx_benchmarks` |
+| `npm run board:predictive-signal` | `src/data/boardPredictiveSignal.js` | `aseryx_benchmarks` |
+| `node scripts/build-clean-pairs.mjs` | `src/data/cleanPairs.js` | `aseryx_benchmarks` |
+| `node scripts/build-heldout-files.mjs` | `src/data/heldoutFiles.js` | `aseryx_research` |
 
 ## License
 

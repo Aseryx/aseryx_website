@@ -1,0 +1,63 @@
+import { RANK_AGREEMENT, SELECTION, LAYER1, SEPARATION } from '../../data/layerTests.js';
+import { CHECKS, METHOD } from '../../data/benchmarks.js';
+import HELDOUT_FILES from '../../data/heldoutFiles.js';
+import { LAST_V } from './boardData.js';
+import { capital, list, pct } from './format.js';
+
+const SHARES = HELDOUT_FILES.map((s) => Math.round(s.share));
+
+const NEW_FILE_SHARES = `${Math.min(...SHARES)} to ${Math.max(...SHARES)}%`;
+
+const RANK_9B = RANK_AGREEMENT.find((r) => r.model === '9B');
+
+export const GAIN1 = (v) => `${v < 0 ? '-' : '+'}${Math.abs(v).toFixed(1)}`;
+
+export const GAIN = (v) => `${v < 0 ? '-' : '+'}${Math.abs(v).toFixed(3)}`;
+
+/** Each layer's job and its headline figures, every one from layerTests.js, readinessBoard.js or benchmarks.js. */
+export const LAYERS = [
+  {
+    id: 'readiness',
+    eyebrow: 'Layer 1',
+    title: 'Readiness',
+    lede: `Is the table clean and well-formed? ${LAST_V} on the board, the attack cases, the cleaning pairs and the held-out sets. Repeated rows lower it, though predictive signal reads the same.`,
+    rows: [
+      ['Gives', 'A score from 0 to 100 and its band'],
+      ['Checks', capital(list(CHECKS.map((c) => c.name.toLowerCase())))],
+      ['Trust', 'Proven for every appraisal; anyone can check the proof'],
+    ],
+    figures: [
+      { value: pct(METHOD.marks.goodAboveDirtyPct), note: 'good above dirty, on files the rules were built on' },
+      { value: NEW_FILE_SHARES, note: 'good above dirty, on new files, under earlier versions' },
+      { value: `${LAYER1.attacks.property} of ${LAYER1.attacks.propertyOf}`, note: 'property attack cases held' },
+      { value: `${LAYER1.heldout.stabilityHeld} of ${LAYER1.heldout.stabilityDraws}`, note: "row samples keep their full file's band and score" },
+    ],
+  },
+  {
+    id: 'signal',
+    eyebrow: 'Layer 2',
+    title: 'Predictive signal',
+    lede: 'What can a model learn from the table? Tested on models trained on real tables. Wrong labels lower it, though readiness can stay the same.',
+    rows: [
+      ['Gives', 'Predictive signal from 0 to 100, and whether one column predicts the label'],
+      ['Reads', 'The label column you name, or the one detected'],
+      ['Trust', 'Measured inside an attested enclave; it never changes readiness'],
+    ],
+    figures: [
+      { value: '93.8%', note: 'of called pairs of clean sets, the one with more predictive signal trained the better tree model. Research release to follow.' },
+      { value: String(RANK_9B.signal), note: 'how closely predictive signal ranks the 9B model\'s training sets as the model does, over five training sets' },
+      { value: `+${SELECTION.llm2.gap[0].toFixed(1)}`, note: 'points of accuracy on Qwen3.5-2B for the half predictive signal picks over a random half, on two tables' },
+      { value: `${SEPARATION.planted.flagged} of ${SEPARATION.planted.of}`, note: 'planted copies of the label caught' },
+    ],
+  },
+];
+
+/** How predictive signal is read, for "How the score works". */
+export const LABEL_SIGNAL_RULES = [
+  ['Measures', 'How well the other columns predict the label, from five-fold cross-validation over a sample of the rows.'],
+  ['Scale', '0 to 100. 0 is no better than chance; 100 is the label told apart every time.'],
+  ['Not measured', 'When no label is named or detected, the label has one value, or fewer than 20 rows are sampled.'],
+  ['Separation flag', 'One column alone separates the labels almost perfectly. A copy of the label shows up this way, but so can a key.'],
+  ['Spelling', `A label written 3 or 3.0 trains a model the same: ${SELECTION.labelSpelling.canonical.toFixed(1)}% against ${SELECTION.labelSpelling.mixed.toFixed(1)}% on one table, a gap of ${GAIN1(SELECTION.labelSpelling.gap[0])} points [${GAIN1(SELECTION.labelSpelling.gap[1])}, ${GAIN1(SELECTION.labelSpelling.gap[2])}] that the test cannot tell from none.`],
+  ['Trust', 'Measured inside a secure enclave and attested. The proof covers readiness, not predictive signal.'],
+];

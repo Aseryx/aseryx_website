@@ -635,7 +635,7 @@ const SizeScatter = ({ rows }) => {
           viewBox={`0 0 ${SC.W} ${SC.H}`}
           className="block w-full"
           role="img"
-          aria-label={`Quality score against rows for ${rows.length} datasets`}
+          aria-label={`Readiness against rows for ${rows.length} datasets`}
         >
           <rect x={sx(100)} y={SC.t} width={sx(400) - sx(100)} height={sy(0) - SC.t} className="fill-secondary" />
           {SCORE_TICKS.map((s) => (
@@ -840,8 +840,8 @@ const BenchmarksMarketMockPage = () => {
   return (
     <PageLayout>
       <PageHero
-        title="How ready each dataset is for training"
-        lede="One formula scores every dataset in a domain, and datasets are compared only with their own domain. Scores show how ready a dataset is for training."
+        title="How ready each dataset is"
+        lede="One formula scores every dataset in a domain, and datasets are compared only with their own domain. Scores show how ready a dataset is."
         actions={
           <Button href="#method" variant="standard">
             See how the score works
@@ -997,7 +997,7 @@ const BenchmarksMarketMockPage = () => {
         <div className="space-y-6">
           <ChartCard
             id="chart-score"
-            title="Quality score"
+            title="Readiness"
             note={`100 times the product of ${CHECKS.length} checks, rounded down. Lines mark the bands at 50, 70 and 90; low-confidence datasets, under 400 rows, are lighter.`}
             shown={`${charts.length} of ${inView.length} datasets`}
             legend={BAND_LEGEND}

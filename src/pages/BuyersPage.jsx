@@ -25,12 +25,12 @@ const BEFORE_AND_AFTER = [
     items: [
       {
         title: 'The certificate',
-        body: 'What the dataset contains and how clean and well-structured it is, worked out from that exact data.',
+        body: 'What the dataset contains and how clean and well-structured it is, worked out from that exact data. For a table with a label column, how well its other columns predict that label, from 0 to 100.',
       },
       { title: 'The facts', body: 'How big it is, how many duplicates it has and how complete it is.' },
       {
         title: 'Threshold checks',
-        body: 'How much of the data meets your conditions, as a count checked against the data, on listings where the owner allows threshold checks (100 rows or more, up to 5 threshold checks per team).',
+        body: 'Roughly what share of the data meets your conditions, and whether it passes, on listings where the owner allows threshold checks (100 rows or more, up to 5 threshold checks per team).',
       },
     ],
   },
@@ -65,7 +65,7 @@ const BuyersPage = () => {
     <PageLayout>
       <PageHero
         title="Know what you’re getting before you pay"
-        lede="Read the quality certificate and run a threshold check: how much of the data meets your conditions, as a count checked against the data. Then make an offer. Your payment is held until the owner approves."
+        lede="Read the quality certificate and run a threshold check, then make an offer. Your payment is held until the owner approves."
         actions={
           <>
             <CtaButton action="exploreDatasets" />
@@ -129,7 +129,7 @@ const BuyersPage = () => {
               id="certificate"
               layout="stack"
               title="What the quality certificate checks"
-              lede="Tables are scored from 0 to 100 on five checks, worked out from that exact data, and the certificate shows where a table lost points. The score never sets the price."
+              lede="Readiness runs from 0 to 100 on five checks, worked out from that exact data, and the certificate shows where a table lost points. A table with a label column also shows predictive signal: how well its other columns predict the label. Readiness never sets the price."
               action={<CtaButton action="seeBenchmarks" variant="standard" />}
               className="!mb-0"
             />

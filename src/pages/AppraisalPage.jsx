@@ -93,7 +93,7 @@ const AppraisalPage = () => {
     <PageLayout>
       <PageHero
         title="See how ready your dataset is"
-        lede="Answer a few questions for a preview of your quality score: what is likely to score well, and what to fix first."
+        lede="Answer a few questions for a preview of your readiness: what is likely to score well, and what to fix first."
         actions={
           <Button href="#prepare" variant="standard">
             How to prepare your data
@@ -158,8 +158,8 @@ const AppraisalPage = () => {
               )}
               {result.state === 'unscored' && (
                 <p className="mt-2 text-body-sm text-ink-secondary">
-                  The quality score covers tables: CSV, TSV, JSON and JSONL files. Your dataset is listed with a
-                  profile you approve: what it holds, how it was made, who owns it and its license terms.
+                  {result.note} Your dataset is listed with a profile you approve: what it holds, how it was made,
+                  who owns it and its license terms.
                 </p>
               )}
             </div>
@@ -214,8 +214,9 @@ const AppraisalPage = () => {
               )}
               {result.tabular && (
                 <p className="text-body-sm text-ink-muted">
-                  A preview from your answers. Your real score is worked out from the dataset itself, and it
-                  never sets a price.
+                  A preview from your answers. It estimates readiness only. Your real readiness is worked out
+                  from the dataset itself, and it never sets a price. A listed table with a label column also gets
+                  predictive signal on its certificate.
                 </p>
               )}
               <div className="flex flex-wrap gap-3">

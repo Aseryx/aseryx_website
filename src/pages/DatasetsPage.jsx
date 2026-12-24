@@ -156,7 +156,7 @@ const DatasetsPage = () => {
         <PageClose
           id="list"
           title="Own data AI companies could use?"
-          lede="Preview your quality score in minutes, then tell us about your dataset."
+          lede="Preview your readiness in minutes, then tell us about your dataset."
           actions={
             <>
               <CtaButton action="listDataset" />

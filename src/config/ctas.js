@@ -10,7 +10,7 @@ import { TALLY } from './tally.js';
 export const CTA = {
   // Owners
   listDataset: { label: 'List your dataset', to: '/list-your-dataset' },
-  previewScore: { label: 'Preview your score', to: '/appraisal' },
+  previewScore: { label: 'Preview your readiness', to: '/appraisal' },
   // AI companies
   exploreDatasets: { label: 'Explore datasets', to: '/datasets' },
   // A 30-minute call on Cal.com: AI companies ask for data by talking it

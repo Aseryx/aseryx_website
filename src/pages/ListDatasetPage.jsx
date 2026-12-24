@@ -19,7 +19,7 @@ const NEXT = [
   { title: 'You get an invite', body: 'When your place opens, we email you a link to set up your account.' },
   {
     title: 'You score and list your data',
-    body: 'Your dataset gets its quality score and a profile you approve line by line before it is published.',
+    body: 'Your dataset gets its quality certificate: readiness and, for a table with a label column, predictive signal. You approve its profile line by line before it is published.',
   },
 ];
 
