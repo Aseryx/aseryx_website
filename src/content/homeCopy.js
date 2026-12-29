@@ -37,7 +37,7 @@ export const HOME_COPY = {
       figure: { value: 80, prefix: 'You keep ', suffix: '%' },
       line: 'of every license. Aseryx earns only when a team pays.',
     },
-    { label: 'You approve', line: 'Nothing is shared until you approve an offer.' },
+    { label: 'You approve', line: 'Nothing is shared until you approve a request.' },
     {
       label: 'Dataset Assessment',
       line: 'Worked out in a secure enclave. AI companies review it before they pay, without seeing the data.',
@@ -68,12 +68,12 @@ export const HOME_COPY = {
     },
     {
       question: 'Who sees my data?',
-      answer: 'Teams see the assessment and their threshold check results. Nothing else is shared until you approve an offer.',
+      answer: 'Teams see the assessment and their threshold check results. Nothing else is shared until you approve a request.',
     },
     {
       question: 'How long does a license run?',
       answer:
-        "3, 6, 9 or 12 months, as set in the offer you approve. It’s non-exclusive, so you can license it anywhere else too.",
+        "3, 6, 9 or 12 months, as set in the request you approve. It’s non-exclusive, so you can license it anywhere else too.",
     },
     {
       question: 'Do teams get a sample?',
@@ -88,7 +88,7 @@ export const HOME_COPY = {
     {
       question: 'Where does my data sit?',
       answer:
-        "When you lock a dataset, Aseryx stores a locked copy of it. Only a team whose offer you approve can open it, and Aseryx can’t. Its assessment is worked out in a secure enclave and attested. The proof covers readiness, not predictive signal.",
+        "When you lock a dataset, Aseryx stores a locked copy of it. Only a team whose request you approve can open it, and Aseryx can’t. Its assessment is worked out in a secure enclave and attested. The proof covers readiness, not predictive signal.",
     },
     { question: 'When can I start?', answer: 'Aseryx opens in beta soon. List your dataset now and get its profile ready.' },
   ],

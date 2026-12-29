@@ -5,13 +5,13 @@
 ## How it works
 
 - The owner lists a dataset. A table or database gets its assessment.
-- AI companies review the assessment, run a threshold check and make an offer.
-- The owner approves the offer and gets paid. Nothing else is shared until then.
+- AI companies review the assessment, run a threshold check, then ask for a license.
+- The owner approves the request and gets paid. Nothing else is shared until then.
 
 ## Terms for owners
 
 - Nothing to list. Aseryx keeps 20% of each license, only when a team pays.
-- A license runs for 3, 6, 9 or 12 months, as set in the offer the owner approves.
+- A license runs for 3, 6, 9 or 12 months, as set in the request the owner approves.
 - Licenses are non-exclusive: owners can license the same dataset anywhere else.
 
 ## For AI companies

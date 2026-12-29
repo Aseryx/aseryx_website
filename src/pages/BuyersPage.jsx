@@ -16,7 +16,7 @@ import { usePageMeta } from '../hooks/usePageMeta.jsx';
 import { PAGE_META } from '../config/pageMeta.js';
 
 // What a team gets before it pays, and after. The held payment, the owner's
-// approval and the term of access are the diagram's and the offer's, above,
+// approval and the term of access are the diagram's and the request's, above,
 // so they aren't said twice. The 7-day check is the strongest protection a
 // team gets, so it is said here, not on owner lines.
 const BEFORE_AND_AFTER = [
@@ -54,7 +54,7 @@ const PROFILE_PARTS = [
   { to: `${SAMPLE}#metadata`, title: 'Metadata', body: 'What is recorded alongside the data, as the owner describes it.' },
   { to: `${SAMPLE}#provenance`, title: 'Provenance', body: 'Who made it, who owns it, and what is confirmed or still being confirmed.' },
   { to: `${SAMPLE}#certificate`, title: 'Dataset Assessment', body: 'Whether the dataset carries one yet. Profiles without one say so.' },
-  { to: `${SAMPLE}#license`, title: 'License terms', body: 'Exclusive or not, the term, and how offers work.' },
+  { to: `${SAMPLE}#license`, title: 'License terms', body: 'Exclusive or not, the term, and how requests work.' },
   { to: `${SAMPLE}#limits`, title: 'Limits', body: 'What the data does not cover and what your team handles itself.' },
 ];
 
@@ -65,7 +65,7 @@ const BuyersPage = () => {
     <PageLayout>
       <PageHero
         title="Know what you’re getting before you pay"
-        lede="Read the Aseryx Dataset Assessment and run a threshold check, then make an offer. Your payment is held until the owner approves."
+        lede="Read the Aseryx Dataset Assessment and run a threshold check, then ask for a license. Your payment is held until the owner approves."
         actions={
           <>
             <CtaButton action="exploreDatasets" />
@@ -81,7 +81,7 @@ const BuyersPage = () => {
           id="licensing"
           layout="center"
           title="You deal with the owner, directly"
-          lede="Licenses are non-exclusive, and the owner approves every offer before anything is shared."
+          lede="Licenses are non-exclusive, and the owner approves every request before anything is shared."
         />
         <LicenseDiagram className="mx-auto max-w-4xl" />
       </Section>
@@ -92,8 +92,8 @@ const BuyersPage = () => {
             <SectionHeader
               id="offer"
               layout="stack"
-              title="Make an offer for the term you need"
-              lede="The owner accepts or declines your offer as it stands, with no counter-offers, and an accepted license runs its full term. An offer left unanswered for 14 days lapses, and your payment comes back."
+              title="Ask for a license for the term you need"
+              lede="The owner accepts or declines your request as it stands, with no counter-offers, and an accepted license runs its full term. A request left unanswered for 14 days lapses, and your payment comes back."
               className="!mb-0"
             />
           </div>
@@ -166,7 +166,7 @@ const BuyersPage = () => {
               id="api"
               layout="stack"
               title="Work from the app, or your own code"
-              lede="With an API key, your team can search the catalog and make offers from its own tools."
+              lede="With an API key, your team can search the catalog and ask for licenses from its own tools."
               className="!mb-0"
             />
           </div>

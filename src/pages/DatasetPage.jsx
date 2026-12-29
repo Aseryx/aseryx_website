@@ -234,7 +234,7 @@ const DatasetPage = () => {
 
             <section aria-labelledby="licensing" className="border-t border-border py-12 md:py-16">
               <h2 id="licensing" className="max-w-2xl text-display-lg text-ink">
-                The owner approves every offer. Access runs for 3 to 12 months, on the price and term in the offer.
+                The owner approves every request. Access runs for 3 to 12 months, on the price and term in the request.
               </h2>
               <LicenseParties className="mt-12" />
             </section>
@@ -283,7 +283,7 @@ const DatasetPage = () => {
       <PageClose
         id="ask"
         title="Check the data before you pay"
-        lede="Run a threshold check to see roughly what share of the data meets your conditions, and whether it passes, then make an offer."
+        lede="Run a threshold check to see roughly what share of the data meets your conditions, and whether it passes, then ask for a license."
         actions={
           <>
             <CtaButton action="runThresholdCheck" href={buyerAccessFor(slug)} />
