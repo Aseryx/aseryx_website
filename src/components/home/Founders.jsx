@@ -6,28 +6,32 @@ const initialsOf = (name) =>
     .map((part) => part[0])
     .join('');
 
+// An upright 3:4 frame. The outline keeps a dark photo's edge visible on the dark card and takes no room from the photo.
+const FRAME = 'h-60 w-[11.25rem] shrink-0 rounded-xl outline outline-1 -outline-offset-1 outline-border';
+
 const Portrait = ({ name, photo }) =>
   photo ? (
-    <img src={photo} alt={name} width="80" height="80" loading="lazy" className="h-20 w-20 shrink-0 rounded-full object-cover" />
+    <img src={photo} alt={name} width="180" height="240" loading="lazy" className={`${FRAME} object-cover`} />
   ) : (
     <span
       aria-hidden="true"
-      className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-secondary text-heading font-semibold text-ink-secondary"
+      className={`${FRAME} flex items-center justify-center bg-secondary text-heading-lg font-semibold text-ink-secondary`}
     >
       {initialsOf(name)}
     </span>
   );
 
 /**
- * One card for each founder, side by side from md. A person without a photo shows their initials, and one without a
- * LinkedIn address has no link.
+ * One card for each founder, side by side from md. The photo sits beside the text where the card is wide enough for
+ * both, and above it on phones and tablets. A person without a photo shows their initials, and one without a LinkedIn
+ * address has no link.
  *
  *   <Founders people={[{ name, role, line, photo, linkedin }]} />
  */
 const Founders = ({ people }) => (
   <ul className="grid gap-6 md:grid-cols-2">
     {people.map(({ name, role, line, photo, linkedin }) => (
-      <li key={name} className="flex items-start gap-5 rounded-xl border border-border bg-card p-6">
+      <li key={name} className="flex flex-col items-start gap-6 rounded-xl border border-border bg-card p-6 lg:flex-row">
         <Portrait name={name} photo={photo} />
         <div className="min-w-0">
           <h3 className="text-heading-lg text-ink">{name}</h3>
