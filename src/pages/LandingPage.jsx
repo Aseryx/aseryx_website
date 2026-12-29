@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import PageLayout from '../components/layout/PageLayout.jsx';
 import CtaButton from '../components/common/CtaButton.jsx';
-import AseryxHero from '../components/motion/hero/AseryxHero.jsx';
-import HeroCells from '../components/home/HeroCells.jsx';
-import DotField from '../components/motion/canvas/DotField.jsx';
-import HeroVideoBackground from '../components/common/HeroVideoBackground.jsx';
+import HeroCube from '../components/motion/hero/HeroCube.jsx';
 import { HOME_COPY } from '../content/homeCopy.js';
 import ProofStrip from '../components/home/ProofStrip.jsx';
 import BuiltBy from '../components/home/BuiltBy.jsx';
@@ -279,6 +276,13 @@ function HowPathInteractive({ steps: PATH_STEPS, title }) {
   );
 }
 
+// The hero's ground: the site's cell grid, at 60px
+const HERO_CELLS = {
+  backgroundImage:
+    'linear-gradient(to right, var(--border-light) 1px, transparent 1px), linear-gradient(to bottom, var(--border-light) 1px, transparent 1px)',
+  backgroundSize: '60px 60px',
+};
+
 const LandingPage = () => {
   usePageMeta({ ...PAGE_META['/'], path: '/' });
   const copy = HOME_COPY;
@@ -287,35 +291,23 @@ const LandingPage = () => {
   return (
     <PageLayout>
       {/* ===== HERO ===== */}
-      <section className="relative flex min-h-[88vh] flex-col overflow-hidden">
-        <div className="relative flex flex-1 flex-col px-6 pt-28 pb-10 md:pt-36 md:pb-10 lg:px-10">
-          <HeroVideoBackground src="/hero-bg.mp4" />
-          {/* The hero's motion sits on the grid beside the headline, a generative
-              canvas: the dot field lights up round the pointer and fades out at
-              its edges, so it reads as part of the grid, not a box, and the
-              logo's cube assembles on top of it */}
-          <HeroCells>
-            <div className="absolute inset-0 [mask-image:radial-gradient(closest-side,black_45%,transparent)]">
-              <DotField step={18} radius={120} base={0.12} style={{ position: 'absolute', inset: 0 }} />
+      <section className="flex min-h-[88vh] flex-col">
+        {/* The cube's canvas fills this block, behind the words (HeroCube) */}
+        <div className="relative isolate flex flex-1 flex-col overflow-hidden px-6 pb-10 pt-28 md:pt-32 lg:px-10" style={HERO_CELLS}>
+          <div className="mx-auto grid w-full max-w-7xl flex-1 content-center items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16">
+            <div>
+              <h1 className="max-w-2xl text-display-lg text-ink [text-wrap:balance] md:text-display-xl">{hero.title}</h1>
+              <p className="mt-6 max-w-[34rem] text-lede text-ink-soft [text-wrap:pretty]">{hero.lede}</p>
+              {/* Stacked on phones, both as wide as the wider one; side by side from sm */}
+              <div className="mt-10 grid w-fit gap-3 sm:flex sm:w-auto sm:flex-wrap">
+                <CtaButton action="listDataset" size="lg" />
+                <CtaButton action={hero.secondaryAction} variant="standard" size="lg" />
+              </div>
             </div>
-            <AseryxHero className="w-[78%]" />
-          </HeroCells>
-          {/* The headline block is centred in the room above the logos; the logos sit at the foot of the hero, over its divider */}
-          <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center text-center">
-            <h1 className="mx-auto max-w-3xl text-display-lg text-ink [text-wrap:balance] md:text-display-xl">
-              {hero.title}
-            </h1>
-
-            <p className="mx-auto mt-6 max-w-[36rem] text-lede text-ink-soft [text-wrap:balance]">{hero.lede}</p>
-
-            {/* Stacked on phones, both as wide as the wider one; side by side from sm */}
-            <div className="mx-auto mt-10 grid w-fit gap-3 sm:flex sm:w-auto sm:flex-wrap sm:justify-center">
-              <CtaButton action="listDataset" size="lg" />
-              <CtaButton action={hero.secondaryAction} variant="standard" size="lg" />
-            </div>
+            <HeroCube className="order-first mx-auto w-[11.5rem] sm:w-56 lg:order-none lg:w-full lg:max-w-[21rem]" />
           </div>
 
-          <BuiltBy title={copy.builtBy.title} places={copy.builtBy.places} className="relative z-10 mx-auto mt-14 w-full max-w-4xl text-center" />
+          <BuiltBy title={copy.builtBy.title} places={copy.builtBy.places} className="mx-auto mt-14 w-full max-w-4xl text-center" />
         </div>
         <ProofStrip items={copy.proof} />
       </section>

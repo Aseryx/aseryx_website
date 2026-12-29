@@ -16,7 +16,7 @@ import { prefersReducedMotion } from '../../../hooks/useMediaQuery.jsx';
  *
  * Fill the parent: give the parent a size and position: relative, and the field position: absolute; inset: 0.
  */
-// One grid step across the cube's top face, in the logo's units (hero/aseryx-cube.js, axes()).
+// One grid step across the cube's top face, in the logo's units (ACROSS_TOP and ACROSS_FRONT in hero/aseryx-cube.js).
 const A = [38.9414, -37.558];
 const C = [92.1058, 15.8796];
 const DOT_SHARE = 0.35; // dot side as a share of the grid step
