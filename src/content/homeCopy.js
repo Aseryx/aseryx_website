@@ -11,23 +11,6 @@ export const HOME_COPY = {
     // Second door, for AI companies (a key in src/config/ctas.js)
     secondaryAction: 'exploreDatasets',
   },
-  // Under the hero buttons: where the people building Aseryx studied or
-  // worked and the programs they went through, from the founders' LinkedIn
-  // profiles. A place shows its logo once the file is in
-  // public/images/built-by/ (ratio is the file's width over its height, and
-  // height in px balances the marks by eye), and its name until then. named
-  // sets the name beside a logo that is only a symbol. The line stays hidden
-  // while the list is empty.
-  builtBy: {
-    title: 'Built by alumni of',
-    places: [
-      { name: 'EY', logo: '/images/built-by/ey-logo-2019.svg', ratio: 68.67 / 69.32, height: 28 },
-      { name: 'George Washington University', logo: '/images/built-by/gwu-wordmark.svg', ratio: 182 / 138.99, height: 48 },
-      { name: 'Macquarie University', logo: '/images/built-by/macquarie-logotype.png', ratio: 417 / 120, height: 36 },
-      { name: 'Founder Institute', logo: '/images/built-by/founder-institute-mark.png', ratio: 74 / 120, height: 34, named: true },
-      { name: 'Founder University', logo: '/images/built-by/founder-university-logo.png', ratio: 404 / 120, height: 34 },
-    ],
-  },
   // Earn, approve, assessment. Non-exclusive is answered in the questions.
   // Earn's heading is its figure, rolling into place: "You keep 80%" of every license.
   proof: [
@@ -51,6 +34,39 @@ export const HOME_COPY = {
   benchmarks: {
     title: 'How we assess a dataset',
     lede: 'Readiness shows how clean and complete a table is, from 0 to 100. If the table has an answer column, predictive signal shows how well the other columns predict it.',
+  },
+  // photo is a file in public/ and linkedin a full address; each shows once it is set.
+  founders: {
+    title: 'Who builds Aseryx',
+    people: [
+      {
+        name: 'Talabiou Diallo',
+        role: 'Co-founder and CEO',
+        line: 'Previously at EY, working on enterprise data and AI systems.',
+      },
+      {
+        name: 'Austin Faulkner-Pearce',
+        role: 'Co-founder and CTO',
+        line: 'Leads engineering and architecture. Building in blockchain and AI since 2023.',
+      },
+    ],
+  },
+  // Under the founders' cards: where the people building Aseryx studied or
+  // worked and the programs they went through, from the founders' LinkedIn
+  // profiles. A place shows its logo once the file is in
+  // public/images/built-by/ (ratio is the file's width over its height, and
+  // height in px balances the marks by eye), and its name until then. named
+  // sets the name beside a logo that is only a symbol. The line stays hidden
+  // while the list is empty.
+  builtBy: {
+    title: 'Built by alumni of',
+    places: [
+      { name: 'EY', logo: '/images/built-by/ey-logo-2019.svg', ratio: 68.67 / 69.32, height: 28 },
+      { name: 'George Washington University', logo: '/images/built-by/gwu-wordmark.svg', ratio: 182 / 138.99, height: 48 },
+      { name: 'Macquarie University', logo: '/images/built-by/macquarie-logotype.png', ratio: 417 / 120, height: 36 },
+      { name: 'Founder Institute', logo: '/images/built-by/founder-institute-mark.png', ratio: 74 / 120, height: 34, named: true },
+      { name: 'Founder University', logo: '/images/built-by/founder-university-logo.png', ratio: 404 / 120, height: 34 },
+    ],
   },
   // The first four answer what owners ask first; the rest follow.
   faqs: [

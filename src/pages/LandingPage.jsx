@@ -4,6 +4,7 @@ import CtaButton from '../components/common/CtaButton.jsx';
 import HeroCube from '../components/motion/hero/HeroCube.jsx';
 import { HOME_COPY } from '../content/homeCopy.js';
 import ProofStrip from '../components/home/ProofStrip.jsx';
+import Founders from '../components/home/Founders.jsx';
 import BuiltBy from '../components/home/BuiltBy.jsx';
 import DataKindsTicker from '../components/home/DataKindsTicker.jsx';
 import BenchmarkTeaser from '../components/home/BenchmarkTeaser.jsx';
@@ -293,7 +294,7 @@ const LandingPage = () => {
       {/* ===== HERO ===== */}
       <section className="flex min-h-[88vh] flex-col">
         {/* The cube's canvas fills this block, behind the words (HeroCube) */}
-        <div className="relative isolate flex flex-1 flex-col overflow-hidden px-6 pb-10 pt-28 md:pt-32 lg:px-10" style={HERO_CELLS}>
+        <div className="relative isolate flex flex-1 flex-col overflow-hidden px-6 pb-16 pt-28 md:pt-32 lg:px-10" style={HERO_CELLS}>
           <div className="mx-auto grid w-full max-w-7xl flex-1 content-center items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16">
             <div>
               <h1 className="max-w-2xl text-display-lg text-ink [text-wrap:balance] md:text-display-xl">{hero.title}</h1>
@@ -306,8 +307,6 @@ const LandingPage = () => {
             </div>
             <HeroCube className="order-first mx-auto w-[11.5rem] sm:w-56 lg:order-none lg:w-full lg:max-w-[21rem]" />
           </div>
-
-          <BuiltBy title={copy.builtBy.title} places={copy.builtBy.places} className="mx-auto mt-14 w-full max-w-4xl text-center" />
         </div>
         <ProofStrip items={copy.proof} />
       </section>
@@ -365,9 +364,17 @@ const LandingPage = () => {
         <BlogIndex posts={BLOG_POSTS.filter((post) => !post.hideOnHome).slice(0, 3)} />
       </Section>
 
+      {/* ===== FOUNDERS ===== */}
+      {/* On the blog's ground, as the questions below are, so each opens with a rule instead of top padding */}
+      <Section aria-labelledby="home-founders" className="!pt-0">
+        <div className="border-t border-border pt-16 md:pt-24">
+          <SectionHeader id="home-founders" title={copy.founders.title} />
+          <Founders people={copy.founders.people} />
+          <BuiltBy title={copy.builtBy.title} places={copy.builtBy.places} className="mx-auto mt-14 w-full max-w-4xl text-center" />
+        </div>
+      </Section>
+
       {/* ===== FAQ ===== */}
-      {/* On the same ground as the blog, so its own rule marks the break: the
-          section's top padding on top of the blog's left an empty band */}
       <Section aria-labelledby="home-faq" className="!pt-0">
         <div className="grid gap-10 border-t border-border pt-16 md:pt-24 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
