@@ -3,11 +3,12 @@ import ProductClip from '../motion/product/ProductClip.jsx';
 // What each clip shows, said for screen readers, since the words on screen are
 // the app's. Recorded from the app on Dec 29, 2026 with sample companies and data.
 const LABELS = {
-  'list-dataset':
-    'An owner lists a dataset at a monthly price, then opens its assessment: predictive signal 54, readiness 98 and the five checks behind it',
-  'ask-license':
-    'An AI company reads a dataset’s assessment, opens its passed threshold check and asks for a 6-month license, and its payment is held',
-  'grant-access': 'The owner grants access, the payment is held for 7 days, and the receipt then shows the owner’s share',
+  'list-and-assess':
+    'An owner lists a dataset at $180 a month, then opens its assessment: predictive signal 54, readiness 98 and the five checks behind readiness',
+  'check-and-request':
+    'An AI company reads a dataset’s two scores, opens its passed threshold check and requests a 6-month license for $1,080, which is held until the owner decides',
+  'grant-and-receipt':
+    'The owner sees a $1,080 request with $864 as their share and grants access. The payment is held for 7 days, then the receipt shows $864 released to them',
 };
 
 /**

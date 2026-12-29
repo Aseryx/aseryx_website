@@ -98,7 +98,7 @@ const BuyersPage = () => {
             />
           </div>
           <div className="lg:col-span-7">
-            <ClipFrame name="ask-license" />
+            <ClipFrame name="check-and-request" />
           </div>
         </div>
       </Section>

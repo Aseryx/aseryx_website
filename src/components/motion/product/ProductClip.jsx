@@ -3,7 +3,7 @@ import { prefersReducedMotion, useReducedMotion } from '../../../hooks/useMediaQ
 
 /**
  * One product clip: a real flow in the Aseryx app, recorded with sample data
- * (list-dataset, ask-license, grant-access). 16:10, made at 1600 x 1000 to show at up to 800 x 500.
+ * (list-and-assess, check-and-request, grant-and-receipt). 16:10, made at 1600 x 1000 to show at up to 800 x 500.
  *
  * Renders the light and the dark clip and lets CSS show the one that matches the site theme (the
  * `.dark` class on <html>), so the right one shows from the first paint, prerendered or not. Only
@@ -11,7 +11,7 @@ import { prefersReducedMotion, useReducedMotion } from '../../../hooks/useMediaQ
  * is on screen. It plays muted and looped while it is on screen, from the start the first time.
  * Under prefers-reduced-motion it shows the still poster alone, nothing moves and no video loads.
  *
- *   <ProductClip name="ask-license" label="An AI company asks for a 6 month license" />
+ *   <ProductClip name="check-and-request" label="An AI company asks for a 6 month license" />
  *
  * The clips show the app's own words, so they are not decorative: pass `label`, a sentence on what
  * the clip shows. The words in the app are the product's, not the site's (see the README).
