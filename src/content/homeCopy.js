@@ -47,7 +47,8 @@ export const HOME_COPY = {
       {
         name: 'Austin Faulkner-Pearce',
         role: 'Co-founder and CTO',
-        line: 'Leads engineering and architecture. Building in blockchain and AI since 2023.',
+        line: 'Leads product and engineering. Chainlink hackathon prize winner, building in blockchain and AI since 2023.',
+        linkedin: 'https://www.linkedin.com/in/austin-faulkner-pearce',
       },
     ],
   },
