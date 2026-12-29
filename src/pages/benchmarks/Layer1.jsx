@@ -2,7 +2,7 @@ import Section from '../../components/common/Section.jsx';
 import { BAND_COLOR } from '../../components/benchmarks/bandColor.js';
 import { LAYER1, RELEASE_PAGE } from '../../data/layerTests.js';
 import { BOARD_PAIRS, BOARD_MARKS } from '../../data/readinessBoard.js';
-import { ATTACK_CASES, HELDOUT9 } from '../../data/versionTests.js';
+import { ATTACK_CASES, HELDOUT9, HELDOUT_LATER } from '../../data/versionTests.js';
 import HELDOUT_FILES from '../../data/heldoutFiles.js';
 import AttackGrid from '../../components/benchmarks/AttackGrid.jsx';
 import { BOARD_VERSIONS } from '../../data/boardVersions.js';
@@ -20,6 +20,9 @@ const HELDOUT_COLUMNS = HELDOUT_FILES.map((s) => ({ version: s.version, stage: `
 const HELDOUT_ROWS = HELDOUT_FILES.flatMap((s, column) =>
   s.files.map(([id, name, group, score]) => ({ key: `${s.set}-${id}`, name, group, history: HELDOUT_FILES.map((_, i) => (i === column ? score : null)) })),
 );
+
+/** The scored sets from 10 on that the chart leaves out, each with its share under the later version. */
+const HELDOUT_NOT_SHOWN = HELDOUT_LATER.filter((h) => h.pct && !HELDOUT_FILES.some((s) => s.set === h.set)).map((h) => `${h.set} (${pct(h.pct[1])})`);
 
 const Layer1 = () => (
 <>
@@ -110,7 +113,7 @@ const Layer1 = () => (
                 <Key swatch={<span className="h-0 w-4 border-t border-dashed border-ink-muted" />}>70 and 90</Key>
               </>
             }
-            footer={`Above each column, how often the version put a good file above a dirty one; 50% is chance. 95% intervals: set 10, 45.8 to 70.4; set 12, 46.0 to 71.8; set 13, 37.5 to 77.2. Each set was scored once. No new set has scored ${LAST_V}.`}
+            footer={`Above each column, how often the version put a good file above a dirty one; 50% is chance. 95% intervals: set 10, 45.8 to 70.4; set 12, 46.0 to 71.8; set 13, 37.5 to 77.2. Each set was scored once. Sets ${list(HELDOUT_NOT_SHOWN)} are under All results. No new set has scored ${LAST_V}.`}
           >
             <ScrollX>
               <VersionDots
