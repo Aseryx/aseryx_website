@@ -92,7 +92,7 @@ const Layer1 = () => (
                 <Key swatch={<span className={`h-3 w-3 rounded-[3px] border-[1.75px] ${BAND_COLOR.serious.border}`} />}>Missed</Key>
               </>
             }
-            footer={`${LAST_V} is shown on its own suite, and earlier versions on the cases they ran. Property cases must hold for a version to ship: ${LAST_V} holds all ${LAYER1.attacks.propertyOf}, against ${LAYER1.attacks.before} for 0.13. The one design case missed is an answer column chosen by name or position. The earlier columns are the ${ATTACK_CASES.judged[ATTACK_CASES.judged.length - 1]} must-pass cases written up to 0.11, counted where a version reports what the case checks; each case was written after a break was found in an earlier version, so later versions closing them is not a contest on equal terms.`}
+            footer={`${LAST_V} is shown on its own suite, and earlier versions on the cases they ran. Property cases must hold for a version to ship: ${LAST_V} holds all ${LAYER1.attacks.propertyOf}, against ${LAYER1.attacks.before} for 0.13. One design case is missed. The earlier columns are the ${ATTACK_CASES.judged[ATTACK_CASES.judged.length - 1]} must-pass cases written up to 0.11, counted where a version reports what the case checks; each case was written after a break was found in an earlier version, so later versions closing them is not a contest on equal terms.`}
           >
             <AttackGrid
               property={LAYER1.attacks.property}
