@@ -64,7 +64,3 @@ Each script reads a sibling checkout (another path can be given as an argument o
 | `node scripts/build-clean-pairs.mjs` | `src/data/cleanPairs.js` | `aseryx_benchmarks` |
 | `node scripts/build-signal-ranks.mjs` | `src/data/signalRanks.js` | `aseryx_benchmarks` |
 | `node scripts/build-heldout-files.mjs` | `src/data/heldoutFiles.js` | `aseryx_research` |
-
-## License
-
-MIT
