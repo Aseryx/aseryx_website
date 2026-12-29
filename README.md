@@ -62,6 +62,7 @@ Each script reads a sibling checkout (another path can be given as an argument o
 | `npm run board:versions` | `src/data/boardVersions.js` | `aseryx_benchmarks` |
 | `npm run board:predictive-signal` | `src/data/boardPredictiveSignal.js` | `aseryx_benchmarks` |
 | `node scripts/build-clean-pairs.mjs` | `src/data/cleanPairs.js` | `aseryx_benchmarks` |
+| `node scripts/build-signal-ranks.mjs` | `src/data/signalRanks.js` | `aseryx_benchmarks` |
 | `node scripts/build-heldout-files.mjs` | `src/data/heldoutFiles.js` | `aseryx_research` |
 
 ## License
