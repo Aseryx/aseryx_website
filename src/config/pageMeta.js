@@ -41,7 +41,7 @@ export const PAGE_META = {
   '/buyers': {
     title: titled('License AI training data you can check first'),
     description:
-      "Know what you’re getting before you pay. Read the Aseryx Dataset Assessment, run a threshold check, then ask for a license. Payment is held until the owner approves.",
+      "Read the Aseryx Dataset Assessment and run a threshold check, then ask for a license. Your payment is held until 7 days after the owner approves.",
   },
   '/appraisal': {
     title: titled('See how ready your dataset is'),

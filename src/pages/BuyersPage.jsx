@@ -65,7 +65,7 @@ const BuyersPage = () => {
     <PageLayout>
       <PageHero
         title="Know what you’re getting before you pay"
-        lede="Read the Aseryx Dataset Assessment and run a threshold check, then ask for a license. Your payment is held until the owner approves."
+        lede="Read the Aseryx Dataset Assessment and run a threshold check, then ask for a license. Your payment is held until 7 days after the owner approves."
         actions={
           <>
             <CtaButton action="exploreDatasets" />
