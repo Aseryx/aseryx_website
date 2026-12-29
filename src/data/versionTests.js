@@ -128,8 +128,8 @@ export const STABILITY = { held: [38, 220, 200, 198, 194, 224, 224, 225], draws:
 /**
  * 0.14's proofs on the corpus and the golden files, on circuit
  * tabular_appraisal_r9: every file proved and verified with every public
- * output equal to the engine's, times in milliseconds on the corpus
+ * output equal to the engine's
  * (aseryx_benchmarks benchmarks/reports/proofs/corpus-0.14.0.json and
  * goldens-0.14.0.json).
  */
-export const PROOFS = { files: 439, goldens: 16, proveMsMedian: 203, proveMsMax: 505, verifyMsMedian: 10 };
+export const PROOFS = { files: 439, goldens: 16 };

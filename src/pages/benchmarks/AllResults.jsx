@@ -1,5 +1,5 @@
 import Section from '../../components/common/Section.jsx';
-import { BRIDGE, DAMAGE_AGREEMENT, RANK_AGREEMENT, RELEASE_PAGE, SELECTION, TRAINING_SETS } from '../../data/layerTests.js';
+import { DAMAGE_AGREEMENT, RANK_AGREEMENT, RELEASE_PAGE, SELECTION, TRAINING_SETS } from '../../data/layerTests.js';
 import { signalPoints } from '../../components/benchmarks/signalReading.js';
 import { NEW_TAB } from '../../utils/links.js';
 import { Head, More, ScrollX } from './parts.jsx';
@@ -44,8 +44,6 @@ const Table = ({ caption, heads, rows }) => (
 
 const interval = ([v, low, high]) => `${GAIN(v)} (${GAIN(low)} to ${GAIN(high)})`;
 
-const { wrongLabels, repeatedRows } = BRIDGE;
-
 const AllResults = () => (
   <Section spacing="none" id="all-results" className="pb-12 md:pb-16" aria-label="All results">
     <More label="All results" className="border-y border-border py-4">
@@ -89,9 +87,6 @@ const AllResults = () => (
           </p>
           <p>
             On the damage in CleanML’s 12 tasks no pick beat a random one. The clean blocks themselves helped on only {SELECTION.phaseF.headroomPairs} of {SELECTION.phaseF.pairs} task and model pairs, so there was little for a pick to find.
-          </p>
-          <p>
-            {wrongLabels.table} table, {wrongLabels.rows} rows: with {wrongLabels.steps[1].label} and {wrongLabels.steps[2].label} of the answers replaced, readiness stays at {wrongLabels.steps[2].readiness} and predictive signal goes from {signalPoints(wrongLabels.steps[0].signal * 1e6)} to {signalPoints(wrongLabels.steps[2].signal * 1e6)}. {repeatedRows.table}: {repeatedRows.notes} notes kept as {fmt(repeatedRows.rows)} rows take readiness from {repeatedRows.steps[0].readiness} to {repeatedRows.steps[1].readiness}, and predictive signal reads the same. Development readings, not a held-out test.
           </p>
           <p>
             Other damage, Qwen3.5-9B: with 30% blank cells, accuracy {BLANK.accuracy.toFixed(1)}% and predictive signal {signalPoints(BLANK.signal)}; with 30% duplicated rows, {DUPLICATED.accuracy.toFixed(1)}% and {signalPoints(DUPLICATED.signal)}. Corrected 2026-12-22: labels written in quotes had been marked wrong.

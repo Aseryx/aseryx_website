@@ -79,6 +79,5 @@ export const LABEL_SIGNAL_RULES = [
   ['Scale', '0 to 100. 0 is no better than chance; 100 is the label told apart every time.'],
   ['Not measured', 'When no answer column is named or detected, when it has one value, or when fewer than 20 rows are sampled.'],
   ['Separation flag', 'One column alone separates the labels almost perfectly. A copy of the label shows up this way, but so can a key.'],
-  ['Spelling', `A label written 3 or 3.0 trains a model the same: ${SELECTION.labelSpelling.canonical.toFixed(1)}% against ${SELECTION.labelSpelling.mixed.toFixed(1)}% on one table, a gap of ${GAIN1(SELECTION.labelSpelling.gap[0])} points [${GAIN1(SELECTION.labelSpelling.gap[1])}, ${GAIN1(SELECTION.labelSpelling.gap[2])}] that the test cannot tell from none.`],
   ['Trust', 'Measured inside a secure enclave and attested. The proof covers readiness, not predictive signal.'],
 ];

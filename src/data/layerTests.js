@@ -19,12 +19,6 @@
  *   read as the reply is); the order of the sets and the rank correlations are the same either way.
  * - SEPARATION: aseryx_benchmarks benchmarks/reports/runs/2026-12-08-0.14l-2-text-codes.md, the build 0.14 ships
  *   (the release equals it on every output, release-compare above).
- * - BRIDGE: tables built from the 2,090 notes of a public medical-calculator dataset, appraised by 0.14.0 (engine 0.19.1) with
- *   the label column declared. wrongLabels is the HEART score table, 184 rows: predictive signal and readiness from
- *   aseryx_benchmarks benchmarks/reports/runs/2026-12-11-halo-medcalc-qwen.md, section 8 (clean 85.9; 15% and 30% of
- *   answers replaced, the mean of three copies each, the range of the three in brackets; readiness 98 on every copy,
- *   traced in 2026-12-11-heart-score-trace.md). repeatedRows is CHA2DS2-VASc, 493 notes: 2026-12-12-halo-medcalc-g-label-tables.md,
- *   Results (one row per note, 86 and 85.68; every row kept, 884 rows, 44 and 85.68).
  *
  * Choosing training data (SELECTION), from the merged reports in aseryx_benchmarks benchmarks/reports/runs/:
  * - fb: 2026-12-15-phase-fb-selection.md (Phase F-b, #423): the mean macro AUC difference against five random blocks
@@ -37,7 +31,6 @@
  * - llm4b: 2026-12-15-f-llm-4b.md: llm2's test on Qwen3.5-4B, on the same pools.
  * - phaseF: 2026-12-14-phase-f-selection.md (Phase F, #415): CleanML, 12 tasks; the mean gain of the five clean blocks over
  *   five random blocks (O minus R, macro AUC) per task, with the number of five block seeds on which its interval is above 0.
- * - labelSpelling: 2026-12-15-0.15a-model-test.md (F1 model test, #421): Wells' PE, Qwen3.5-2B, 3 training seeds per arm.
  */
 
 /** The two research releases on Zenodo (aseryx_research tags research-2026-12-v1 and research-2026-12-v2). */
@@ -52,28 +45,6 @@ export const LAYER1 = {
   heldout: { set7GoodAboveDirtyPct: 95.6, stabilityHeld: 225, stabilityDraws: 240 },
   attacks: { property: 70, propertyOf: 70, design: 29, designOf: 30, before: 59 },
   cleanml: { pairs: 15, counted: 10, rankCorrelation: 0.831, before: 0.806 },
-};
-
-/** Readiness and predictive signal (held as an AUC, shown as 0 to 100) on one table as one thing changes. */
-export const BRIDGE = {
-  wrongLabels: {
-    table: 'HEART score',
-    rows: 184,
-    steps: [
-      { label: '0%', readiness: 98, signal: 0.859 },
-      { label: '15%', readiness: 98, signal: 0.771, range: [0.764, 0.783] },
-      { label: '30%', readiness: 98, signal: 0.654, range: [0.636, 0.67] },
-    ],
-  },
-  repeatedRows: {
-    table: 'CHA2DS2-VASc',
-    notes: 493,
-    rows: 884,
-    steps: [
-      { label: 'One row per note', readiness: 86, signal: 0.857 },
-      { label: 'Every row kept', readiness: 44, signal: 0.857 },
-    ],
-  },
 };
 
 /** Share of pairs ordered as the tree model's accuracy, risk arm, 0.14.0. */
@@ -211,5 +182,4 @@ export const SELECTION = {
       { task: 'outlier_Credit', tree: [-0.011, 0], linear: [0.092, 5] },
     ],
   },
-  labelSpelling: { canonical: 70.0, mixed: 70.8, gap: [-0.8, -3.0, 1.1], detectable: 2.9 },
 };

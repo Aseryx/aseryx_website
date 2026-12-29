@@ -60,7 +60,7 @@ export const HOW_WE_TEST = [
   {
     id: 'proofs',
     title: 'A proof for every score',
-    text: `For ${LAST_V}, every score comes with a proof that it was worked out by the same fixed method. We made and checked one for all ${PROOFS.files} files we tune on, and each matched the score. Making a proof took a median of ${PROOFS.proveMsMedian} ms and at most ${PROOFS.proveMsMax} ms; checking one took about ${PROOFS.verifyMsMedian} ms, on one machine. The ${LAST_TESTED} proofs for every file of held-out set 9 are published, so anyone can check them without seeing how the score is worked out. A proof shows the score follows from what was counted in the file, under a method fixed beforehand. It does not show the counting itself was right.`,
+    text: `For ${LAST_V}, every score comes with a proof that it was worked out by the same fixed method. We made and checked one for all ${PROOFS.files} files we tune on, and each matched the score. The ${LAST_TESTED} proofs for every file of held-out set 9 are published, so anyone can check them without seeing how the score is worked out. A proof shows the score follows from what was counted in the file, under a method fixed beforehand. It does not show the counting itself was right.`,
     links: [{ href: `${RESEARCH}/tree/main/heldout9#proofs-for-v11`, label: 'Check the proofs' }],
   },
   {
@@ -97,7 +97,7 @@ export const RESULTS_LOG = [
   },
   {
     date: 'Dec 10, 2026',
-    text: `${LAST_V} live in the product. No held-out set has scored ${LAST_V} yet. On the tests used while it was developed, which carry no claim about unseen data: 225 of 240 row samples keep their full file's score range, within 5 points; 70 of 70 property attack cases hold; on set 9, already seen, it is level with ${HELD_V} on every mark.`,
+    text: `${LAST_V} live in the product. No held-out set has scored ${LAST_V} yet. On the tests used while it was developed, which carry no claim about unseen data: 225 of 240 row samples keep their full file's score range, within 5 points; 70 of 70 property attack cases hold.`,
     links: [{ href: `${RESEARCH}/tree/main/0-14`, label: 'The release on GitHub' }],
   },
   {
