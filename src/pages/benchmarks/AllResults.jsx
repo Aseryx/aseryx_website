@@ -19,8 +19,8 @@ const Table = ({ caption, heads, rows }) => (
       <caption className="pb-3 text-left text-body font-semibold text-ink">{caption}</caption>
       <thead>
         <tr className="border-b border-border">
-          {heads.map((h) => (
-            <Head key={h}>{h}</Head>
+          {heads.map((h, i) => (
+            <Head key={i}>{h}</Head>
           ))}
         </tr>
       </thead>
@@ -31,7 +31,7 @@ const Table = ({ caption, heads, rows }) => (
               {name}
             </th>
             {cells.map((cell, i) => (
-              <td key={heads[i + 1]} className="py-2 pr-4 tabular-nums text-ink-secondary">
+              <td key={i} className="py-2 pr-4 tabular-nums text-ink-secondary">
                 {cell}
               </td>
             ))}
