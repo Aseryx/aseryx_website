@@ -19,8 +19,8 @@ import PrepareDataGuide from '../components/appraisal/PrepareDataGuide.jsx';
 const SCALE = [...BANDS].reverse();
 
 /**
- * Where the band sits among the four, with a marker that slides when an
- * answer moves it. Decorative: the headline above already says the band.
+ * Where the score range sits among the four, with a marker that slides when an
+ * answer moves it. Decorative: the headline above already says the range.
  */
 const BandScale = ({ band }) => {
   const index = SCALE.findIndex((b) => b.id === band.id);

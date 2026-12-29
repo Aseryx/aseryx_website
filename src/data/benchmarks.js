@@ -1,9 +1,9 @@
-/** Score bands, highest first. */
+/** Score ranges, highest first. The site names a range by its scores, not by a verdict on the data. */
 export const BANDS = [
-  { id: 'ready', label: 'Ready to use', min: 90 },
-  { id: 'usable', label: 'Usable', min: 70 },
-  { id: 'cleaning', label: 'Cleaning needed', min: 50 },
-  { id: 'serious', label: 'Serious problems', min: 0 },
+  { id: 'ready', label: '90 and up', min: 90 },
+  { id: 'usable', label: '70 to 89', min: 70 },
+  { id: 'cleaning', label: '50 to 69', min: 50 },
+  { id: 'serious', label: 'Under 50', min: 0 },
 ];
 
 export const bandOf = (score) => (score == null ? null : BANDS.find((b) => score >= b.min));

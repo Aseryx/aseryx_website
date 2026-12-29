@@ -31,7 +31,7 @@ export const EVERY_TEST = [
   },
   {
     label: "Samples that keep their full file's score",
-    detail: `${STABILITY.draws} samples of 100 to 10,000 rows, in the same band and within 5 points`,
+    detail: `${STABILITY.draws} samples of 100 to 10,000 rows, in the same score range and within 5 points`,
     cells: of(STABILITY.held, STABILITY.draws),
   },
   {

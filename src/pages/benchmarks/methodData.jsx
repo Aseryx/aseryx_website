@@ -97,7 +97,7 @@ export const RESULTS_LOG = [
   },
   {
     date: 'Dec 10, 2026',
-    text: `${LAST_V} live in the product. No held-out set has scored ${LAST_V} yet. On the tests used while it was developed, which carry no claim about unseen data: 225 of 240 row samples keep their full file's band and score; 70 of 70 property attack cases hold; on set 9, already seen, it is level with ${HELD_V} on every mark.`,
+    text: `${LAST_V} live in the product. No held-out set has scored ${LAST_V} yet. On the tests used while it was developed, which carry no claim about unseen data: 225 of 240 row samples keep their full file's score range, within 5 points; 70 of 70 property attack cases hold; on set 9, already seen, it is level with ${HELD_V} on every mark.`,
     links: [{ href: `${RESEARCH}/tree/main/0-14`, label: 'The release on GitHub' }],
   },
   {

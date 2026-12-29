@@ -6,11 +6,7 @@ import Section from '../../components/common/Section.jsx';
 import { NEW_TAB } from '../../utils/links.js';
 import { useRef, useState, useEffect } from 'react';
 
-const BAND_SPANS = BANDS.map((b, i) => ({ ...b, max: i === 0 ? 100 : BANDS[i - 1].min }));
-
-const bandRange = (b) => (b.max === 100 ? `${b.min} and up` : b.min === 0 ? `under ${b.max}` : `${b.min} to ${b.max - 1}`);
-
-const bandCount = (b) => `${b.n} ${b.label.toLowerCase()}`;
+const bandCount = (b) => `${b.n} ${b.min === 0 ? '' : 'at '}${b.label.toLowerCase()}`;
 
 export const bandsOf = (rows) => BANDS.map((b) => ({ ...b, n: rows.filter((r) => bandOf(r.score).id === b.id).length }));
 
@@ -45,9 +41,9 @@ export const Key = ({ swatch, children }) => (
   </li>
 );
 
-export const BAND_LEGEND = BAND_SPANS.map((b) => (
+export const BAND_LEGEND = BANDS.map((b) => (
   <Key key={b.id} swatch={<span className={`h-2.5 w-4 rounded-sm ${BAND_COLOR[b.id].bg}`} />}>
-    {b.label}, {bandRange(b)}
+    {b.label}
   </Key>
 ));
 
@@ -111,7 +107,7 @@ export const LayerBand = ({ layer }) => (
   </Section>
 );
 
-/** A group's datasets by band, best first, with a 2px gap between bands; the counts are spelled out below it. */
+/** A group's datasets by score range, best first, with a 2px gap between ranges; the counts are spelled out below it. */
 export const BandBar = ({ bands }) => {
   const present = bands.filter((b) => b.n > 0);
   return (

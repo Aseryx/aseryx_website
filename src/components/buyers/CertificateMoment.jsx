@@ -41,7 +41,7 @@ const CertificateMoment = () => (
     lift
     className="overflow-hidden"
     role="figure"
-    aria-label={`The assessment of ${TABLE.name}: readiness ${TABLE.score}, ${BAND.label}; predictive signal ${SIGNAL} of 100`}
+    aria-label={`The assessment of ${TABLE.name}: readiness ${TABLE.score}, predictive signal ${SIGNAL} of 100`}
   >
     <MomentHeader label="Dataset Assessment" detail={TABLE.source} />
     {/* The dial fills to the score the first time it's half on screen, then rests */}
@@ -54,7 +54,7 @@ const CertificateMoment = () => (
         </p>
         <p className="mt-4 flex items-center gap-1.5 text-body-sm text-ink-secondary">
           <span className={`h-2 w-2 rounded-full ${BAND_COLOR[BAND.id].bg}`} aria-hidden="true" />
-          {BAND.label}
+          Readiness {BAND.label}
         </p>
         <p className="mt-1 text-body-sm text-ink-muted">Lowest check: {TABLE.lowest}</p>
         <p className="mt-1 text-body-sm text-ink-secondary">Predictive signal: {SIGNAL} of 100</p>
