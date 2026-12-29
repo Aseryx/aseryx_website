@@ -10,6 +10,8 @@ const NAMES = new Map(ROWS.map((r) => [r.key, r.name]));
 
 const TONE = { strong: 'ready', weak: 'serious' };
 
+const GROUP = { strong: `Among the ${RANK_ROWS.length / 2} strongest models`, weak: `Among the ${RANK_ROWS.length / 2} weakest models` };
+
 const DATASETS = RANK_ROWS.map(([key, trains, readings, auc]) => ({ key, name: NAMES.get(key), trains, tone: TONE[trains], readings, auc }));
 
 /** Predictive signal from 0 to 100, as the app shows it: 0 is chance. */
@@ -47,8 +49,8 @@ const SignalRanks = () => (
         shown={`${DATASETS.length} of ${datasets} datasets`}
         legend={
           <>
-            <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.ready.bg}`} />}>Trains a strong model</Key>
-            <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.serious.bg}`} />}>Trains a weak model</Key>
+            <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.ready.bg}`} />}>{GROUP.strong}</Key>
+            <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.serious.bg}`} />}>{GROUP.weak}</Key>
           </>
         }
         footer={`Readiness checks for clean data and was not built to predict models. The models are tree models, scored on rows they were not trained on, and every dataset is public and has two possible answers. Tied datasets share a rank. The percentages cover all ${pairs} pairs of the ${datasets} datasets. On the ${middle.datasets} datasets between the two groups, predictive signal was right on ${pct(middle.share)} of pairs, with a 95% interval of ${middle.low} to ${middle.high}, which includes chance. We made this comparison afterwards, on datasets we had already tested, so it describes past results and is not a new test.`}
@@ -57,7 +59,7 @@ const SignalRanks = () => (
           rows={DATASETS}
           columns={COLUMNS}
           label={`Rank of ${DATASETS.length} datasets by readiness in versions 0.6 to 0.12, by predictive signal in 0.13 and 0.14, and by the models trained on them`}
-          detail={(r, column) => `Trains a ${r.trains} model. ${column.name}`}
+          detail={(r, column) => `${GROUP[r.trains]}. ${column.name}`}
         />
       </ChartCard>
     </div>
