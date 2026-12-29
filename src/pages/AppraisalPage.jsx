@@ -215,7 +215,7 @@ const AppraisalPage = () => {
               {result.tabular && (
                 <p className="text-body-sm text-ink-muted">
                   A preview from your answers. It estimates readiness only. Your real readiness is worked out
-                  from the dataset itself, and it never sets a price. A listed table with a label column also gets
+                  from the dataset itself, and it never sets a price. A listed table with an answer column, the one a model learns to predict, also gets
                   predictive signal in its Aseryx Dataset Assessment.
                 </p>
               )}

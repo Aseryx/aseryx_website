@@ -64,7 +64,7 @@ export const HOME_COPY = {
     {
       question: "How do teams know it’s good?",
       answer:
-        'Every table or database gets an assessment: what it contains and how clean and well-structured it is, worked out from that exact data. For a table with a label column, the assessment also shows predictive signal: how well its other columns predict the label. Teams can also run a threshold check before they pay: roughly what share of the data meets their conditions, and whether it passes.',
+        'Every table or database gets an assessment: what it contains and how clean and well-structured it is, worked out from that exact data. For a table with an answer column, the one a model learns to predict, the assessment also shows predictive signal: how well its other columns predict it. Teams can also run a threshold check before they pay: roughly what share of the data meets their conditions, and whether it passes.',
     },
     {
       question: 'Who sees my data?',

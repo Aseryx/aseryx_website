@@ -41,7 +41,7 @@ export const CHECKS = [
   },
   {
     name: 'Labels',
-    counts: 'Rows whose features match but whose labels disagree, in the label column the owner names or the one the score picks. Naming a column never lowers the charge',
+    counts: 'Rows whose features match but whose labels disagree, in the answer column the owner names or the one the score picks. Naming a column never lowers the charge',
     limit: 'The first disagreeing rows cost the most; the charge then grows more slowly',
   },
 ];

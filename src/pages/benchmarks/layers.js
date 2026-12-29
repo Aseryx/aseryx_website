@@ -39,8 +39,8 @@ export const LAYERS = [
     title: 'Predictive signal',
     lede: 'What can a model learn from the table? Tested on models trained on real tables. Wrong labels lower it, though readiness can stay the same.',
     rows: [
-      ['Gives', 'Predictive signal from 0 to 100, and whether one column predicts the label'],
-      ['Reads', 'The label column you name, or the one detected'],
+      ['Gives', 'Predictive signal from 0 to 100, and whether one column predicts the answer'],
+      ['Reads', 'The answer column you name, or the one detected'],
       ['Trust', 'Measured inside an attested enclave; it never changes readiness'],
     ],
     figures: [
@@ -54,9 +54,9 @@ export const LAYERS = [
 
 /** How predictive signal is read, for "How the score works". */
 export const LABEL_SIGNAL_RULES = [
-  ['Measures', 'How well the other columns predict the label, from five-fold cross-validation over a sample of the rows.'],
+  ['Measures', 'How well the other columns predict the answer column, from five-fold cross-validation over a sample of the rows.'],
   ['Scale', '0 to 100. 0 is no better than chance; 100 is the label told apart every time.'],
-  ['Not measured', 'When no label is named or detected, the label has one value, or fewer than 20 rows are sampled.'],
+  ['Not measured', 'When no answer column is named or detected, when it has one value, or when fewer than 20 rows are sampled.'],
   ['Separation flag', 'One column alone separates the labels almost perfectly. A copy of the label shows up this way, but so can a key.'],
   ['Spelling', `A label written 3 or 3.0 trains a model the same: ${SELECTION.labelSpelling.canonical.toFixed(1)}% against ${SELECTION.labelSpelling.mixed.toFixed(1)}% on one table, a gap of ${GAIN1(SELECTION.labelSpelling.gap[0])} points [${GAIN1(SELECTION.labelSpelling.gap[1])}, ${GAIN1(SELECTION.labelSpelling.gap[2])}] that the test cannot tell from none.`],
   ['Trust', 'Measured inside a secure enclave and attested. The proof covers readiness, not predictive signal.'],

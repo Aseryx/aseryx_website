@@ -16,7 +16,7 @@
 
 ## For AI companies
 
-- The assessment shows what a dataset contains and gives two readings, worked out from that exact data: readiness from 0 to 100 for how clean and well-structured it is and, for a table with a label column, predictive signal, how well its other columns predict the label, from 0 (chance) to 100.
+- The assessment shows what a dataset contains and gives two readings, worked out from that exact data: readiness from 0 to 100 for how clean and well-structured it is and, for a table with an answer column (the one a model learns to predict), predictive signal, how well its other columns predict it, from 0 (chance) to 100.
 - Teams can run a threshold check before they pay: roughly what share of the data meets their conditions, and whether it passes.
 - Payment is held until the owner approves. After access, teams have 7 days to check the data against the listing and their threshold check results.
 
@@ -32,7 +32,7 @@
 - [Owners](https://aseryx.xyz/datasets#owners): the people and companies who own the datasets, with every dataset each one lists, on the datasets page
 - [Benchmarks](https://aseryx.xyz/benchmarks): how we test the assessment on both layers, readiness on public datasets labelled good or dirty before scoring and predictive signal against what models learn from damaged tables, with every version from 0.6 to 0.14 on the same files, and 0.6 to 0.13 on held-out files none of them had seen; the full held-out record, with the registrations, results and proofs, is at https://github.com/Aseryx/aseryx_research (archived on Zenodo, DOI 10.5281/zenodo.24117307)
 - [For AI companies](https://aseryx.xyz/buyers)
-- [Readiness preview](https://aseryx.xyz/appraisal): a preview of a dataset's readiness that never sets a price; a listed table with a label column also gets predictive signal in its assessment
+- [Readiness preview](https://aseryx.xyz/appraisal): a preview of a dataset's readiness that never sets a price; a listed table with an answer column also gets predictive signal in its assessment
 - [Blog](https://aseryx.xyz/blog)
 
 ## Dataset profiles approved by their owners

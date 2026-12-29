@@ -57,7 +57,7 @@ export const KINDS = [
     fixFirst: [
       'Remove repeated rows.',
       'Leave a missing value blank or mark it NA: honest blanks cost only their share of the cells. Replace placeholders posing as values, such as -9999, with a blank, since those count as errors. Start with the worst column.',
-      'If a column holds the label a model learns from, make identical rows agree on it.',
+      'If a table has an answer column, the one a model learns to predict, make identical rows agree on it.',
       'Aim for at least 400 distinct rows. Under 400 the score is marked low confidence; under 100 it is not shown.',
     ],
   },

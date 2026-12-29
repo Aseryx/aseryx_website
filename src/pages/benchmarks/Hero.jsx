@@ -6,7 +6,7 @@ import { RUN } from './methodData.jsx';
 const Hero = () => (
       <PageHero
         title="How we test the Aseryx Dataset Assessment"
-        lede="An assessment gives two readings. Readiness says how clean and well-formed a table is. Predictive signal says how well its other columns predict the label. We test both on public datasets whose quality was written down before scoring, and on models trained on clean and damaged copies, and we publish how each reading lined up, including where it got it wrong."
+        lede="An assessment gives two readings. Readiness says how clean and well-formed a table is. Predictive signal says how well its other columns predict the answer column, the one a model learns to predict. We test both on public datasets whose quality was written down before scoring, and on models trained on clean and damaged copies, and we publish how each reading lined up, including where it got it wrong."
         actions={
           <>
             <CtaButton action="previewScore" />

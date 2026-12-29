@@ -17,13 +17,13 @@ const SAMPLE_CAP = 20000;
 const SIGNAL = signalReading(TABLE.key);
 const SIGNAL_SAMPLE = Math.min(TABLE.rows, SAMPLE_CAP).toLocaleString('en-US');
 
-// What a table with a label column also shows, in the assessment's own words.
+// What a table with an answer column also shows, in the assessment's own words.
 const SIGNAL_LINES = [
   {
     name: 'Predictive signal',
-    counts: `${SIGNAL} of 100: how well the other columns predict the label, on a ${SIGNAL_SAMPLE}-row sample`,
+    counts: `${SIGNAL} of 100: how well the other columns predict the answer column, on a ${SIGNAL_SAMPLE}-row sample`,
   },
-  { name: 'One column predicts the label', counts: 'Shown when a single column alone separates the labels. It names that column.' },
+  { name: 'One column predicts the answer', counts: 'Shown when a single column alone separates the answers. It names that column.' },
 ];
 
 // What each check counts, in the score preview's words.

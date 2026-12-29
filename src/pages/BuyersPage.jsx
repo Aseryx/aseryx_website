@@ -25,7 +25,7 @@ const BEFORE_AND_AFTER = [
     items: [
       {
         title: 'The assessment',
-        body: 'What the dataset contains and how clean and well-structured it is, worked out from that exact data. For a table with a label column, how well its other columns predict that label, from 0 to 100.',
+        body: 'What the dataset contains and how clean and well-structured it is, worked out from that exact data. For a table with an answer column, the one a model learns to predict, how well its other columns predict it, from 0 to 100.',
       },
       { title: 'The facts', body: 'How big it is, how many duplicates it has and how complete it is.' },
       {
@@ -129,7 +129,7 @@ const BuyersPage = () => {
               id="certificate"
               layout="stack"
               title="What the assessment checks"
-              lede="Readiness runs from 0 to 100 on five checks, worked out from that exact data, and the assessment shows where a table lost points. A table with a label column also shows predictive signal: how well its other columns predict the label. Readiness never sets the price."
+              lede="Readiness runs from 0 to 100 on five checks, worked out from that exact data, and the assessment shows where a table lost points. A table with an answer column also shows predictive signal: how well its other columns predict it. Readiness never sets the price."
               action={<CtaButton action="seeBenchmarks" variant="standard" />}
               className="!mb-0"
             />
