@@ -54,6 +54,10 @@
     /* Site only: lowest readiness band on benchmarks */
     --critical-dot: #d03b3b;
 
+    /* A dataset pattern's softer line and fill (DatasetArt) */
+    --art-line: #b9b2a7;
+    --art-fill: #efebe5;
+
     --shadow-lift: 0 2px 3px -1px rgba(15, 23, 42, 0.07);
 
     /* Site only: frosted nav over scrolled content */
@@ -102,6 +106,9 @@
     --neutral-ink: oklch(87.2% 0.01 258.338);
     --pending-dot: #dda54c;
     --critical-dot: #e5605a;
+
+    --art-line: #63636c;
+    --art-fill: #2a2a30;
 
     --shadow-lift: 0 2px 3px -1px rgba(0, 0, 0, 0.45);
 

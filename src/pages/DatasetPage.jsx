@@ -12,7 +12,6 @@ import OwnerLogo from '../components/datasets/OwnerLogo.jsx';
 import { certificateFor } from '../components/datasets/certificate.js';
 import LicenseParties from '../components/datasets/LicenseParties.jsx';
 import TagList from '../components/datasets/TagList.jsx';
-import { MEDIA_CELLS } from '../components/datasets/mediaCells.js';
 import { STATUS_DOT, STATUS_LABEL } from '../components/datasets/provenanceStatus.js';
 import NotFoundPage from './NotFoundPage.jsx';
 import { OWNER_PENDING, findDataset } from '../data/datasets.js';
@@ -165,8 +164,8 @@ const DatasetPage = () => {
           <TagList tags={keywords} label="Keywords" className="mt-10 justify-center" />
         </header>
 
-        <div className="relative aspect-[21/9] rounded-2xl border border-border-light bg-secondary" style={MEDIA_CELLS}>
-          <DatasetArt kind={art} className="absolute inset-x-8 top-6 bottom-12 text-ink-secondary md:top-10 md:bottom-16" />
+        <div className="relative aspect-[21/9] rounded-2xl border border-border-light bg-secondary">
+          <DatasetArt kind={art} className="absolute inset-x-8 bottom-12 top-6 md:bottom-16 md:top-12" />
           <p className="absolute inset-x-5 bottom-5 text-body-sm text-ink-muted">{media ?? 'Sample entry preview'}</p>
         </div>
       </Section>

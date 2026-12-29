@@ -6,15 +6,14 @@ import DatasetArt from './DatasetArt.jsx';
 import OwnerLogo from './OwnerLogo.jsx';
 import PendingDot from './PendingDot.jsx';
 import TagList from './TagList.jsx';
-import { MEDIA_CELLS } from './mediaCells.js';
 import { OWNER_PENDING } from '../../data/datasets.js';
 import { buyerAccessFor } from '../../config/tally.js';
 import { keepHyphenated } from '../../utils/keepHyphenated.jsx';
 
 /**
  * Catalog teaser, after the owner-approved profile drafts: media on the
- * card's top edge (a drawing of what the dataset holds, captioned) with the
- * modality and certificate status on it, then subject and version, title,
+ * card's top edge (a pattern of what the dataset holds) with the modality
+ * and, for tables, the assessment status on it, its caption below, then subject and version, title,
  * the owner with their logo where their card has one, a two-line summary,
  * three stats and tags, and at the foot, below a divider, a black Register
  * interest button lifted above the stretched link; interest={false} leaves it
@@ -29,16 +28,15 @@ const DatasetCard = ({ dataset, interest = true }) => {
 
   return (
     <Card as="article" className="group relative flex w-full flex-col overflow-hidden transition-colors duration-150 hover:border-border-hover">
-      {/* A column, so the drawing takes the height the caption leaves, at one line or two;
-          min-h-0 keeps the slot 16:9 instead of growing to the drawing's own height */}
-      <div className="relative flex aspect-video min-h-0 flex-col border-b border-border-light bg-secondary px-4 pb-4 pt-12" style={MEDIA_CELLS}>
+      {/* The pattern starts below the labels, so they never cover it, however narrow the card */}
+      <div className="relative aspect-video border-b border-border-light bg-secondary">
         <span className="absolute left-4 top-4 rounded-md border border-border-light bg-card px-2 py-1 text-meta text-ink">
           {modality}
         </span>
         <CertificateChip dataset={dataset} className="absolute right-4 top-4" />
-        <DatasetArt kind={art} className="min-h-0 flex-1 px-2 text-ink-secondary" />
-        <p className="mt-2 text-body-sm text-ink-muted">{caption}</p>
+        <DatasetArt kind={art} className="absolute inset-x-8 bottom-7 top-14" />
       </div>
+      <p className="truncate border-b border-border-light px-6 py-3 text-body-sm text-ink-muted">{caption}</p>
 
       <div className="flex flex-1 flex-col p-6">
         <p className="flex justify-between gap-3 text-meta text-ink-muted">
