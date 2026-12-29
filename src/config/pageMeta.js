@@ -26,7 +26,7 @@ export const PAGE_META = {
   '/': {
     title: 'Aseryx | License your data to AI companies',
     description:
-      "License your data to AI companies. Every dataset gets a quality certificate with readiness and, for a table with a label column, predictive signal.",
+      'License your data to AI companies. Every table or database gets an Aseryx Dataset Assessment that teams review before anything is shared.',
   },
   '/datasets': {
     title: titled('AI training datasets with a profile you can check'),

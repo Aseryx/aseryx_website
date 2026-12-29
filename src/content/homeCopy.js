@@ -6,9 +6,9 @@ import { STEPS } from '../data/steps.js';
  */
 export const HOME_COPY = {
   hero: {
-    // The payoff first; the subhead carries the certificate.
-    title: 'Get paid for your data without handing it over first.',
-    lede: 'License your data to AI companies. Every dataset gets a quality certificate teams review before anything is shared.',
+    // The payoff first; the subhead carries the assessment.
+    title: 'Get paid for your data, without a middleman.',
+    lede: 'License your data to AI companies. Every table or database gets an Aseryx Dataset Assessment that teams review before anything is shared.',
     // Second door, for AI companies (a key in src/config/ctas.js)
     secondaryAction: 'exploreDatasets',
   },
@@ -29,7 +29,7 @@ export const HOME_COPY = {
       { name: 'Founder University', logo: '/images/built-by/founder-university-logo.png', ratio: 404 / 120, height: 34 },
     ],
   },
-  // Earn, approve, certificate. Non-exclusive is answered in the questions.
+  // Earn, approve, assessment. Non-exclusive is answered in the questions.
   // Earn's heading is its figure, rolling into place: "You keep 80%" of every license.
   proof: [
     {
@@ -37,8 +37,11 @@ export const HOME_COPY = {
       figure: { value: 80, prefix: 'You keep ', suffix: '%' },
       line: 'of every license. Aseryx earns only when a team pays.',
     },
-    { label: 'You approve', line: "Nothing is shared until you approve an offer, and it’s scored in a secure enclave." },
-    { label: 'Quality certificate', line: 'AI companies review it before they pay, without seeing the data.' },
+    { label: 'You approve', line: 'Nothing is shared until you approve an offer.' },
+    {
+      label: 'Dataset Assessment',
+      line: 'Worked out in a secure enclave. AI companies review it before they pay, without seeing the data.',
+    },
   ],
   howTitle: 'Three steps to a paid license',
   steps: STEPS,
@@ -74,7 +77,7 @@ export const HOME_COPY = {
     },
     {
       question: 'Do teams get a sample?',
-      answer: 'No. They read the certificate and run a threshold check instead, so nothing is handed over before they pay.',
+      answer: 'No. They read the assessment and run a threshold check instead, so nothing is shared before you approve.',
     },
     {
       question: 'Can I list footage, audio or 3D?',

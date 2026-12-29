@@ -1,6 +1,6 @@
 # Aseryx
 
-> Get paid for your data without handing it over first. Aseryx licenses data to AI companies. Every dataset gets a quality certificate teams review before anything is shared.
+> Get paid for your data, without a middleman. Aseryx licenses data to AI companies. Every table or database gets an Aseryx Dataset Assessment that teams review before anything is shared.
 
 ## How it works
 
