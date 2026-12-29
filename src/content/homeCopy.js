@@ -48,6 +48,7 @@ export const HOME_COPY = {
         name: 'Austin Faulkner-Pearce',
         role: 'Co-founder and CTO',
         line: 'Leads product and engineering. Chainlink hackathon prize winner, building in blockchain and AI since 2023.',
+        photo: '/images/team/austin-faulkner-pearce.jpg',
         linkedin: 'https://www.linkedin.com/in/austin-faulkner-pearce',
       },
     ],
