@@ -1,9 +1,17 @@
 import { RANK_AGREEMENT, SELECTION, LAYER1, SEPARATION } from '../../data/layerTests.js';
 import { CHECKS, METHOD } from '../../data/benchmarks.js';
-import HELDOUT_FILES from '../../data/heldoutFiles.js';
+import { BOARD_VERSIONS } from '../../data/boardVersions.js';
+import { HELDOUT9, HELDOUT_LATER } from '../../data/versionTests.js';
+import { LAST_TESTED } from './boardData.js';
 import { pct } from './format.js';
 
-const SHARES = HELDOUT_FILES.map((s) => Math.round(s.share));
+const SET9 = HELDOUT9.intervals.find((m) => m.mark === 'Good and dirty pairs with the good file higher');
+
+/** Good above dirty on held-out sets 9 to 14, each by the newest version the set was registered for. */
+const SHARES = [
+  SET9.values[BOARD_VERSIONS.findIndex((v) => v.version === LAST_TESTED)][0],
+  ...HELDOUT_LATER.filter((h) => h.pct).map((h) => h.pct[1]),
+].map(Math.round);
 
 const NEW_FILE_SHARES = `${Math.min(...SHARES)} to ${Math.max(...SHARES)}%`;
 
