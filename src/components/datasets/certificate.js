@@ -17,6 +17,12 @@ export const CERTIFICATE = {
   },
 };
 
+// The kinds of data assessments start with
+const ASSESSED_KINDS = new Set(['Tabular', 'Spreadsheets']);
+
+/** Whether a dataset's cards and lists say where its assessment stands: once it has one, or while a table waits for its own. */
+export const showsCertificate = (dataset) => Boolean(dataset.certificate) || ASSESSED_KINDS.has(dataset.modality);
+
 // A dataset says it carries an assessment only once one has been issued for
 // it, marked by `certificate: true` on its entry in src/data/datasets.js. The
 // kind of data isn't enough: a text dataset can still be waiting for its run,
