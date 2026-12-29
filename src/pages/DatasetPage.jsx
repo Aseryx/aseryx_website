@@ -246,7 +246,7 @@ const DatasetPage = () => {
 
             <ProfileSection
               id="certificate"
-              title="Quality certificate"
+              title="Aseryx Dataset Assessment"
               aside={<CertificateMark status={certificate.status} size={84} className="mt-6 text-ink" />}
             >
               <p className="max-w-[40rem] text-body-lg text-ink">{certificate.body}</p>

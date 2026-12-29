@@ -54,7 +54,7 @@ const Layer2 = () => (
           id="signal-wrong-labels"
           title="Wrong labels lower the model’s accuracy, and predictive signal falls with it"
           note="Two language models fine-tuned on the same 29 tables. At 80% wrong labels the signal reads higher than at 60%."
-          footer="From the 0.14 confirmation run of 8 December 2026: mean row accuracy on each training set, and the same sets appraised. No intervals. The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds, the other sets on one. Corrected 2026-12-22: labels written in quotes had been marked wrong."
+          footer="From the 0.14 confirmation run of 8 December 2026: mean row accuracy on each training set, and the same sets assessed. No intervals. The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds, the other sets on one. Corrected 2026-12-22: labels written in quotes had been marked wrong."
         >
           <WrongLabels />
         </ChartCard>

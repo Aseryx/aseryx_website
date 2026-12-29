@@ -195,7 +195,7 @@ const AppraisalPage = () => {
                     </ol>
                   ) : (
                     <p className="mt-3 text-body text-ink-secondary">
-                      Nothing stands out. List your dataset to get its quality certificate.
+                      Nothing stands out. List your dataset to get its Aseryx Dataset Assessment.
                     </p>
                   )}
                 </div>
@@ -216,7 +216,7 @@ const AppraisalPage = () => {
                 <p className="text-body-sm text-ink-muted">
                   A preview from your answers. It estimates readiness only. Your real readiness is worked out
                   from the dataset itself, and it never sets a price. A listed table with a label column also gets
-                  predictive signal on its certificate.
+                  predictive signal in its Aseryx Dataset Assessment.
                 </p>
               )}
               <div className="flex flex-wrap gap-3">

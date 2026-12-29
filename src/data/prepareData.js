@@ -1,7 +1,7 @@
 /**
  * How owners prepare a dataset before they list it, for the guide on the
  * Readiness preview page. The table and text lines follow what the Aseryx
- * engine reads and scores (appraisal 0.14: CSV, JSON and JSONL files read as
+ * engine reads and scores (assessment 0.14: CSV, JSON and JSONL files read as
  * tables, a header row, 100 rows to show a score, 400 to drop the
  * low-confidence mark) and the app's upload limits (about 8 GB a file; JSON
  * over 256 MB as JSONL). Text kept as records in those files is a table to
@@ -85,7 +85,7 @@ export const KINDS = [
     id: 'images',
     title: 'Images',
     scored: false,
-    status: 'Profile now, certificate to follow',
+    status: 'Profile now, assessment to follow',
     formats: [
       'JPEG or PNG. TIFF or camera RAW files as masters, if you keep them.',
       'Annotations in a standard format: COCO JSON, Pascal VOC XML or YOLO text files.',
@@ -104,7 +104,7 @@ export const KINDS = [
     id: 'video',
     title: 'Video',
     scored: false,
-    status: 'Profile now, certificate to follow',
+    status: 'Profile now, assessment to follow',
     formats: [
       'MP4 (H.264 or H.265) to deliver. ProRes or the camera’s own files as masters.',
       'State the resolution, frame rate, codec and whether there is audio.',
@@ -124,7 +124,7 @@ export const KINDS = [
     id: 'audio',
     title: 'Audio, speech and music',
     scored: false,
-    status: 'Profile now, certificate to follow',
+    status: 'Profile now, assessment to follow',
     formats: [
       'WAV or FLAC, lossless, at a stated sample rate and bit depth. MP3 only for previews.',
       'Music stems as separate files, aligned to the same start.',
@@ -143,7 +143,7 @@ export const KINDS = [
     id: '3d-motion',
     title: '3D and motion',
     scored: false,
-    status: 'Profile now, certificate to follow',
+    status: 'Profile now, assessment to follow',
     formats: [
       '3D models in glTF or GLB, USD, FBX or OBJ, with their texture and material maps.',
       'Motion capture in BVH, FBX or C3D.',

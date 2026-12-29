@@ -47,7 +47,7 @@ export const HOME_COPY = {
   steps: STEPS,
   datasets: {
     title: 'What you can license',
-    lede: 'Tabular data and databases, and text kept as records in CSV, JSON or JSONL, each with a quality certificate. Documents, footage, audio and 3D can show a profile now; certificates follow.',
+    lede: 'Tabular data and databases, and text kept as records in CSV, JSON or JSONL, each with an assessment. Documents, footage, audio and 3D can show a profile now; assessments follow.',
   },
   benchmarks: {
     title: 'Scored the same way, every time',
@@ -58,17 +58,17 @@ export const HOME_COPY = {
     {
       question: 'Who is it for?',
       answer:
-        'Anyone who owns a dataset AI companies need. Certificates work today for companies, labs and founders with tabular data, databases or text kept as records; for documents, and for makers, studios and robotics teams with footage, audio or 3D, certificates follow.',
+        'Anyone who owns a dataset AI companies need. Assessments work today for companies, labs and founders with tabular data, databases or text kept as records; for documents, and for makers, studios and robotics teams with footage, audio or 3D, assessments follow.',
     },
     { question: 'What does it cost?', answer: 'Nothing to list. Aseryx keeps 20% of each license, only when a team pays.' },
     {
       question: "How do teams know it’s good?",
       answer:
-        'Every dataset gets a quality certificate: what it contains and how clean and well-structured it is, worked out from that exact data. For a table with a label column, the certificate also shows predictive signal: how well its other columns predict the label. Teams can also run a threshold check before they pay: roughly what share of the data meets their conditions, and whether it passes.',
+        'Every table or database gets an assessment: what it contains and how clean and well-structured it is, worked out from that exact data. For a table with a label column, the assessment also shows predictive signal: how well its other columns predict the label. Teams can also run a threshold check before they pay: roughly what share of the data meets their conditions, and whether it passes.',
     },
     {
       question: 'Who sees my data?',
-      answer: 'Teams see the certificate and their threshold check results. Nothing else is shared until you approve an offer.',
+      answer: 'Teams see the assessment and their threshold check results. Nothing else is shared until you approve an offer.',
     },
     {
       question: 'How long does a license run?',
@@ -82,13 +82,13 @@ export const HOME_COPY = {
     {
       question: 'Can I list footage, audio or 3D?',
       answer:
-        'You can show a profile now. Certificates and full listings follow; they start with tabular data and databases.',
+        'You can show a profile now. Assessments and full listings follow; they start with tabular data and databases.',
     },
     { question: 'Is a team asking for my data?', answer: "If no team is asking for your kind of data yet, we’ll tell you." },
     {
       question: 'Where does my data sit?',
       answer:
-        "When you lock a dataset, Aseryx stores a locked copy of it. Only a team whose offer you approve can open it, and Aseryx can’t. Its quality certificate is worked out in a secure enclave and attested. The proof covers readiness, not predictive signal.",
+        "When you lock a dataset, Aseryx stores a locked copy of it. Only a team whose offer you approve can open it, and Aseryx can’t. Its assessment is worked out in a secure enclave and attested. The proof covers readiness, not predictive signal.",
     },
     { question: 'When can I start?', answer: 'Aseryx opens in beta soon. List your dataset now and get its profile ready.' },
   ],

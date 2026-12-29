@@ -13,7 +13,7 @@ import Changelog from './benchmarks/Changelog.jsx';
 import Closing from './benchmarks/Closing.jsx';
 
 /**
- * Benchmarks: how we test the appraisal. The page opens with the hero, then one band per layer.
+ * Benchmarks: how we test the assessment. The page opens with the hero, then one band per layer.
  * Layer 1, readiness (the proven score): the board under every version, the rank chart, known good against known dirty,
  * readiness against size, the cleaning pairs, the attack cases and readiness on new files. Layer 2, predictive signal:
  * pairs of clean training sets, accuracy under wrong labels, choosing training rows, and the flag for one column that

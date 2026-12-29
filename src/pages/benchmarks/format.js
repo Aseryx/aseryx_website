@@ -1,7 +1,7 @@
 
 
 /**
- * Benchmarks: how we test the appraisal. The page opens with both readings and the two research releases (Zenodo DOIs),
+ * Benchmarks: how we test the assessment. The page opens with both readings and the two research releases (Zenodo DOIs),
  * a summary card for each layer with a jump link, and the two-readings bridge; then the training data results (what choosing
  * training rows by predictive signal gained over a random choice, and where there was nothing to gain). Then one band per layer.
  * Layer 1, readiness (the proven score): the board by band, the cleaning pairs, the attack cases and the held-out sets,

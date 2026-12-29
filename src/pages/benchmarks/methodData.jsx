@@ -8,7 +8,7 @@ import { SOURCED, LAST_V, LAST_TESTED, FIRST_V, HELD_V } from './boardData.js';
 import { SET9_FILES } from './testData.jsx';
 
 export const RUN = [
-  { label: 'Live now', text: `Appraisal ${BOARD.version}, since ${BOARD.frozen}` },
+  { label: 'Live now', text: `Assessment ${BOARD.version}, since ${BOARD.frozen}` },
   {
     label: 'Board',
     text: `${ROWS.length} public tables in ${BOARD_FIELDS.length} industries; ${SOURCED} from OpenML and Hugging Face, ${ROWS.length - SOURCED} with no recorded download source`,

@@ -2,7 +2,7 @@ import CertificateMark from '../motion/certificate/CertificateMark.jsx';
 import { certificateFor } from './certificate.js';
 
 /**
- * Says whether a dataset carries a quality certificate yet: the seal and its
+ * Says whether a dataset carries an assessment yet: the seal and its
  * words, in the same chip as the modality on a card. A certified seal draws
  * itself in the first time it is seen.
  */

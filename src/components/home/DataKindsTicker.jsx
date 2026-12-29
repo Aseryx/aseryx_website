@@ -21,8 +21,8 @@ import {
 } from 'lucide-react';
 
 // The kinds of data owners bring, each with an icon for what it is. Those
-// that get a quality certificate today lead; footage, audio and 3D follow,
-// with certificates to come.
+// that get an assessment today lead; footage, audio and 3D follow,
+// with assessments to come.
 const KINDS = [
   { label: 'Company data', Icon: Building2 },
   { label: 'Reference corpora', Icon: BookOpen },

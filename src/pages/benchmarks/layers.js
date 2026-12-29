@@ -24,7 +24,7 @@ export const LAYERS = [
     rows: [
       ['Gives', 'A score from 0 to 100 and its band'],
       ['Checks', capital(list(CHECKS.map((c) => c.name.toLowerCase())))],
-      ['Trust', 'Proven for every appraisal; anyone can check the proof'],
+      ['Trust', 'Proven for every assessment; anyone can check the proof'],
     ],
     figures: [
       { value: pct(METHOD.marks.goodAboveDirtyPct), note: 'good above dirty, on files the rules were built on' },

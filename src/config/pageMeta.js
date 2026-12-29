@@ -31,17 +31,17 @@ export const PAGE_META = {
   '/datasets': {
     title: titled('AI training datasets with a profile you can check'),
     description:
-      'Datasets from the people and companies who own them. Each profile is approved by its owner and says whether it carries a quality certificate.',
+      'Datasets from the people and companies who own them. Each profile is approved by its owner and says whether it carries an Aseryx Dataset Assessment.',
   },
   '/benchmarks': {
-    title: titled('How we test the appraisal'),
+    title: titled('How we test the Aseryx Dataset Assessment'),
     description:
-      'How we test the appraisal on both layers: readiness on datasets labelled before scoring, signal against what models learn from damaged tables, and every version from 0.6 to 0.14 on the same files.',
+      'How we test the assessment on both layers: readiness on datasets labelled before scoring, signal against what models learn from damaged tables, and every version from 0.6 to 0.14 on the same files.',
   },
   '/buyers': {
     title: titled('License AI training data you can check first'),
     description:
-      "Know what you’re getting before you pay. Read the certificate’s readiness and predictive signal, run a threshold check, then make an offer. Payment is held until the owner approves.",
+      "Know what you’re getting before you pay. Read the Aseryx Dataset Assessment, run a threshold check, then make an offer. Payment is held until the owner approves.",
   },
   '/appraisal': {
     title: titled('See how ready your dataset is'),

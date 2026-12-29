@@ -6,7 +6,7 @@ import NumberFlow, { continuous } from '@number-flow/react';
  * A dataset's score on a dial: 40 dots round a ring, filled clockwise to the score, with the figure
  * in the middle (NumberFlow, tabular figures). Drawn in SVG in currentColor, so it follows the theme.
  *
- *   <ScoreDial score={dataset.score} above="Quality certificate" below="Score" />
+ *   <ScoreDial score={dataset.score} above="Dataset Assessment" below="Score" />
  *
  * The first time it scrolls into view, the dots fill and the figure rolls up from 0 together
  * (about 1.4 s). A dial already on screen when the page loads stays as it is, so nothing flashes;

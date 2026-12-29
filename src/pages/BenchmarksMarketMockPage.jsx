@@ -135,7 +135,7 @@ const rankGroups = (rows, keyOf, nameOf, minCount = 1) => {
 const LATEST = [
   {
     label: `Frozen ${BOARD.frozen}`,
-    text: `${BOARD_ROWS.length} datasets in ${BOARD_FIELDS.length} industries, scored with appraisal ${BOARD.version}.`,
+    text: `${BOARD_ROWS.length} datasets in ${BOARD_FIELDS.length} industries, scored with assessment ${BOARD.version}.`,
   },
   {
     label: 'Ranked',

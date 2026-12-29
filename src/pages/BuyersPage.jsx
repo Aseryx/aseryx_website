@@ -24,7 +24,7 @@ const BEFORE_AND_AFTER = [
     title: 'Before you pay',
     items: [
       {
-        title: 'The certificate',
+        title: 'The assessment',
         body: 'What the dataset contains and how clean and well-structured it is, worked out from that exact data. For a table with a label column, how well its other columns predict that label, from 0 to 100.',
       },
       { title: 'The facts', body: 'How big it is, how many duplicates it has and how complete it is.' },
@@ -53,7 +53,7 @@ const PROFILE_PARTS = [
   { to: `${SAMPLE}#specification`, title: 'Specification', body: 'What the dataset contains, how much there is, and how it was captured.' },
   { to: `${SAMPLE}#metadata`, title: 'Metadata', body: 'What is recorded alongside the data, as the owner describes it.' },
   { to: `${SAMPLE}#provenance`, title: 'Provenance', body: 'Who made it, who owns it, and what is confirmed or still being confirmed.' },
-  { to: `${SAMPLE}#certificate`, title: 'Quality certificate', body: 'Whether the dataset carries one yet. Profiles without one say so.' },
+  { to: `${SAMPLE}#certificate`, title: 'Dataset Assessment', body: 'Whether the dataset carries one yet. Profiles without one say so.' },
   { to: `${SAMPLE}#license`, title: 'License terms', body: 'Exclusive or not, the term, and how offers work.' },
   { to: `${SAMPLE}#limits`, title: 'Limits', body: 'What the data does not cover and what your team handles itself.' },
 ];
@@ -65,7 +65,7 @@ const BuyersPage = () => {
     <PageLayout>
       <PageHero
         title="Know what you’re getting before you pay"
-        lede="Read the quality certificate and run a threshold check, then make an offer. Your payment is held until the owner approves."
+        lede="Read the Aseryx Dataset Assessment and run a threshold check, then make an offer. Your payment is held until the owner approves."
         actions={
           <>
             <CtaButton action="exploreDatasets" />
@@ -128,8 +128,8 @@ const BuyersPage = () => {
             <SectionHeader
               id="certificate"
               layout="stack"
-              title="What the quality certificate checks"
-              lede="Readiness runs from 0 to 100 on five checks, worked out from that exact data, and the certificate shows where a table lost points. A table with a label column also shows predictive signal: how well its other columns predict the label. Readiness never sets the price."
+              title="What the assessment checks"
+              lede="Readiness runs from 0 to 100 on five checks, worked out from that exact data, and the assessment shows where a table lost points. A table with a label column also shows predictive signal: how well its other columns predict the label. Readiness never sets the price."
               action={<CtaButton action="seeBenchmarks" variant="standard" />}
               className="!mb-0"
             />
@@ -180,7 +180,7 @@ const BuyersPage = () => {
         <SectionHeader
           id="featured"
           title="Profiles open now"
-          lede="Owner-approved profiles you can read today. More open as owners finish their review. Each says whether it carries a quality certificate."
+          lede="Owner-approved profiles you can read today. More open as owners finish their review. Each says whether it carries an assessment."
           action={<CtaButton action="exploreDatasets" />}
         />
         <ul className="grid auto-rows-fr gap-6 md:grid-cols-2 xl:grid-cols-4">

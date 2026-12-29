@@ -119,7 +119,7 @@ const DatasetsPage = () => {
     <PageLayout>
       <PageHero
         title="Datasets with a profile you can check"
-        lede="Each profile shows what the dataset holds, how it was made and whether it carries a quality certificate. Its owner approves every line."
+        lede="Each profile shows what the dataset holds, how it was made and whether it carries an Aseryx Dataset Assessment. Its owner approves every line."
         actions={
           <>
             <CtaButton action="requestDataset" />
