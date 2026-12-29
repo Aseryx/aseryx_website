@@ -49,8 +49,8 @@ export const HOME_COPY = {
     lede: 'Tabular data and databases, and text kept as records in CSV, JSON or JSONL, each with an assessment. Documents, footage, audio and 3D can show a profile now; assessments follow.',
   },
   benchmarks: {
-    title: 'Scored the same way, every time',
-    lede: 'Two readings of every table: readiness for how ready the data is, and predictive signal for what a model can learn from it.',
+    title: 'How we assess a dataset',
+    lede: 'Readiness shows how clean and complete a table is, from 0 to 100. If the table has an answer column, predictive signal shows how well the other columns predict it.',
   },
   // The first four answer what owners ask first; the rest follow.
   faqs: [

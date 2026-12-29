@@ -7,7 +7,7 @@ import { signalReading } from '../benchmarks/signalReading.js';
 import { BOARD } from '../../data/readinessBoard.js';
 import { ROWS } from '../../data/boardRows.js';
 
-// One table per band, so the teaser shows the spread of the board rather than four ties at 100.
+// One table per score range, so the teaser shows the spread of the board rather than four ties at 100.
 // The same readiness board, run and colours as /benchmarks.
 const SPREAD = ['diabetes_indicators', '44_spambase', 'framingham', 'stroke'];
 const rows = SPREAD.map((key) => ROWS.find((r) => r.key === key)).filter(Boolean);
@@ -17,8 +17,8 @@ const signalLine = (signal) => (signal == null ? 'Predictive signal: not measure
 
 /** Coded moment: a slice of the readiness board. */
 const BenchmarkTeaser = () => (
-  <Card lift className="overflow-hidden" role="figure" aria-label="How we tested the score: an excerpt of the readiness ranking">
-    <MomentHeader label="How we tested the score" detail={BOARD.frozen} />
+  <Card lift className="overflow-hidden" role="figure" aria-label="Assessments of public datasets: four tables with their readiness and predictive signal">
+    <MomentHeader label="Assessments of public datasets" detail={BOARD.frozen} />
     <ul>
       {rows.map((t) => {
         const band = bandOf(t.score);
