@@ -18,8 +18,47 @@ const RankChart = ({ rows, columns, label, detail }) => {
   const vrx = (c) => VR.l + (c * (VR.W - VR.l - VR.r)) / (columns.length - 1);
   const places = columns.map((column) => placeBy(rows, column.value));
   const H = VR.top + rows.length * VR.row + 12;
-  // The dataset under the pointer is drawn last, so its line runs over the others
-  const order = on ? [...rows.filter((r) => r.key !== on), rows.find((r) => r.key === on)] : rows;
+  const drawRow = (r, lit = false) => {
+    const color = BAND_COLOR[r.tone];
+    const pts = places.map((col, c) => [vrx(c), vry(col.get(r.key).slot)]);
+    const d = pts.reduce((path, [x, y], i) => {
+      if (i === 0) return `M${x} ${y}`;
+      const [px, py] = pts[i - 1];
+      const mx = (px + x) / 2;
+      return `${path}C${mx} ${py} ${mx} ${y} ${x} ${y}`;
+    }, '');
+    return (
+      <>
+        <path d={d} fill="none" stroke="transparent" strokeWidth="16" />
+        <path d={d} fill="none" strokeWidth={lit ? 3 : 2} className={color.stroke} />
+        <text x={VR.l - 22} y={pts[0][1] + 4} textAnchor="end" fontSize="12" className={lit ? 'fill-ink' : 'fill-ink-secondary'}>
+          {clip(r.name, 32)}
+        </text>
+        {pts.map(([x, y], c) => {
+          const { rank } = places[c].get(r.key);
+          return (
+            <g
+              key={columns[c].version}
+              onPointerEnter={() =>
+                setTip({
+                  value: columns[c].show(r),
+                  name: r.name,
+                  detail: `${detail(r, columns[c])}: rank ${rank} of ${rows.length}`,
+                  style: tipAt(x, y, VR.W, H),
+                })
+              }
+            >
+              <circle cx={x} cy={y} r="12" className="fill-card" />
+              <circle cx={x} cy={y} r="10" className={color.fill} />
+              <text x={x} y={y + 4} textAnchor="middle" fontSize="11" fontWeight="600" className={color.num}>
+                {rank}
+              </text>
+            </g>
+          );
+        })}
+      </>
+    );
+  };
   return (
     // Starts at the left edge, so the dataset names are in view first.
     <ScrollX>
@@ -41,56 +80,25 @@ const RankChart = ({ rows, columns, label, detail }) => {
               </text>
             </g>
           ))}
-          {order.map((r) => {
-            const color = BAND_COLOR[r.tone];
-            const pts = places.map((col, c) => [vrx(c), vry(col.get(r.key).slot)]);
-            const d = pts.reduce((path, [x, y], i) => {
-              if (i === 0) return `M${x} ${y}`;
-              const [px, py] = pts[i - 1];
-              const mx = (px + x) / 2;
-              return `${path}C${mx} ${py} ${mx} ${y} ${x} ${y}`;
-            }, '');
-            const lit = on === r.key;
-            return (
-              <g
-                key={r.key}
-                opacity={on && !lit ? 0.2 : 1}
-                onPointerEnter={() => setOn(r.key)}
-                onPointerLeave={() => {
-                  setOn(null);
-                  setTip(null);
-                }}
-              >
-                <path d={d} fill="none" stroke="transparent" strokeWidth="16" />
-                <path d={d} fill="none" strokeWidth={lit ? 3 : 2} className={color.stroke} />
-                <text x={VR.l - 22} y={pts[0][1] + 4} textAnchor="end" fontSize="12" className={lit ? 'fill-ink' : 'fill-ink-secondary'}>
-                  {clip(r.name, 32)}
-                </text>
-                {pts.map(([x, y], c) => {
-                  const { rank } = places[c].get(r.key);
-                  return (
-                    <g
-                      key={columns[c].version}
-                      onPointerEnter={() =>
-                        setTip({
-                          value: columns[c].show(r),
-                          name: r.name,
-                          detail: `${detail(r, columns[c])}: rank ${rank} of ${rows.length}`,
-                          style: tipAt(x, y, VR.W, H),
-                        })
-                      }
-                    >
-                      <circle cx={x} cy={y} r="12" className="fill-card" />
-                      <circle cx={x} cy={y} r="10" className={color.fill} />
-                      <text x={x} y={y + 4} textAnchor="middle" fontSize="11" fontWeight="600" className={color.num}>
-                        {rank}
-                      </text>
-                    </g>
-                  );
-                })}
-              </g>
-            );
-          })}
+          {rows.map((r) => (
+            <g
+              key={r.key}
+              opacity={on === r.key ? 0 : on ? 0.2 : 1}
+              onPointerEnter={() => setOn(r.key)}
+              onPointerLeave={() => {
+                setOn(null);
+                setTip(null);
+              }}
+            >
+              {drawRow(r)}
+            </g>
+          ))}
+          {/* The dataset under the pointer is drawn again over the others; its own line stays in place to hold the pointer. */}
+          {on && (
+            <g pointerEvents="none" aria-hidden="true">
+              {drawRow(rows.find((r) => r.key === on), true)}
+            </g>
+          )}
         </svg>
         {tip && <Tip {...tip} />}
       </div>
