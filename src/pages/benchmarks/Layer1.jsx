@@ -122,11 +122,11 @@ const Layer1 = () => (
               />
             </ScrollX>
           </ChartCard>
-          <More label="More readiness charts: rank by version, readiness against size" className="rounded-2xl border border-border bg-card p-5">
+          <More label="More readiness charts: known good against known dirty by rank, readiness against size" className="rounded-2xl border border-border bg-card p-5">
             <div className="space-y-6">
               <ChartCard
                 id="chart-versions"
-                title="Rank by version"
+                title="Readiness rank of known-good and known-dirty datasets"
                 note={`The ${MOVERS.length} datasets whose rank moved most from ${FIRST_V} to ${LAST_V}. Point at a rank for its score.`}
                 shown={`${MOVERS.length} of ${LABELLED.length} labelled datasets`}
                 legend={
