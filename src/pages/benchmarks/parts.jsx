@@ -75,7 +75,23 @@ export const ChartCard = ({ id, title, note, shown, legend, footer, children }) 
   </Card>
 );
 
-/** A layer's heading band: what the layer does, beside its headline figures. */
+/** How a layer's reading is worked out, part by part. */
+const Formula = ({ title, note, parts }) => (
+  <div className="mt-10 border-t border-border pt-6">
+    <h3 className="text-heading-lg text-ink">{title}</h3>
+    <p className="mt-1 text-body text-ink-secondary">{note}</p>
+    <ol className={`mt-5 grid gap-3 sm:grid-cols-2 ${parts.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
+      {parts.map(([name, text]) => (
+        <li key={name} className="rounded-xl border border-border bg-card p-4">
+          <p className="text-body-lg font-semibold text-ink">{name}</p>
+          <p className="mt-1 text-body text-ink-secondary">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+);
+
+/** A layer's opening: what it does beside its headline figures, then how it is worked out. */
 export const LayerBand = ({ layer }) => (
   <Section tone="secondary" spacing="compact" aria-labelledby={layer.id}>
     <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-end">
@@ -104,6 +120,7 @@ export const LayerBand = ({ layer }) => (
         ))}
       </dl>
     </div>
+    <Formula {...layer.formula} />
   </Section>
 );
 

@@ -1,5 +1,6 @@
 import Section from '../../components/common/Section.jsx';
 import { BAND_COLOR, SIGNAL_COLOR } from '../../components/benchmarks/bandColor.js';
+import PAIRS from '../../data/cleanPairs.js';
 import CleanPairs from '../../components/benchmarks/CleanPairs.jsx';
 import WrongLabels from '../../components/benchmarks/WrongLabels.jsx';
 import PointScale from '../../components/benchmarks/PointScale.jsx';
@@ -8,6 +9,10 @@ import { SEPARATION, SELECTION } from '../../data/layerTests.js';
 import { LayerBand, ChartCard, Key } from './parts.jsx';
 import { LAYERS, GAIN1 } from './layers.js';
 import { fmt } from './format.js';
+
+// Pairs of clean sets where predictive signal made a call, and those where its pick trained the better model
+const CALLED = PAIRS.filter(([, , lead]) => lead !== null);
+const RIGHT = CALLED.filter(([, , , gain]) => gain > 0);
 
 const PICK_TESTS = [
   { label: 'Qwen3.5-2B', test: SELECTION.llm2 },
@@ -31,7 +36,7 @@ const Layer2 = () => (
         <ChartCard
           id="clean-pairs"
           title="Of two clean sets, the one with more predictive signal usually trains the better model"
-          note="Each mark is a pair of clean training sets; the pick is the one with more signal. Tree model; model score is AUC, or macro F1 with three or more classes."
+          note={`Right on ${RIGHT.length} of the ${CALLED.length} pairs it called, ${((100 * RIGHT.length) / CALLED.length).toFixed(1)}%. Each mark is one pair. Research release to follow.`}
           legend={
             <>
               <Key swatch={<span className={`h-2.5 w-2.5 rounded-full ${SIGNAL_COLOR.bg}`} />}>Picked the better set</Key>
@@ -42,7 +47,7 @@ const Layer2 = () => (
           }
           footer={
             <>
-              <p>Research release to follow. 220 pairs from 66 tables, registered before the run. Both sets of a pair score 90 or more on readiness and were scored on the same test rows. Up is the pick’s model score minus the other’s, on a square-root scale. A pair with no call has no pick, so a hash of its name says which set is taken from which.</p>
+              <p>220 pairs from 66 tables, registered before the run. The pick is the set with more signal. Tree model; model score is AUC, or macro F1 with three or more classes. Both sets of a pair score 90 or more on readiness and were scored on the same test rows. Up is the pick’s model score minus the other’s, on a square-root scale. A pair with no call has no pick, so a hash of its name says which set is taken from which.</p>
               <p className="mt-3">Predictive signal made a call on 194 pairs, 88.2%, and was right on 182, 93.8% (95% interval 89.0 to 97.9). One pair reads 0 on both sets, as both are below chance; the report calls it on the underlying AUC and counts it as picked wrong. By how the two sets differ: columns removed, 96.7% right on 167 pairs (93.8 to 99.3); values made less detailed, 100% on 35; a slice of the table, 46.2% on 18 (6.2 to 87.5). For a linear model the whole share is 87.0% (79.8 to 93.4).</p>
             </>
           }
@@ -53,7 +58,7 @@ const Layer2 = () => (
         <ChartCard
           id="signal-wrong-labels"
           title="Wrong labels lower the model’s accuracy, and predictive signal falls with it"
-          note="Two language models fine-tuned on the same 29 tables. At 80% wrong labels the signal reads higher than at 60%."
+          note="Two language models trained on the same 29 tables. At 80% wrong labels the signal reads higher than at 60%."
           footer="From the 0.14 confirmation run of 8 December 2026: mean row accuracy on each training set, and the same sets assessed. No intervals. The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds, the other sets on one. Corrected 2026-12-22: labels written in quotes had been marked wrong."
         >
           <WrongLabels />
@@ -61,7 +66,7 @@ const Layer2 = () => (
 
         <ChartCard
           id="selection-llm"
-          title="Training on the half predictive signal picks beat a random half and matched all the data"
+          title="Training on the half predictive signal picks beat a random half"
           note="Half of the pool’s blocks had 30% of labels wrong. Accuracy on 600 test questions from two tables; the scale does not start at zero."
           footer={
             <>

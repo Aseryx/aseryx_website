@@ -14,8 +14,9 @@ import Closing from './benchmarks/Closing.jsx';
 
 /**
  * Benchmarks: how we test the assessment. The page opens with the hero, then one band per layer.
- * Layer 1, readiness (the proven score): the board under every version, the rank chart, known good against known dirty,
- * readiness against size, the cleaning pairs, the attack cases and readiness on new files. Layer 2, predictive signal:
+ * Each layer opens with how it is worked out. Layer 1, readiness (the proven score): the cleaning pairs, the board under
+ * every version, known good against known dirty, the attack cases and readiness on new files, then the rank chart and
+ * readiness against size behind an expander. Layer 2, predictive signal:
  * pairs of clean training sets, accuracy under wrong labels, choosing training rows, and the flag for one column that
  * predicts the label. Then every other result behind one expander, a lookup of every dataset on the Dataset Readiness
  * Board, how the score works, how each test is run, the dated results and what comes next. The chart components live in

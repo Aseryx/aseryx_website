@@ -1,8 +1,7 @@
 import { RANK_AGREEMENT, SELECTION, LAYER1, SEPARATION } from '../../data/layerTests.js';
 import { CHECKS, METHOD } from '../../data/benchmarks.js';
 import HELDOUT_FILES from '../../data/heldoutFiles.js';
-import { LAST_V } from './boardData.js';
-import { capital, list, pct } from './format.js';
+import { pct } from './format.js';
 
 const SHARES = HELDOUT_FILES.map((s) => Math.round(s.share));
 
@@ -14,30 +13,44 @@ export const GAIN1 = (v) => `${v < 0 ? '-' : '+'}${Math.abs(v).toFixed(1)}`;
 
 export const GAIN = (v) => `${v < 0 ? '-' : '+'}${Math.abs(v).toFixed(3)}`;
 
-/** Each layer's job and its headline figures, every one from layerTests.js, readinessBoard.js or benchmarks.js. */
+/** Each layer's job, how it is worked out and its headline figures, every one from layerTests.js, readinessBoard.js or benchmarks.js. */
 export const LAYERS = [
   {
     id: 'readiness',
     eyebrow: 'Layer 1',
     title: 'Readiness',
-    lede: `Is the table clean and well-formed? ${LAST_V} on the board, the attack cases, the cleaning pairs and the held-out sets. Repeated rows lower it, though predictive signal reads the same.`,
+    lede: 'Is the table clean and well-formed?',
+    formula: {
+      title: 'What goes into it',
+      note: `${CHECKS.length} checks, multiplied together, so one bad part pulls the whole score down.`,
+      parts: CHECKS.map((c) => [c.name, c.asks]),
+    },
     rows: [
-      ['Gives', 'A score from 0 to 100 and its band'],
-      ['Checks', capital(list(CHECKS.map((c) => c.name.toLowerCase())))],
+      ['Gives', 'A score from 0 to 100'],
       ['Trust', 'Proven for every assessment; anyone can check the proof'],
     ],
     figures: [
       { value: pct(METHOD.marks.goodAboveDirtyPct), note: 'good above dirty, on files the rules were built on' },
       { value: NEW_FILE_SHARES, note: 'good above dirty, on new files, under earlier versions' },
       { value: `${LAYER1.attacks.property} of ${LAYER1.attacks.propertyOf}`, note: 'property attack cases held' },
-      { value: `${LAYER1.heldout.stabilityHeld} of ${LAYER1.heldout.stabilityDraws}`, note: "row samples keep their full file's band and score" },
+      { value: `${LAYER1.heldout.stabilityHeld} of ${LAYER1.heldout.stabilityDraws}`, note: "row samples land within 5 points of their full file's score" },
     ],
   },
   {
     id: 'signal',
     eyebrow: 'Layer 2',
     title: 'Predictive signal',
-    lede: 'What can a model learn from the table? Tested on models trained on real tables. Wrong labels lower it, though readiness can stay the same.',
+    lede: 'Can a model learn the answer column from the other columns?',
+    formula: {
+      title: 'How it is worked out',
+      note: 'A model is trained and tested on a sample of the rows.',
+      parts: [
+        ['Take the answer column', 'The one the owner names, or the one detected.'],
+        ['Train and test', 'Predict the answers from the other columns, five times, on rows held back.'],
+        ['Compare with chance', '0 is no better than guessing. 100 tells the answers apart every time.'],
+        ['Check each column alone', 'Flag any single column that nearly gives the answer away.'],
+      ],
+    },
     rows: [
       ['Gives', 'Predictive signal from 0 to 100, and whether one column predicts the answer'],
       ['Reads', 'The answer column you name, or the one detected'],
