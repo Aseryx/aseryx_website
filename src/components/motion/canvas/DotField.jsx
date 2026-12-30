@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../../../hooks/useMediaQuery.jsx';
+import { watchPointerOver } from '../watchPointerOver.js';
 
 /**
  * A slow field of dots on the cube's grid, for a section background.
@@ -410,14 +411,7 @@ export default function DotField({
       leftAt = performance.now();
       focus.ti = 0;
     }
-    function onPointer(e) {
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
-        leave();
-        return;
-      }
+    function over(x, y) {
       inside = true;
       focus.tx = x * dpr;
       focus.ty = y * dpr;
@@ -454,9 +448,7 @@ export default function DotField({
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
-    window.addEventListener('pointermove', onPointer, { passive: true });
-    document.documentElement.addEventListener('pointerleave', leave);
-    window.addEventListener('blur', leave);
+    const unwatch = watchPointerOver(canvas, over, leave);
     window.addEventListener('scroll', scrollFocus, { passive: true });
 
     return () => {
@@ -467,9 +459,7 @@ export default function DotField({
       scheme.removeEventListener('change', retheme);
       motion.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
-      window.removeEventListener('pointermove', onPointer);
-      document.documentElement.removeEventListener('pointerleave', leave);
-      window.removeEventListener('blur', leave);
+      unwatch();
       window.removeEventListener('scroll', scrollFocus);
     };
   }, [step, radius, coral, base, peak, twinkle, inkVar, signalVar, backgroundVar, reducedMotion]);

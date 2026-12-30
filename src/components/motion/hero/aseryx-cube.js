@@ -49,6 +49,16 @@ const DOTS = (() => {
   );
 })();
 
+// Dots that overlap at rest read as one bar, so they light as one; x, y is the bar's middle
+const BARS = DOTS.reduce((bars, dot) => {
+  const touches = (other) => Math.abs(other.x - dot.x) < DOT && Math.abs(other.y - dot.y) < DOT;
+  const joined = bars.filter((bar) => bar.some(touches));
+  return [...bars.filter((bar) => !joined.includes(bar)), [dot, ...joined.flat()]];
+}, []).map((dots) => {
+  const middle = (axis) => dots.reduce((sum, dot) => sum + dot[axis], 0) / dots.length;
+  return { dots, x: middle('x'), y: middle('y') };
+});
+
 // Where the dots start, in CSS px from the top of the hero: a strip just under the nav
 const STRIP = { top: 78, height: 44 };
 
@@ -61,6 +71,31 @@ const lerp = (a, b, f) => a + (b - a) * f;
 
 /** How far down a dot is, 0 to 1, for its fall's progress f: it speeds up, lands, and gives one small bounce. */
 const dropAt = (f) => (f < 0.72 ? (f / 0.72) ** 2 : 1 - 0.05 * Math.sin(((f - 0.72) / 0.28) * Math.PI));
+
+// The pointer's glow: its reach in mark units, and the seconds a dot takes to fade once the pointer has moved on
+const GLOW_RADIUS = 0.18 * VIEW.w;
+const GLOW_FADE = 0.5;
+
+/** A dark glow for every bar, to hand to stepGlow and drawFall. */
+export const createGlow = () => new Float64Array(BARS.length);
+
+/**
+ * Moves each bar's glow, 0 to 1, on by dt seconds: up to what the pointer gives it now, strongest under the pointer, or
+ * down towards dark. `at` is the pointer in mark units from the mark's centre, or null. Returns whether any bar changed.
+ */
+export const stepGlow = (glow, at, dt) => {
+  let changed = false;
+  BARS.forEach((bar, n) => {
+    const near = at ? smooth(clamp01(1.5 * (1 - Math.hypot(bar.x - at.x, bar.y - at.y) / GLOW_RADIUS))) : 0;
+    const next = Math.max(near, glow[n] - dt / GLOW_FADE);
+    if (next === glow[n]) return;
+    glow[n] = next;
+    changed = true;
+  });
+  return changed;
+};
+
+const addDot = (ctx, x, y, size) => ctx.roundRect(x - size / 2, y - size / 2, size, size, size * DOT_RADIUS);
 
 /** Keyhole outline in face space, grown outward by `off`. */
 const keyholePath = (ctx, off) => {
@@ -97,9 +132,10 @@ const drawKeyhole = (ctx, alpha) => {
  * One frame, t seconds in: the dots show in a strip across the top of the hero, slide over the mark's place, fall into
  * it, and the keyhole opens. From FALL_DURATION on, this is the mark at rest.
  *
- * ctx is in CSS px over the whole hero, `width` wide; the mark is centred on cx, cy at `scale` px a mark unit.
+ * ctx is in CSS px over the whole hero, `width` wide; the mark is centred on cx, cy at `scale` px a mark unit. A bar's
+ * `glow` blends it from `ink` to `brand`, in its place in the mark.
  */
-export const drawFall = (ctx, t, { ink, width, cx, cy, scale }) => {
+export const drawFall = (ctx, t, { ink, brand, glow, width, cx, cy, scale }) => {
   ctx.fillStyle = ink;
   for (const dot of DOTS) {
     const shown = clamp01((t - dot.startX * 0.25) / 0.3);
@@ -111,9 +147,18 @@ export const drawFall = (ctx, t, { ink, width, cx, cy, scale }) => {
     const size = DOT * scale * (0.5 + 0.5 * Math.max(across * 0.4, clamp01(fall * 1.6)));
     ctx.globalAlpha = shown * (0.35 + 0.65 * clamp01(fall * 2));
     ctx.beginPath();
-    ctx.roundRect(x - size / 2, y - size / 2, size, size, size * DOT_RADIUS);
+    addDot(ctx, x, y, size);
     ctx.fill();
   }
+  ctx.fillStyle = brand;
+  BARS.forEach(({ dots }, n) => {
+    if (!glow[n]) return;
+    ctx.globalAlpha = glow[n];
+    ctx.beginPath();
+    for (const dot of dots) addDot(ctx, cx + dot.x * scale, cy + dot.y * scale, DOT * scale);
+    ctx.fill();
+  });
+  ctx.fillStyle = ink;
   ctx.globalAlpha = 1;
   const keyhole = clamp01((t - 3.1) / 0.35);
   if (!keyhole) return;

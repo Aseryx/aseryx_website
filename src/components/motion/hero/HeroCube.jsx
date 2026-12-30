@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { prefersReducedMotion, useReducedMotion } from '../../../hooks/useMediaQuery.jsx';
-import { FALL_DURATION, VIEW, drawFall } from './aseryx-cube.js';
+import { watchPointerOver } from '../watchPointerOver.js';
+import { FALL_DURATION, VIEW, createGlow, drawFall, stepGlow } from './aseryx-cube.js';
 
 const MAX_PIXEL_RATIO = 2;
 
@@ -11,7 +12,8 @@ const MAX_PIXEL_RATIO = 2;
  * and this box may be positioned.
  *
  * Colour is the site's --ink, read again when the theme changes. The keyhole is cut out, so the hero's ground shows
- * through it. Under prefers-reduced-motion the finished cube is drawn at once and nothing moves.
+ * through it. Once the fall is over, dots near a mouse or pen over the cube turn --brand and fade back after it; frames
+ * run only while a dot is changing. Under prefers-reduced-motion the finished cube is drawn at once and nothing moves.
  */
 const HeroCube = ({ className = '' }) => {
   const boxRef = useRef(null);
@@ -22,7 +24,19 @@ const HeroCube = ({ className = '' }) => {
     const box = boxRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
+    const glow = createGlow();
+    let pointer = null; // in mark units from the mark's centre
+    let settled = false;
     let raf = 0;
+    let last = 0;
+    let ink = '';
+    let brand = '';
+
+    const readColours = () => {
+      const style = getComputedStyle(box);
+      ink = style.getPropertyValue('--ink').trim();
+      brand = style.getPropertyValue('--brand').trim();
+    };
 
     const draw = (t) => {
       const ratio = Math.min(MAX_PIXEL_RATIO, window.devicePixelRatio || 1);
@@ -37,7 +51,9 @@ const HeroCube = ({ className = '' }) => {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.clearRect(0, 0, hero.width, hero.height);
       drawFall(ctx, t, {
-        ink: getComputedStyle(box).getPropertyValue('--ink').trim(),
+        ink,
+        brand,
+        glow,
         width: hero.width,
         cx: slot.left - hero.left + slot.width / 2,
         cy: slot.top - hero.top + slot.height / 2,
@@ -46,29 +62,71 @@ const HeroCube = ({ className = '' }) => {
     };
 
     const drawAtRest = () => {
-      if (!raf) draw(FALL_DURATION);
+      if (settled) draw(FALL_DURATION);
     };
 
+    const light = (now) => {
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+      last = 0;
+      raf = 0;
+      if (!stepGlow(glow, pointer, dt)) return;
+      draw(FALL_DURATION);
+      last = now;
+      raf = requestAnimationFrame(light);
+    };
+    const wake = () => {
+      if (settled && !raf) raf = requestAnimationFrame(light);
+    };
+
+    readColours();
+    let unwatch = () => {};
     // The hook catches up a render later, so read the setting here too: the fall never starts under reduced motion
     if (reducedMotion || prefersReducedMotion()) {
+      settled = true;
       drawAtRest();
     } else {
       const start = performance.now();
       const tick = (now) => {
         const t = Math.max(0, now - start) / 1000;
         draw(Math.min(t, FALL_DURATION));
-        raf = t < FALL_DURATION ? requestAnimationFrame(tick) : 0;
+        if (t < FALL_DURATION) {
+          raf = requestAnimationFrame(tick);
+          return;
+        }
+        settled = true;
+        raf = 0;
+        wake();
       };
       raf = requestAnimationFrame(tick);
+
+      const out = () => {
+        if (!pointer) return;
+        pointer = null;
+        wake();
+      };
+      unwatch = watchPointerOver(
+        box,
+        (x, y, event) => {
+          // A finger has no hover
+          if (event.pointerType === 'touch') return;
+          pointer = { x: (x / box.clientWidth - 0.5) * VIEW.w, y: (y / box.clientHeight - 0.5) * VIEW.h };
+          wake();
+        },
+        out,
+      );
     }
 
     const resize = new ResizeObserver(drawAtRest);
     resize.observe(canvas);
     resize.observe(box);
-    const theme = new MutationObserver(drawAtRest);
+    const theme = new MutationObserver(() => {
+      readColours();
+      drawAtRest();
+    });
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     return () => {
       cancelAnimationFrame(raf);
+      unwatch();
       resize.disconnect();
       theme.disconnect();
     };
