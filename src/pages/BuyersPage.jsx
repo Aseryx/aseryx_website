@@ -25,7 +25,7 @@ const BEFORE_AND_AFTER = [
     items: [
       {
         title: 'The assessment',
-        body: 'What the dataset contains and how clean and well-structured it is, worked out from that exact data. For a table with an answer column, the one a model learns to predict, how well its other columns predict it, from 0 to 100.',
+        body: 'Made in a secure enclave: what the dataset contains and how clean and well-structured it is. For a table with an answer column, the one a model learns to predict, how well its other columns predict it, from 0 to 100.',
       },
       { title: 'The facts', body: 'How big it is, how many duplicates it has and how complete it is.' },
       {

@@ -16,7 +16,7 @@
 
 ## For AI companies
 
-- The assessment shows what a dataset contains and gives two readings, worked out from that exact data: readiness from 0 to 100 for how clean and well-structured it is and, for a table with an answer column (the one a model learns to predict), predictive signal, how well its other columns predict it, from 0 (chance) to 100.
+- The assessment is made in a secure enclave. It shows what a dataset contains and gives two readings: readiness from 0 to 100 for how clean and well-structured it is and, for a table with an answer column (the one a model learns to predict), predictive signal, how well its other columns predict it, from 0 (chance) to 100.
 - Where the owner allows it, on 100 rows or more, teams can run a threshold check before they pay: roughly what share of the data meets their conditions, and whether it passes.
 - Payment is held until 7 days after the owner approves. In those 7 days teams can check the data against the listing and their threshold check results; a dispute keeps the payment held until it is decided.
 

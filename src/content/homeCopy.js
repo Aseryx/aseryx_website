@@ -16,7 +16,7 @@ export const HOME_COPY = {
   proof: [
     {
       label: 'Dataset Assessment',
-      line: 'Worked out from your exact data. AI companies review it before they pay, without seeing the data.',
+      line: 'Made in a secure enclave. AI companies review it before they pay, without seeing the data.',
     },
     { label: 'You approve', line: 'You accept or decline each request.' },
     {

@@ -8,7 +8,7 @@ export const CERTIFICATE = {
   issued: {
     status: 'certified',
     label: 'Dataset Assessment',
-    body: 'What this dataset contains and how clean and well-structured it is, worked out from this exact data.',
+    body: 'What this dataset contains and how clean and well-structured it is.',
   },
   toFollow: {
     status: 'to-follow',

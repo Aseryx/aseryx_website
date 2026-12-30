@@ -97,8 +97,8 @@ const AppraisalPage = () => {
           <>
             Answer a few questions for a preview of your readiness: what is likely to score well, and what to fix first.
             <span className="mt-4 block text-body text-ink-muted">
-              This previews readiness only. The full Aseryx Dataset Assessment is worked out from your data, and adds
-              predictive signal if it has an answer column.
+              This previews readiness only. The full Aseryx Dataset Assessment is made in a secure enclave, and adds
+              predictive signal if your data has an answer column.
             </span>
           </>
         }
