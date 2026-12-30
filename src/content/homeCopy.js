@@ -102,7 +102,7 @@ export const HOME_COPY = {
     {
       question: 'Can I list footage, audio or 3D?',
       answer:
-        'You can show a profile now. Assessments and full listings follow; they start with tabular data and databases.',
+        'You can show a profile now. Full listings start with tabular data and databases, and other kinds follow.',
     },
     { question: 'Is a team asking for my data?', answer: "If no team is asking for your kind of data yet, we’ll tell you." },
     {
