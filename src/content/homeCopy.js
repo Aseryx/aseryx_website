@@ -8,7 +8,6 @@ export const HOME_COPY = {
   hero: {
     title: 'Secure dataset assessment for AI',
     lede: 'See how ready your table or database is for AI, and what a model can learn from it. When you want to license it, nothing is shared until you approve.',
-    previewLabel: 'Try the readiness preview',
   },
   // Assessment, approve, earn. Non-exclusive is answered in the questions.
   // Earn's heading is its figure, rolling into place: "You keep 80%" of every license.

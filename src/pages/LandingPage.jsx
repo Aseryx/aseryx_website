@@ -302,7 +302,7 @@ const LandingPage = () => {
               <p className="mt-6 max-w-[34rem] text-lede text-ink-soft [text-wrap:pretty]">{hero.lede}</p>
               {/* Stacked on phones, both as wide as the wider one; side by side from sm */}
               <div className="mt-10 grid w-fit gap-3 sm:flex sm:w-auto sm:flex-wrap">
-                <CtaButton action="previewScore" label={hero.previewLabel} size="lg" />
+                <CtaButton action="previewScore" size="lg" />
                 <CtaButton action="listDataset" variant="standard" size="lg" />
               </div>
             </div>
