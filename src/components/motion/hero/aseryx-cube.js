@@ -7,6 +7,8 @@
  *
  * The mark's box is VIEW, in mark units, centred on 0, 0.
  */
+import { clamp01, smooth } from './ease.js';
+import { nearness, stepGlows } from './glow.js';
 
 const GRID = 100;
 const DOT = 35;
@@ -65,35 +67,23 @@ const STRIP = { top: 78, height: 44 };
 /** Seconds from the first dot showing to the finished mark. */
 export const FALL_DURATION = 3.45;
 
-const clamp01 = (x) => Math.max(0, Math.min(1, x));
-const smooth = (x) => x * x * (3 - 2 * x);
 const lerp = (a, b, f) => a + (b - a) * f;
 
 /** How far down a dot is, 0 to 1, for its fall's progress f: it speeds up, lands, and gives one small bounce. */
 const dropAt = (f) => (f < 0.72 ? (f / 0.72) ** 2 : 1 - 0.05 * Math.sin(((f - 0.72) / 0.28) * Math.PI));
 
-// The pointer's glow: its reach in mark units, and the seconds a dot takes to fade once the pointer has moved on
+// The reach of the pointer's light, in mark units
 const GLOW_RADIUS = 0.18 * VIEW.w;
-const GLOW_FADE = 0.5;
 
 /** A dark glow for every bar, to hand to stepGlow and drawFall. */
 export const createGlow = () => new Float64Array(BARS.length);
 
 /**
- * Moves each bar's glow, 0 to 1, on by dt seconds: up to what the pointer gives it now, strongest under the pointer, or
- * down towards dark. `at` is the pointer in mark units from the mark's centre, or null. Returns whether any bar changed.
+ * Moves each bar's light on by dt seconds. `at` is the pointer in mark units from the mark's centre, or null. Returns
+ * whether any bar changed.
  */
-export const stepGlow = (glow, at, dt) => {
-  let changed = false;
-  BARS.forEach((bar, n) => {
-    const near = at ? smooth(clamp01(1.5 * (1 - Math.hypot(bar.x - at.x, bar.y - at.y) / GLOW_RADIUS))) : 0;
-    const next = Math.max(near, glow[n] - dt / GLOW_FADE);
-    if (next === glow[n]) return;
-    glow[n] = next;
-    changed = true;
-  });
-  return changed;
-};
+export const stepGlow = (glow, at, dt) =>
+  stepGlows(glow, dt, (n) => (at ? nearness(BARS[n].x - at.x, BARS[n].y - at.y, GLOW_RADIUS) : 0));
 
 const addDot = (ctx, x, y, size) => ctx.roundRect(x - size / 2, y - size / 2, size, size, size * DOT_RADIUS);
 
@@ -162,7 +152,9 @@ export const drawFall = (ctx, t, { ink, brand, glow, width, cx, cy, scale }) => 
   ctx.globalAlpha = 1;
   const keyhole = clamp01((t - 3.1) / 0.35);
   if (!keyhole) return;
+  ctx.save();
   ctx.translate(cx, cy);
   ctx.scale(scale, scale);
   drawKeyhole(ctx, keyhole);
+  ctx.restore();
 };

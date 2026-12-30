@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import PageLayout from '../components/layout/PageLayout.jsx';
 import CtaButton from '../components/common/CtaButton.jsx';
 import HeroCube from '../components/motion/hero/HeroCube.jsx';
+import { CELL } from '../components/motion/hero/hero-grid.js';
 import { HOME_COPY } from '../content/homeCopy.js';
 import ProofStrip from '../components/home/ProofStrip.jsx';
 import Founders from '../components/home/Founders.jsx';
@@ -277,11 +278,11 @@ function HowPathInteractive({ steps: PATH_STEPS, title }) {
   );
 }
 
-// The hero's ground: the site's cell grid, at 60px
+// The hero's ground: the site's cell grid, which HeroCube lights under the pointer
 const HERO_CELLS = {
   backgroundImage:
     'linear-gradient(to right, var(--border-light) 1px, transparent 1px), linear-gradient(to bottom, var(--border-light) 1px, transparent 1px)',
-  backgroundSize: '60px 60px',
+  backgroundSize: `${CELL}px ${CELL}px`,
 };
 
 const LandingPage = () => {

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { prefersReducedMotion, useReducedMotion } from '../../../hooks/useMediaQuery.jsx';
 import { watchPointerOver } from '../watchPointerOver.js';
 import { FALL_DURATION, VIEW, createGlow, drawFall, stepGlow } from './aseryx-cube.js';
+import { createGridGlow, drawGridGlow, stepGridGlow } from './hero-grid.js';
 
 const MAX_PIXEL_RATIO = 2;
 
@@ -12,8 +13,9 @@ const MAX_PIXEL_RATIO = 2;
  * and this box may be positioned.
  *
  * Colour is the site's --ink, read again when the theme changes. The keyhole is cut out, so the hero's ground shows
- * through it. Once the fall is over, dots near a mouse or pen over the cube turn --brand and fade back after it; frames
- * run only while a dot is changing. Under prefers-reduced-motion the finished cube is drawn at once and nothing moves.
+ * through it. Once the fall is over, a mouse or pen over the hero lights what is near it in --brand: the cube's dots, and
+ * the grid behind (hero-grid.js). The light fades after the pointer, and frames run only while it is changing. Under
+ * prefers-reduced-motion the finished cube is drawn at once and nothing moves.
  */
 const HeroCube = ({ className = '' }) => {
   const boxRef = useRef(null);
@@ -25,7 +27,8 @@ const HeroCube = ({ className = '' }) => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     const glow = createGlow();
-    let pointer = null; // in mark units from the mark's centre
+    let grid = createGridGlow(0, 0);
+    let pointer = null; // in the hero, CSS px
     let settled = false;
     let raf = 0;
     let last = 0;
@@ -38,27 +41,32 @@ const HeroCube = ({ className = '' }) => {
       brand = style.getPropertyValue('--brand').trim();
     };
 
-    const draw = (t) => {
-      const ratio = Math.min(MAX_PIXEL_RATIO, window.devicePixelRatio || 1);
+    // Where the mark goes in the hero; the grid is laid out again when the hero changes size
+    const measure = () => {
       const hero = canvas.getBoundingClientRect();
       const slot = box.getBoundingClientRect();
-      const width = Math.round(hero.width * ratio);
-      const height = Math.round(hero.height * ratio);
+      if (grid.width !== hero.width || grid.height !== hero.height) grid = createGridGlow(hero.width, hero.height);
+      return {
+        width: hero.width,
+        height: hero.height,
+        cx: slot.left - hero.left + slot.width / 2,
+        cy: slot.top - hero.top + slot.height / 2,
+        scale: slot.width / VIEW.w,
+      };
+    };
+
+    const draw = (t, layout = measure()) => {
+      const ratio = Math.min(MAX_PIXEL_RATIO, window.devicePixelRatio || 1);
+      const width = Math.round(layout.width * ratio);
+      const height = Math.round(layout.height * ratio);
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
       }
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      ctx.clearRect(0, 0, hero.width, hero.height);
-      drawFall(ctx, t, {
-        ink,
-        brand,
-        glow,
-        width: hero.width,
-        cx: slot.left - hero.left + slot.width / 2,
-        cy: slot.top - hero.top + slot.height / 2,
-        scale: slot.width / VIEW.w,
-      });
+      ctx.clearRect(0, 0, layout.width, layout.height);
+      drawFall(ctx, t, { ink, brand, glow, ...layout });
+      drawGridGlow(ctx, grid, brand);
     };
 
     const drawAtRest = () => {
@@ -69,8 +77,12 @@ const HeroCube = ({ className = '' }) => {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = 0;
       raf = 0;
-      if (!stepGlow(glow, pointer, dt)) return;
-      draw(FALL_DURATION);
+      const layout = measure();
+      const { cx, cy, scale } = layout;
+      const cubeChanged = stepGlow(glow, pointer && { x: (pointer.x - cx) / scale, y: (pointer.y - cy) / scale }, dt);
+      const gridChanged = stepGridGlow(grid, pointer, dt);
+      if (!cubeChanged && !gridChanged) return;
+      draw(FALL_DURATION, layout);
       last = now;
       raf = requestAnimationFrame(light);
     };
@@ -105,11 +117,11 @@ const HeroCube = ({ className = '' }) => {
         wake();
       };
       unwatch = watchPointerOver(
-        box,
+        canvas,
         (x, y, event) => {
           // A finger has no hover
           if (event.pointerType === 'touch') return;
-          pointer = { x: (x / box.clientWidth - 0.5) * VIEW.w, y: (y / box.clientHeight - 0.5) * VIEW.h };
+          pointer = { x, y };
           wake();
         },
         out,
