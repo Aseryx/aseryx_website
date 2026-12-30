@@ -6,23 +6,22 @@ import { STEPS } from '../data/steps.js';
  */
 export const HOME_COPY = {
   hero: {
-    title: 'Secure data licensing for AI',
-    lede: 'License your data to AI companies. Every table or database gets an Aseryx Dataset Assessment that teams review before anything is shared.',
-    // Second door, for AI companies (a key in src/config/ctas.js)
-    secondaryAction: 'exploreDatasets',
+    title: 'Secure dataset assessment for AI',
+    lede: 'See how ready your table or database is for AI, and what a model can learn from it. When you want to license it, nothing is shared until you approve.',
+    previewLabel: 'Try the readiness preview',
   },
-  // Earn, approve, assessment. Non-exclusive is answered in the questions.
+  // Assessment, approve, earn. Non-exclusive is answered in the questions.
   // Earn's heading is its figure, rolling into place: "You keep 80%" of every license.
   proof: [
+    {
+      label: 'Dataset Assessment',
+      line: 'Worked out in a secure enclave. AI companies review it before they pay, without seeing the data.',
+    },
+    { label: 'You approve', line: 'Nothing is shared until you approve a request.' },
     {
       label: 'Earn',
       figure: { value: 80, prefix: 'You keep ', suffix: '%' },
       line: 'of every license. Aseryx earns only when a team pays.',
-    },
-    { label: 'You approve', line: 'Nothing is shared until you approve a request.' },
-    {
-      label: 'Dataset Assessment',
-      line: 'Worked out in a secure enclave. AI companies review it before they pay, without seeing the data.',
     },
   ],
   howTitle: 'Three steps to a paid license',

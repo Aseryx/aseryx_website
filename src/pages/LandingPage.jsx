@@ -302,8 +302,8 @@ const LandingPage = () => {
               <p className="mt-6 max-w-[34rem] text-lede text-ink-soft [text-wrap:pretty]">{hero.lede}</p>
               {/* Stacked on phones, both as wide as the wider one; side by side from sm */}
               <div className="mt-10 grid w-fit gap-3 sm:flex sm:w-auto sm:flex-wrap">
-                <CtaButton action="listDataset" size="lg" />
-                <CtaButton action={hero.secondaryAction} variant="standard" size="lg" />
+                <CtaButton action="previewScore" label={hero.previewLabel} size="lg" />
+                <CtaButton action="listDataset" variant="standard" size="lg" />
               </div>
             </div>
             <HeroCube className="order-first mx-auto w-[11.5rem] sm:w-56 lg:order-none lg:w-full lg:max-w-[21rem]" />
