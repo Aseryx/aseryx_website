@@ -129,7 +129,7 @@ const BuyersPage = () => {
               id="certificate"
               layout="stack"
               title="What the assessment checks"
-              lede="Readiness runs from 0 to 100 on five checks, worked out from that exact data, and the assessment shows where a table lost points. A table with an answer column also shows predictive signal: how well its other columns predict it. Readiness never sets the price."
+              lede="Readiness runs from 0 to 100 on five checks, and the assessment shows where a table lost points. A table with an answer column also shows predictive signal: how well its other columns predict it. Readiness never sets the price."
               action={<CtaButton action="seeBenchmarks" variant="standard" />}
               className="!mb-0"
             />
@@ -145,7 +145,7 @@ const BuyersPage = () => {
         <SectionHeader
           id="profile-parts"
           title="What every profile holds"
-          lede="The same sections on every dataset, so you can compare before you ask for access. Each one opens in a real profile."
+          lede="The same sections on every dataset, so you can compare before you ask for access."
         />
         <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {PROFILE_PARTS.map((part) => (

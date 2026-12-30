@@ -18,7 +18,7 @@ export const HOME_COPY = {
       label: 'Dataset Assessment',
       line: 'Worked out from your exact data. AI companies review it before they pay, without seeing the data.',
     },
-    { label: 'You approve', line: 'Nothing is shared until you approve a request.' },
+    { label: 'You approve', line: 'You accept or decline each request.' },
     {
       label: 'Earn',
       figure: { value: 80, prefix: 'You keep ', suffix: '%' },
@@ -83,7 +83,7 @@ export const HOME_COPY = {
     {
       question: "How do teams know it’s good?",
       answer:
-        'Every table or database gets an assessment: what it contains and how clean and well-structured it is, worked out from that exact data. For a table with an answer column, the one a model learns to predict, the assessment also shows predictive signal: how well its other columns predict it. If you allow it, teams can also run a threshold check on 100 rows or more before they pay: roughly what share of the data meets their conditions, and whether it passes.',
+        'Every table or database gets an assessment: what it contains and how clean and well-structured it is. For a table with an answer column, the one a model learns to predict, the assessment also shows predictive signal: how well its other columns predict it. If you allow it, teams can also run a threshold check on 100 rows or more before they pay: roughly what share of the data meets their conditions, and whether it passes.',
     },
     {
       question: 'Who sees my data?',
@@ -114,7 +114,6 @@ export const HOME_COPY = {
   ],
   close: {
     title: 'Start with one dataset.',
-    lede: 'Nothing is shared until you approve.',
     secondaryAction: 'previewScore',
   },
 };

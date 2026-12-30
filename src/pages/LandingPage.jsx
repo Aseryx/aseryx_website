@@ -407,7 +407,6 @@ const LandingPage = () => {
         id="home-close"
         field
         title={copy.close.title}
-        lede={copy.close.lede}
         actions={
           <>
             <CtaButton action="listDataset" size="lg" />
