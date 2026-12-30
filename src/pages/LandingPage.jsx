@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import PageLayout from '../components/layout/PageLayout.jsx';
 import CtaButton from '../components/common/CtaButton.jsx';
+import { CTA } from '../config/ctas.js';
 import HeroCube from '../components/motion/hero/HeroCube.jsx';
 import { CELL } from '../components/motion/hero/hero-grid.js';
 import { HOME_COPY } from '../content/homeCopy.js';
@@ -305,6 +307,12 @@ const LandingPage = () => {
                 <CtaButton action="previewScore" size="lg" />
                 <CtaButton action="listDataset" variant="standard" size="lg" />
               </div>
+              <p className="mt-5 text-body-sm text-ink-muted">
+                {hero.datasetsPrompt}{' '}
+                <Link to={CTA.exploreDatasets.to} className="font-medium text-ink underline underline-offset-4">
+                  {CTA.exploreDatasets.label}
+                </Link>
+              </p>
             </div>
             <HeroCube className="order-first mx-auto w-[11.5rem] sm:w-56 lg:order-none lg:w-full lg:max-w-[21rem]" />
           </div>
