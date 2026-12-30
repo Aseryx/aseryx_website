@@ -7,7 +7,7 @@ import { STEPS } from '../data/steps.js';
 export const HOME_COPY = {
   hero: {
     title: 'Secure data licensing for AI',
-    lede: 'Aseryx is where owners license their data to AI companies. Every table or database gets an Aseryx Dataset Assessment that teams review before anything is shared.',
+    lede: 'License your data to AI companies. Every table or database gets an Aseryx Dataset Assessment that teams review before anything is shared.',
     // Second door, for AI companies (a key in src/config/ctas.js)
     secondaryAction: 'exploreDatasets',
   },
