@@ -24,7 +24,7 @@ const titled = (name) => `${name} | Aseryx`;
 /** Per-route SEO metadata used by usePageMeta and the prerender script */
 export const PAGE_META = {
   '/': {
-    title: 'Aseryx | Dataset assessment and licensing for AI',
+    title: 'Aseryx | Secure dataset assessment and licensing for AI',
     description:
       'Aseryx is where owners assess their data and license it to AI companies. Nothing is shared until the owner approves.',
   },
