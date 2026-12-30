@@ -145,7 +145,9 @@ const DatasetPage = () => {
           <p className="mx-auto mt-6 max-w-[38rem] text-lede text-ink-secondary">{profile?.lede ?? summary}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <CtaButton action="registerInterest" href={buyerAccessFor(dataset.slug)} />
-            <CtaButton action="runThresholdCheck" href={buyerAccessFor(dataset.slug)} variant="standard" />
+            {dataset.certificate && (
+              <CtaButton action="runThresholdCheck" href={buyerAccessFor(dataset.slug)} variant="standard" />
+            )}
           </div>
 
           {/* Four facts sit in one row; three or six in rows of three */}
@@ -281,11 +283,15 @@ const DatasetPage = () => {
 
       <PageClose
         id="ask"
-        title="Check the data before you pay"
-        lede="Run a threshold check to see roughly what share of the data meets your conditions, and whether it passes, then ask for a license."
+        title={dataset.certificate ? 'Check the data before you pay' : 'Want to license this dataset?'}
+        lede={
+          dataset.certificate
+            ? 'If the owner allows it, run a threshold check to see roughly what share of the data meets your conditions, and whether it passes, then ask for a license.'
+            : 'Register your interest.'
+        }
         actions={
           <>
-            <CtaButton action="runThresholdCheck" href={buyerAccessFor(slug)} />
+            <CtaButton action={dataset.certificate ? 'runThresholdCheck' : 'registerInterest'} href={buyerAccessFor(slug)} />
             <CtaButton action="exploreDatasets" variant="standard" />
           </>
         }
