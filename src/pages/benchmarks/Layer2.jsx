@@ -47,7 +47,7 @@ const Layer2 = () => (
           }
           footer={
             <>
-              <p>220 pairs from 66 tables, registered before the run. The pick is the set with more signal. Tree model; model score is AUC, or macro F1 with three or more classes. Both sets of a pair score 90 or more on readiness and were scored on the same test rows. Up is the pick’s model score minus the other’s, on a square-root scale. A pair with no call has no pick, so a hash of its name says which set is taken from which.</p>
+              <p>220 pairs from 66 tables, registered before the run. The pick is the set with more signal. Tree model; model score is AUC, or macro F1 with three or more classes. Both readings were taken on the training sets themselves, of at most 7,000 rows, not on whole tables. Both sets of a pair score 90 or more on readiness and were scored on the same test rows. Up is the pick’s model score minus the other’s, on a square-root scale. A pair with no call has no pick, so a hash of its name says which set is taken from which.</p>
               <p className="mt-3">Predictive signal made a call on 194 pairs, 88.2%, and was right on 182, 93.8% (95% interval 89.0 to 97.9). One pair reads 0 on both sets, as both are below chance; the report calls it on the underlying AUC and counts it as picked wrong. By how the two sets differ: columns removed, 96.7% right on 167 pairs (93.8 to 99.3); values made less detailed, 100% on 35; a slice of the table, 46.2% on 18 (6.2 to 87.5). For a linear model the whole share is 87.0% (79.8 to 93.4).</p>
             </>
           }
@@ -59,7 +59,7 @@ const Layer2 = () => (
           id="signal-wrong-labels"
           title="Wrong labels lower the model’s accuracy, and predictive signal falls with it"
           note="Two language models trained on the same 29 tables. At 80% wrong labels the signal reads higher than at 60%."
-          footer="From the 0.14 confirmation run of 8 December 2026: mean row accuracy on each training set, and the same sets assessed. No intervals. The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds, the other sets on one. Corrected 2026-12-22: labels written in quotes had been marked wrong."
+          footer="From the 0.14 confirmation run of 8 December 2026: mean row accuracy on each training set, and the same sets assessed. No intervals. The clean sets and wrong labels at 30% (both models), 60% and 80% (1.7B) ran on two seeds, the other sets on one. Predictive signal was read from each training set itself. Corrected 2026-12-22: labels written in quotes had been marked wrong."
         >
           <WrongLabels />
         </ChartCard>
@@ -94,7 +94,7 @@ const Layer2 = () => (
           footer={
             <>
               <p>
-                A copy of the label was planted as a number column and as a text column in {SEPARATION.planted.of} tables; {SEPARATION.planted.flagged} were flagged for each copy, and the three missed have a smallest class of one row. The flag also stayed off on both sides of {SEPARATION.pairSides.of / 2} CleanML pairs, and fired on {SEPARATION.realFiles.flagged} of {fmt(SEPARATION.realFiles.of)} real files.
+                A copy of the label was planted as a number column and as a text column in {SEPARATION.planted.of} tables; {SEPARATION.planted.flagged} were flagged for each copy, and the three missed have a smallest class of one row. The flag also stayed off on both sides of {SEPARATION.pairSides.of / 2} CleanML pairs, and fired on {SEPARATION.realFiles.flagged} of {fmt(SEPARATION.realFiles.of)} real files. Predictive signal reads at most 20,000 rows of a file.
               </p>
               <p className="mt-3">
                 Tracing those, {SEPARATION.traceKinds.key} are a key or an order that tracks the label, {SEPARATION.traceKinds.faultyLabel} a faulty saved label and {SEPARATION.traceKinds.feature} a real strong feature. The flag cannot tell a key from a copy.

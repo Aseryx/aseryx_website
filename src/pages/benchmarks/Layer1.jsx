@@ -41,7 +41,7 @@ const Layer1 = () => (
                 <Key swatch={<span className={`h-3 w-3 rounded-full ${BAND_COLOR.ready.bg}`} />}>Cleaned copy, coloured by score</Key>
               </>
             }
-            footer={`${PAIRS.filter((p) => p.src === 'Raha').length} pairs are from Raha and ${PAIRS.filter((p) => p.src === 'CleanML').length} from CleanML. A second set, not these pairs: in the release's research table, on the ${LAYER1.cleanml.counted} of ${LAYER1.cleanml.pairs} CleanML pairs with enough damage to count, the fall in score follows the share of cells the authors changed with a rank correlation of ${LAYER1.cleanml.rankCorrelation} (0.13: ${LAYER1.cleanml.before}). A cleaned copy can still score low: the authors fixed the errors they listed, and the score counts every problem it finds. Level pairs: ${list(
+            footer={`${PAIRS.filter((p) => p.src === 'Raha').length} pairs are from Raha and ${PAIRS.filter((p) => p.src === 'CleanML').length} from CleanML. A second set, not these pairs: in the release's research table, on the ${LAYER1.cleanml.counted} of ${LAYER1.cleanml.pairs} CleanML pairs with enough damage to count, the fall in score follows the share of cells the authors changed with a rank correlation of ${LAYER1.cleanml.rankCorrelation} (0.13: ${LAYER1.cleanml.before}). That table reads only the training part of each pair, 70% of the rows after a cap of 10,000; this chart reads whole files. A cleaned copy can still score low: the authors fixed the errors they listed, and the score counts every problem it finds. Level pairs: ${list(
               PAIRS_LEVEL.map((p) => `${p.name} (${p.errors})`)
             )}. ${BOARD_PAIRS.length - PAIRS.length} more pairs, whose errors the benchmarks didn't label, aren't counted.`}
           >

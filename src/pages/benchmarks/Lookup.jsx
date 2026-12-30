@@ -174,7 +174,7 @@ export const Lookup = () => {
         </ScrollX>
       )}
       <p className="mt-4 max-w-prose text-body-sm text-ink-muted">
-        Predictive signal is how well a model predicts the declared answer column from the other columns, from 0 (chance) to 100, read from the released assessment at one sample key. {SIGNAL_MEASURED} datasets have one.
+        Predictive signal is how well a model predicts the declared answer column from the other columns, from 0 (chance) to 100, read from the released assessment at one sample key, on at most 20,000 rows of each file. {SIGNAL_MEASURED} datasets have one.
       </p>
       {rows.length > FIRST && (
         <div className="mt-4">

@@ -54,7 +54,7 @@ const AllResults = () => (
             aseryx_research
             <span className="sr-only"> (opens in new tab)</span>
           </a>
-          .
+          . The three tables below read training sets and damaged copies of them, not whole tables.
         </p>
 
         <Table

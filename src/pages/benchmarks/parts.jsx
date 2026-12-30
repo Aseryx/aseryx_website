@@ -75,23 +75,7 @@ export const ChartCard = ({ id, title, note, shown, legend, footer, children }) 
   </Card>
 );
 
-/** How a layer's reading is worked out, part by part. */
-const Formula = ({ title, note, parts }) => (
-  <div className="mt-10 border-t border-border pt-6">
-    <h3 className="text-heading-lg text-ink">{title}</h3>
-    <p className="mt-1 text-body text-ink-secondary">{note}</p>
-    <ol className={`mt-5 grid gap-3 sm:grid-cols-2 ${parts.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
-      {parts.map(([name, text]) => (
-        <li key={name} className="rounded-xl border border-border bg-card p-4">
-          <p className="text-body-lg font-semibold text-ink">{name}</p>
-          <p className="mt-1 text-body text-ink-secondary">{text}</p>
-        </li>
-      ))}
-    </ol>
-  </div>
-);
-
-/** A layer's opening: what it does beside its headline figures, then how it is worked out. */
+/** A layer's opening: the question it answers beside its headline figures. */
 export const LayerBand = ({ layer }) => (
   <Section tone="secondary" spacing="compact" aria-labelledby={layer.id}>
     <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-end">
@@ -101,14 +85,6 @@ export const LayerBand = ({ layer }) => (
           {layer.title}
         </h2>
         <p className="mt-4 max-w-xl text-lede text-ink-secondary">{layer.lede}</p>
-        <dl className="mt-5 divide-y divide-border-light border-t border-border-light">
-          {layer.rows.map(([term, text]) => (
-            <div key={term} className="grid grid-cols-[4.5rem_1fr] gap-4 py-2.5">
-              <dt className="text-body-sm text-ink-muted">{term}</dt>
-              <dd className="text-body-sm text-ink">{text}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
       <dl className={`grid grid-cols-2 gap-x-6 gap-y-6 ${layer.figures.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4 lg:grid-cols-2'}`}>
         {layer.figures.map((f) => (
@@ -120,7 +96,6 @@ export const LayerBand = ({ layer }) => (
         ))}
       </dl>
     </div>
-    <Formula {...layer.formula} />
   </Section>
 );
 

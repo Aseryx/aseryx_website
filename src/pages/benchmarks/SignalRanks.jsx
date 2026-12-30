@@ -53,7 +53,7 @@ const SignalRanks = () => (
             <Key swatch={<span className={`h-0.5 w-4 rounded-full ${BAND_COLOR.serious.bg}`} />}>{GROUP.weak}</Key>
           </>
         }
-        footer={`Readiness checks for clean data and was not built to predict models. The models are tree models, scored on rows they were not trained on, and every dataset is public and has two possible answers. Tied datasets share a rank. The percentages cover all ${pairs} pairs of the ${datasets} datasets. On the ${middle.datasets} datasets between the two groups, predictive signal was right on ${pct(middle.share)} of pairs, with a 95% interval of ${middle.low} to ${middle.high}, which includes chance. We made this comparison afterwards, on datasets we had already tested, so it describes past results and is not a new test.`}
+        footer={`Readiness checks for clean data and was not built to predict models. The models are tree models, scored on rows they were not trained on, and every dataset is public and has two possible answers. Readiness was read from each whole table; predictive signal from its training rows only, 70% of the table and at most 7,000 rows. Tied datasets share a rank. The percentages cover all ${pairs} pairs of the ${datasets} datasets. On the ${middle.datasets} datasets between the two groups, predictive signal was right on ${pct(middle.share)} of pairs, with a 95% interval of ${middle.low} to ${middle.high}, which includes chance. We made this comparison afterwards, on datasets we had already tested, so it describes past results and is not a new test.`}
       >
         <RankChart
           rows={DATASETS}

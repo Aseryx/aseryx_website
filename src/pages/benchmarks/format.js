@@ -1,27 +1,6 @@
 
 
-/**
- * Benchmarks: how we test the assessment. The page opens with both readings and the two research releases (Zenodo DOIs),
- * and a summary card for each layer with a jump link; then the training data results (what choosing
- * training rows by predictive signal gained over a random choice, and where there was nothing to gain). Then one band per layer.
- * Layer 1, readiness (the proven score): the board by band, the cleaning pairs, the attack cases and the held-out sets,
- * with the dot map, the rank chart, the size chart and the past versions' tables behind one expander. Layer 2, signal:
- * what damage costs a fine-tuned model and what predictive signal sees, which reading ranks the training sets as the model
- * does, agreement by damage with the pairs each reading was graded on, and whether one column predicts the label. Then a
- * lookup of every dataset on the Dataset Readiness Board, how the score works, how each test is run, the dated results
- * and what comes next. The chart components live in src/components/benchmarks/. The market benchmark waits at
- * /benchmarks/market-mock (dev only) for a fair sample.
- *
- * Ids meant to be linked from outside the page, so they stay as they are:
- * #heldout9, #intervals, #heldout8, #how-we-test, #registration, #gate,
- * #proofs, #replication, #record, #limits, #changelog, #lookup and #method.
- * A link to one inside a closed expander opens it.
- *
- * The board's own caveat holds throughout: its rules were tuned on these
- * files, so this is calibration, not proof on data the score has never seen.
- * Colour means band, or known good (teal) against known dirty (coral)
- * (src/components/benchmarks/bandColor.js).
- */
+/** Formatting helpers for /benchmarks. */
 
 export const fmt = (n) => n.toLocaleString('en-US');
 

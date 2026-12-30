@@ -15,14 +15,14 @@ import Closing from './benchmarks/Closing.jsx';
 
 /**
  * Benchmarks: how we test the assessment. The page opens with the hero, then how readiness and predictive signal rank
- * datasets in each version against the models trained on them, then one band per layer.
- * Each layer opens with how it is worked out. Layer 1, readiness (the proven score): the cleaning pairs, the board under
- * every version, known good against known dirty, the attack cases and readiness on new files, then the readiness rank chart and
- * readiness against size behind an expander. Layer 2, predictive signal:
- * pairs of clean training sets, accuracy under wrong labels, choosing training rows, and the flag for one column that
- * predicts the label. Then every other result behind one expander, a lookup of every dataset on the Dataset Readiness
- * Board, how the score works, how each test is run, the dated results and what comes next. The chart components live in
- * src/components/benchmarks/. The market benchmark waits at /benchmarks/market-mock (dev only) for a fair sample.
+ * datasets in each version against the models trained on them, then how the two readings are worked out, then one band
+ * per layer. Layer 1, readiness (the proven score): the cleaning pairs, the board under every version, known good
+ * against known dirty, the attack cases and readiness on new files, then the readiness rank chart and readiness against
+ * size behind an expander. Layer 2, predictive signal: pairs of clean training sets, accuracy under wrong labels,
+ * choosing training rows, and the flag for one column that predicts the label. Then every other result behind one
+ * expander, a lookup of every dataset on the Dataset Readiness Board, how each test is run, the dated results and what
+ * comes next. The chart components live in src/components/benchmarks/. The market benchmark waits at
+ * /benchmarks/market-mock (dev only) for a fair sample.
  *
  * Ids meant to be linked from outside the page, so they stay as they are:
  * #heldout9, #intervals, #heldout8, #how-we-test, #registration, #gate,
@@ -58,11 +58,11 @@ const BenchmarksPage = () => {
     <PageLayout>
       <Hero />
       <SignalRanks />
+      <Method />
       <Layer1 />
       <Layer2 />
       <AllResults />
       <LookupSection />
-      <Method />
       <HowWeTest />
       <Changelog />
       <Closing />
