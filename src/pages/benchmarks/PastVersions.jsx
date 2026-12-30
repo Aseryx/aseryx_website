@@ -77,7 +77,7 @@ const PastVersions = () => (
             <ChartCard
               id="chart-every-test"
               title={`${FIRST_V} to ${HELD_V} on the same tests`}
-              note={`The same files for every version. From 0.8 to ${LAST_TESTED} each version passes more attack cases than the one before; on set 9, none of ${FIRST_V} to ${LAST_TESTED} ranks good above dirty clearly better than ${FIRST_V}. 0.12 and ${HELD_V} score from the data alone and pass ${ATTACK_CASES.passed[6]} and ${ATTACK_CASES.passed[7]} of the same attack cases.`}
+              note={`The same files for every version. From 0.8 to ${LAST_TESTED} each version passes more attack cases than the one before; on set 9, none of ${FIRST_V} to ${LAST_TESTED} ranks good above dirty clearly better than ${FIRST_V}. 0.12 and ${HELD_V} score from the data alone and each pass ${ATTACK_CASES.passed[7]} of the same attack cases.`}
               shown={`${HELD_VERSIONS.length} versions`}
               footer={`The attack cases grew with the versions: each was written after a break was found in an earlier version, and ${LAST_TESTED} was frozen on all ${
                 ATTACK_CASES.judged[ATTACK_CASES.judged.length - 1]
