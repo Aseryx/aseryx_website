@@ -95,7 +95,7 @@ const AppraisalPage = () => {
         title="See how ready your dataset is"
         lede={
           <>
-            Answer a few questions for a preview of your readiness: what is likely to score well, and what to fix first.
+            Answer a few questions for a preview of your readiness: where your data looks ready, and what to fix first.
             <span className="mt-4 block text-body text-ink-muted">
               This previews readiness only. The full Aseryx Dataset Assessment is made in a secure enclave, and adds
               predictive signal if your data has an answer column.

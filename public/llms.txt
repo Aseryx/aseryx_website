@@ -6,7 +6,7 @@
 
 - The owner lists a dataset. A table or database gets its assessment.
 - AI companies review the assessment, run a threshold check if the owner allows it, then ask for a license.
-- The owner approves the request and gets paid after a 7-day hold. Nothing else is shared before the owner approves.
+- The owner approves the request and gets paid after the team’s 7-day check. Nothing else is shared before the owner approves.
 
 ## Terms for owners
 

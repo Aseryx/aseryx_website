@@ -49,7 +49,7 @@ const BenchmarkTeaser = () => (
         );
       })}
     </ul>
-    <p className="px-5 py-3 text-body-sm text-ink-muted">Readiness reads every row; predictive signal a sample of at most 20,000.</p>
+    <p className="px-5 py-3 text-body-sm text-ink-muted">Readiness checks every row; predictive signal uses a sample of up to 20,000 rows.</p>
   </Card>
 );
 

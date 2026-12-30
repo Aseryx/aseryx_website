@@ -87,7 +87,7 @@ export const HOME_COPY = {
     },
     {
       question: 'Who sees my data?',
-      answer: 'Teams see the assessment and their threshold check results. Nothing else is shared until you approve a request.',
+      answer: 'Teams see your approved profile, the assessment, and any threshold check results you allow. Nothing else is shared until you approve a request.',
     },
     {
       question: 'How long does a license run?',
