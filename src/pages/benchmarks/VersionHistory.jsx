@@ -46,7 +46,7 @@ export const VersionRanks = () => (
  */
 export const VersionTable = ({ caption, rows, versions = BOARD_VERSIONS }) => (
   <ScrollX end>
-    <table className={`w-full min-w-[48rem] text-left text-body-sm ${STICKY_FIRST} [&_th[scope=row]]:min-w-[11rem] [&_td]:whitespace-nowrap`}>
+    <table className={`w-full min-w-[48rem] text-left text-body-sm ${STICKY_FIRST} [&_th[scope=row]]:min-w-[11rem] max-md:[&_th[scope=row]]:w-[11rem] [&_td]:whitespace-nowrap`}>
       <caption className="sr-only">{caption}</caption>
       <thead>
         <tr className="border-b border-ink">
