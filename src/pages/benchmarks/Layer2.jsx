@@ -76,7 +76,7 @@ const Layer2 = () => (
                 </p>
               ))}
               <p>
-                The half is {fmt(SELECTION.llm2.half.rows)} rows against {fmt(SELECTION.llm2.all.rows)} for all the data. Two tables, three block seeds and two training seeds, each training item repeated three times. A random half holds 12% to 17% wrong labels, so the comparison is clean data against about 15% damage.
+                The half is {fmt(SELECTION.llm2.half.rows)} rows against {fmt(SELECTION.llm2.all.rows)} for all the data. Two tables, three block seeds and two training seeds, each training item repeated three times. A random half holds two or three damaged blocks of its five, about 17% wrong labels on average, so the comparison is clean data against about 17% damage.
               </p>
               <p className="mt-3">
                 Qwen3.5-4B ran on the same pools. {SELECTION.llm4b.collapsed} of its {SELECTION.llm4b.of} runs, both on one random half, answered one class for almost every question; they are counted. The training recipe was chosen on the 2B.
