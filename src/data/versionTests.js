@@ -64,11 +64,11 @@ export const HELDOUT_LATER = [
   { set: 10, good: 42, dirty: 40, base: '0.11', later: '0.12', pct: [58.3, 58.3], diff: '-0.1 [-2.6, 2.4]', note: '10 of 42 good files at 90 or more for both.' },
   { set: 11, good: 22, dirty: 20, base: '0.12', later: '0.13', pct: [36.1, 44.1], diff: '+8.0 [-4.2, 21.1]', note: 'Good files at 90 or more: 13.6% and 27.3%.' },
   { set: 12, good: 28, dirty: 46, base: '0.12', later: '0.13', pct: [55.6, 59.1], diff: '+3.5 [-2.4, 9.6]', note: 'Good files below 50: 67.9% and 21.4%; dirty files under 70: 73.9% and 43.5%.' },
-  { set: 13, good: 20, dirty: 15, base: '0.13 as of 2 December', later: '0.13 as of 4 December', pct: [56.7, 57.7], diff: '+1.0 [-0.9, 4.3]', note: 'Too few files to decide; the two rule sets score almost alike.' },
+  { set: 13, good: 20, dirty: 15, base: '0.13 as of 2 December', later: '0.13 as of 4 December', pct: [56.7, 57.7], diff: '+1.0 [-0.9, 4.3]', note: 'Too few files to decide; the two rule sets give almost the same readiness.' },
   { set: 14, good: 5, dirty: 8, base: '0.13 as of 2 December', later: '0.13 as of 4 December', pct: [41.3, 42.5], diff: '+1.3 [0.0, 7.1]', note: 'Too few files to decide.' },
   {
     set: 15,
-    text: 'Set 15 (19 good tables, each with copies holding errors added at 5, 15 and 30%, scored by 0.11, 0.12 and 0.13): the score follows the errors added with a rank correlation of 0.14, 0.17 and 0.33; good tables below 50: 47.4%, 47.4% and 15.8%; a copy with errors scores below its original in 74.8%, 76.7% and 80.7% of copies. Too few tables to decide (30 needed).',
+    text: 'Set 15 (19 good tables, each with copies holding errors added at 5, 15 and 30%, scored by 0.11, 0.12 and 0.13): readiness follows the errors added with a rank correlation of 0.14, 0.17 and 0.33; good tables below 50: 47.4%, 47.4% and 15.8%; a copy with errors scores below its original in 74.8%, 76.7% and 80.7% of copies. Too few tables to decide (30 needed).',
   },
 ];
 

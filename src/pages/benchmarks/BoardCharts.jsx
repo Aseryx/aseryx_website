@@ -106,7 +106,7 @@ export const SizeScatter = () => {
 export const MissTable = () => (
   <ScrollX>
     <table className={`w-full min-w-[44rem] text-left text-body-sm ${STICKY_FIRST}`}>
-      <caption className="sr-only">Datasets where the score disagreed with the label written down before scoring</caption>
+      <caption className="sr-only">Datasets where readiness disagreed with the label written down before scoring</caption>
       <thead>
         <tr className="border-b border-ink">
           <Head>Dataset</Head>

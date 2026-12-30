@@ -17,7 +17,7 @@ export const EVERY_TEST = [
   },
   {
     label: 'Attack cases passed',
-    detail: 'Files built to break the score; counted where a version reports what the case checks',
+    detail: 'Files built to break readiness; counted where a version reports what the case checks',
     cells: of(ATTACK_CASES.passed, ATTACK_CASES.judged),
   },
 ];

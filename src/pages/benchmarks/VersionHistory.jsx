@@ -35,7 +35,7 @@ export const VersionRanks = () => (
   <RankChart
     rows={MOVERS.map((r) => ({ ...r, tone: TONE[r.group] }))}
     columns={COLUMNS}
-    label={`Rank of ${MOVERS.length} labelled datasets in ${BOARD_VERSIONS.length} versions of the score`}
+    label={`Rank of ${MOVERS.length} labelled datasets in ${BOARD_VERSIONS.length} versions of readiness`}
     detail={(r, column) => `Known ${r.group}. ${column.version}`}
   />
 );

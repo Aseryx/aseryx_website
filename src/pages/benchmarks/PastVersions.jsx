@@ -24,7 +24,7 @@ const PastVersions = () => (
               HELDOUT9.goodAboveDirtyRange
             )}, with a margin of about 10 points either way, and the one clear difference is 0.10 and ${LAST_TESTED} ahead of 0.9. Of these, only ${LAST_TESTED} has automatic checks, so only it can meet that mark. ${HELD_V} puts the good file higher in ${HELDOUT9.laterPairs} of pairs, short of the 90% needed, and it was built after the set had been seen, so this is not a test on new files.`}
           >
-            <VersionTable caption={`Versions ${FIRST_V} to ${LAST_TESTED} of the score on held-out set 9`} rows={HELDOUT9_ROWS} versions={TESTED_VERSIONS} />
+            <VersionTable caption={`Versions ${FIRST_V} to ${LAST_TESTED} of readiness on held-out set 9`} rows={HELDOUT9_ROWS} versions={TESTED_VERSIONS} />
           </ChartCard>
           <div className="mt-6">
             <ChartCard
@@ -34,7 +34,7 @@ const PastVersions = () => (
               shown={`${TESTED_VERSIONS.length} versions`}
               footer={`The intervals come from drawing the datasets again 10,000 times, a copy with errors added staying with its original. The clear differences: 0.7 to ${LAST_TESTED} each put more good files at 90 than ${FIRST_V}, and 0.8 fewer than 0.7. ${FIRST_V} keeps more dirty files under 70 than 0.7 to 0.10, 0.9 fewer than 0.8, and ${LAST_TESTED} more than 0.7, 0.9 and 0.10. 0.10 and ${LAST_TESTED} rank good above dirty higher than 0.9. 0.10 and ${LAST_TESTED} keep more clean originals at or above their copies than 0.8 and 0.9, and ${FIRST_V} more than 0.8. No other difference among ${FIRST_V} to ${LAST_TESTED} is clear, and that includes each of them against ${FIRST_V} on ranking good above dirty.`}
             >
-              <VersionTable caption={`Versions ${FIRST_V} to ${LAST_TESTED} of the score on held-out set 9, with 95% intervals`} rows={HELDOUT9_INTERVAL_ROWS} versions={TESTED_VERSIONS} />
+              <VersionTable caption={`Versions ${FIRST_V} to ${LAST_TESTED} of readiness on held-out set 9, with 95% intervals`} rows={HELDOUT9_INTERVAL_ROWS} versions={TESTED_VERSIONS} />
             </ChartCard>
           </div>
           <ul className="mt-6">
@@ -83,7 +83,7 @@ const PastVersions = () => (
                 ATTACK_CASES.judged[ATTACK_CASES.judged.length - 1]
               }, so that row shows later versions closing breaks found earlier, not a contest on equal terms. 0.11, 0.12 and ${HELD_V} ran the cases on the same inputs, with no declarations, so the ${ATTACK_CASES.failedByAll} cases that need one fail for all three. With about a hundred labelled files, the share of pairs in order on unseen files is uncertain by about 10 points either way for every version.`}
             >
-              <VersionTable caption={`Versions ${FIRST_V} to ${HELD_V} of the score on the same tests`} rows={EVERY_TEST} versions={HELD_VERSIONS} />
+              <VersionTable caption={`Versions ${FIRST_V} to ${HELD_V} of readiness on the same tests`} rows={EVERY_TEST} versions={HELD_VERSIONS} />
             </ChartCard>
           </div>
           </div>

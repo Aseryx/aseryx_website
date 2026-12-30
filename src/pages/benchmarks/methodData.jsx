@@ -36,7 +36,7 @@ export const RESEARCH = 'https://github.com/Aseryx/aseryx_research';
 // How each test is run; the ids are linked from outside the page
 export const HOW_WE_TEST = [
   {
-    title: 'Labels come before scores',
+    title: 'Labels come before assessment',
     text: "In a held-out set each file is labelled good or dirty from what its publisher documents: checks and validation for good, a stated defect for dirty. No label comes from looking at the data. On the board, each dataset's label comes from its reputation and was written down before scoring.",
   },
   {
@@ -49,29 +49,29 @@ export const HOW_WE_TEST = [
     } copies whose originals were left out, and 1 copy our tool could not build.`,
   },
   {
-    title: 'Scored once, on a frozen score',
-    text: 'The score is frozen first. Every downloaded file is kept unchanged with its SHA-256, and each version scores those copies once. After that the set counts as files the score has seen, and the next test needs a new set.',
+    title: 'Scored once, on frozen rules',
+    text: 'The rules are frozen first. Every downloaded file is kept unchanged with its SHA-256, and each version scores those copies once. After that the set counts as files the rules have seen, and the next test needs a new set.',
   },
   {
     id: 'gate',
     title: 'A gate on every change',
-    text: "No change to the score ships until it has run the same gate: its marks on the 439-file corpus beside the live version's, every file whose score moved, the attack cases, which must pass, and a set of small files whose results must stay the same.",
+    text: "No change to readiness ships until it has run the same gate: its marks on the 439-file corpus beside the live version's, every file whose readiness moved, the attack cases, which must pass, and a set of small files whose results must stay the same.",
   },
   {
     id: 'proofs',
-    title: 'A proof for every score',
-    text: `For ${LAST_V}, every score comes with a proof that it was worked out by the same fixed method. We made and checked one for all ${PROOFS.files} files we tune on, and each matched the score. The ${LAST_TESTED} proofs for every file of held-out set 9 are published, so anyone can check them without seeing how the score is worked out. A proof shows the score follows from what was counted in the file, under a method fixed beforehand. It does not show the counting itself was right.`,
+    title: 'A proof for every readiness figure',
+    text: `For ${LAST_V}, every readiness figure comes with a proof that it was worked out by the same fixed method. We made and checked one for all ${PROOFS.files} files we tune on, and each matched its figure. The ${LAST_TESTED} proofs for every file of held-out set 9 are published, so anyone can check them without seeing how readiness is worked out. A proof shows readiness follows from what was counted in the file, under a method fixed beforehand. It does not show the counting itself was right.`,
     links: [{ href: `${RESEARCH}/tree/main/heldout9#proofs-for-v11`, label: 'Check the proofs' }],
   },
   {
     id: 'replication',
     title: 'Every version can be run again',
-    text: `We keep what it takes to run every version from ${FIRST_V} to ${LAST_V} as it was when frozen. Running one again gives the scores recorded for it, which is how ${FIRST_V} to 0.9 could be scored on sets 8 and 9 after the fact.`,
+    text: `We keep what it takes to run every version from ${FIRST_V} to ${LAST_V} as it was when frozen. Running one again gives the figures recorded for it, which is how ${FIRST_V} to 0.9 could be scored on sets 8 and 9 after the fact.`,
   },
   {
     id: 'record',
     title: 'The full record is public',
-    text: 'Every held-out set we publish comes with its registration, every file with its source, licence and SHA-256, each version\'s score per file, the intervals and every exclusion. Each release is archived on Zenodo with a DOI, so it can be cited and stays as published. From set 10 on, each registration is published and timestamped before any file is downloaded.',
+    text: 'Every held-out set we publish comes with its registration, every file with its source, licence and SHA-256, each version\'s readiness per file, the intervals and every exclusion. Each release is archived on Zenodo with a DOI, so it can be cited and stays as published. From set 10 on, each registration is published and timestamped before any file is downloaded.',
     links: [
       { href: RESEARCH, label: 'Aseryx research on GitHub' },
       { href: 'https://doi.org/10.5281/zenodo.24117307', label: 'DOI 10.5281/zenodo.24117307' },
@@ -80,7 +80,7 @@ export const HOW_WE_TEST = [
   {
     id: 'limits',
     title: "What this doesn't show yet",
-    text: `On files they had not seen, ${FIRST_V} to ${LAST_TESTED} ranked good above dirty no better than ${FIRST_V}, and the lead of ${HELD_V} over 0.12 on sets 11 and 12 is within the margin. ${LAST_V} has scored no held-out set yet. A held-out set has about a hundred labelled files, so only large differences are clear. The attack cases grew with the versions. Which wrong cells each version catches and misses is not measured yet. The engines aren't public, so others can't yet run the score themselves.`,
+    text: `On files they had not seen, ${FIRST_V} to ${LAST_TESTED} ranked good above dirty no better than ${FIRST_V}, and the lead of ${HELD_V} over 0.12 on sets 11 and 12 is within the margin. ${LAST_V} has scored no held-out set yet. A held-out set has about a hundred labelled files, so only large differences are clear. The attack cases grew with the versions. Which wrong cells each version catches and misses is not measured yet. The engines aren't public, so others can't yet work out readiness themselves.`,
   },
 ];
 
@@ -97,7 +97,7 @@ export const RESULTS_LOG = [
   },
   {
     date: 'Dec 10, 2026',
-    text: `${LAST_V} live in the product. No held-out set has scored ${LAST_V} yet. On the tests used while it was developed, which carry no claim about unseen data: 225 of 240 row samples keep their full file's score range, within 5 points; 70 of 70 property attack cases hold.`,
+    text: `${LAST_V} live in the product. No held-out set has scored ${LAST_V} yet. On the tests used while it was developed, which carry no claim about unseen data: 225 of 240 row samples keep their full file's readiness range, within 5 points; 70 of 70 property attack cases hold.`,
     links: [{ href: `${RESEARCH}/tree/main/0-14`, label: 'The release on GitHub' }],
   },
   {
@@ -122,7 +122,7 @@ export const RESULTS_LOG = [
   },
   {
     date: 'Nov 10, 2026',
-    text: `Held-out set 9 published in full, with a proof of every ${LAST_TESTED} score that anyone can check.`,
+    text: `Held-out set 9 published in full, with a proof of every ${LAST_TESTED} readiness figure that anyone can check.`,
     links: [{ href: `${RESEARCH}/tree/main/heldout9`, label: 'Held-out set 9 on GitHub' }],
   },
   {

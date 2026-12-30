@@ -38,10 +38,10 @@ const Layer1 = () => (
             legend={
               <>
                 <Key swatch={<span className="h-3 w-3 rounded-full border-[1.75px] border-ink-secondary" />}>Copy with errors</Key>
-                <Key swatch={<span className={`h-3 w-3 rounded-full ${BAND_COLOR.ready.bg}`} />}>Cleaned copy, coloured by score</Key>
+                <Key swatch={<span className={`h-3 w-3 rounded-full ${BAND_COLOR.ready.bg}`} />}>Cleaned copy, coloured by readiness</Key>
               </>
             }
-            footer={`${PAIRS.filter((p) => p.src === 'Raha').length} pairs are from Raha and ${PAIRS.filter((p) => p.src === 'CleanML').length} from CleanML. A second set, not these pairs: in the release's research table, on the ${LAYER1.cleanml.counted} of ${LAYER1.cleanml.pairs} CleanML pairs with enough damage to count, the fall in score follows the share of cells the authors changed with a rank correlation of ${LAYER1.cleanml.rankCorrelation} (0.13: ${LAYER1.cleanml.before}). That table reads only the training part of each pair, 70% of the rows after a cap of 10,000; this chart reads whole files. A cleaned copy can still score low: the authors fixed the errors they listed, and the score counts every problem it finds. Level pairs: ${list(
+            footer={`${PAIRS.filter((p) => p.src === 'Raha').length} pairs are from Raha and ${PAIRS.filter((p) => p.src === 'CleanML').length} from CleanML. A second set, not these pairs: in the release's research table, on the ${LAYER1.cleanml.counted} of ${LAYER1.cleanml.pairs} CleanML pairs with enough damage to count, the fall in readiness follows the share of cells the authors changed with a rank correlation of ${LAYER1.cleanml.rankCorrelation} (0.13: ${LAYER1.cleanml.before}). That table reads only the training part of each pair, 70% of the rows after a cap of 10,000; this chart reads whole files. A cleaned copy can still score low: the authors fixed the errors they listed, and readiness counts every problem it finds. Level pairs: ${list(
               PAIRS_LEVEL.map((p) => `${p.name} (${p.errors})`)
             )}. ${BOARD_PAIRS.length - PAIRS.length} more pairs, whose errors the benchmarks didn't label, aren't counted.`}
           >
@@ -58,7 +58,7 @@ const Layer1 = () => (
                 <Key swatch={<span className="h-0 w-4 border-t border-dashed border-ink-muted" />}>70 and 90</Key>
               </>
             }
-            footer={`Each file was labelled known good or known dirty before scoring. Within its half of a column a dot's sideways place only separates files with the same score. A file a version could not read has no dot in that column. ${FIRST_V} scored almost every file low; from 0.7 on, most known-good files sit at 90 or above. The history uses the label the engine detected; for Superstore marketing the score elsewhere on this page is at the label its publisher names.`}
+            footer={`Each file was labelled known good or known dirty before scoring. Within its half of a column a dot's sideways place only separates files with the same readiness. A file a version could not read has no dot in that column. ${FIRST_V} scored almost every file low; from 0.7 on, most known-good files sit at 90 or above. The history uses the label the engine detected; for Superstore marketing readiness elsewhere on this page is at the label its publisher names.`}
           >
             <ScrollX end>
               <VersionDots
@@ -73,19 +73,19 @@ const Layer1 = () => (
           <ChartCard
             id="chart-agreement"
             title="Known good against known dirty"
-            note={`Every labelled dataset on the board under ${LAST_V}, by score. The rules were tuned on these files, so this shows fit, not proof.`}
+            note={`Every labelled dataset on the board under ${LAST_V}, by readiness. The rules were tuned on these files, so this shows fit, not proof.`}
             shown={`${GOOD_AT_90} of ${GOOD.length} good at 90+, ${DIRTY_UNDER_70} of ${DIRTY.length} dirty under 70`}
             legend={BAND_LEGEND}
           >
             <AgreementBars />
-            <More label={`Where the score disagreed (${MISSES.length})`}>
+            <More label={`Where readiness disagreed (${MISSES.length})`}>
               <MissTable />
             </More>
           </ChartCard>
           <ChartCard
             id="attacks-0-14"
-            title="Files built to trick the score"
-            note="Each way we found to raise a score unfairly becomes a test for later versions."
+            title="Files built to trick readiness"
+            note="Each way we found to raise readiness unfairly becomes a test for later versions."
             legend={
               <>
                 <Key swatch={<span className={`h-3 w-3 rounded-[3px] ${BAND_COLOR.ready.bg}`} />}>Held</Key>
@@ -130,7 +130,7 @@ const Layer1 = () => (
               <ChartCard
                 id="chart-versions"
                 title="Readiness rank of known-good and known-dirty datasets"
-                note={`The ${MOVERS.length} datasets whose rank moved most from ${FIRST_V} to ${LAST_V}. Point at a rank for its score.`}
+                note={`The ${MOVERS.length} datasets whose rank moved most from ${FIRST_V} to ${LAST_V}. Point at a rank for its readiness.`}
                 shown={`${MOVERS.length} of ${LABELLED.length} labelled datasets`}
                 legend={
                   <>
@@ -144,9 +144,9 @@ const Layer1 = () => (
                   BOARD_VERSIONS[0].good + BOARD_VERSIONS[0].dirty
                 } labelled files: the ${BOARD_VERSIONS[0].good} known-good datasets, and ${BOARD_VERSIONS[0].dirty} known-dirty files made of the board's ${
                   DIRTY_ALL.length
-                } known-dirty datasets (${DIRTY_ALL.length - DIRTY.length} shown without a score) and the copy with errors from each of the ${
+                } known-dirty datasets (${DIRTY_ALL.length - DIRTY.length} shown without a readiness figure) and the copy with errors from each of the ${
                   BOARD_MARKS.pairs
-                } research pairs. ${FIRST_V} was the score live before 0.10. Every version since was tuned on this corpus, so the climb from ${pct(
+                } research pairs. ${FIRST_V} was the version live before 0.10. Every version since was tuned on this corpus, so the climb from ${pct(
                   BOARD_VERSIONS[0].goodAboveDirtyPct
                 )} to ${pct(BOARD_VERSIONS[BOARD_VERSIONS.length - 1].goodAboveDirtyPct)} shows fit, not accuracy: on files none of them had seen, every version from ${FIRST_V} to ${LAST_TESTED} put the good file higher in ${span(
                   HELDOUT9.goodAboveDirtyRange

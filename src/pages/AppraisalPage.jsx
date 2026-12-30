@@ -161,7 +161,7 @@ const AppraisalPage = () => {
               )}
               {result.state === 'insufficient' && (
                 <p className="mt-2 text-body-sm text-ink-secondary">
-                  Under 100 entries, the score is computed but not shown.
+                  Under 100 entries, readiness is worked out but not shown.
                 </p>
               )}
               {result.state === 'unscored' && (

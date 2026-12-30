@@ -18,7 +18,7 @@ const NEXT = [
   { title: 'We read your request', body: 'The team reads every request that comes in.' },
   { title: 'You get an invite', body: 'When your place opens, we email you a link to set up your account.' },
   {
-    title: 'You score and list your data',
+    title: 'You assess and list your data',
     body: 'A table or database gets its Aseryx Dataset Assessment: readiness and, for a table with an answer column (the one a model learns to predict), predictive signal. You approve your dataset’s profile line by line before it is published.',
   },
 ];

@@ -32,7 +32,7 @@ export const LAYERS = [
       { value: pct(METHOD.marks.goodAboveDirtyPct), note: 'good above dirty, on files the rules were built on' },
       { value: NEW_FILE_SHARES, note: 'good above dirty, on new files, under earlier versions' },
       { value: `${LAYER1.attacks.property} of ${LAYER1.attacks.propertyOf}`, note: 'property attack cases held' },
-      { value: `${LAYER1.heldout.stabilityHeld} of ${LAYER1.heldout.stabilityDraws}`, note: "row samples land within 5 points of their full file's score" },
+      { value: `${LAYER1.heldout.stabilityHeld} of ${LAYER1.heldout.stabilityDraws}`, note: "row samples land within 5 points of their full file's readiness" },
     ],
   },
   {
