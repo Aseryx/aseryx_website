@@ -22,7 +22,7 @@ const PastVersions = () => (
               HELDOUT9.marks[1].values[0]
             }, because it scores almost every file low. On ranking good above dirty no version from ${FIRST_V} to ${LAST_TESTED} is clearly ahead of ${FIRST_V}: they range from ${span(
               HELDOUT9.goodAboveDirtyRange
-            )}, with a margin of about 10 points either way, and the one clear difference is 0.10 and ${LAST_TESTED} ahead of 0.9. Of these, only ${LAST_TESTED} has automatic checks, so only it can meet that mark. ${HELD_V}, built after the set was seen, puts the good file higher in ${HELDOUT9.laterPairs} of pairs, which shows fit.`}
+            )}, with a margin of about 10 points either way, and the one clear difference is 0.10 and ${LAST_TESTED} ahead of 0.9. Of these, only ${LAST_TESTED} has automatic checks, so only it can meet that mark. ${HELD_V} puts the good file higher in ${HELDOUT9.laterPairs} of pairs, short of the 90% needed, and it was built after the set had been seen, so this is not a test on new files.`}
           >
             <VersionTable caption={`Versions ${FIRST_V} to ${LAST_TESTED} of the score on held-out set 9`} rows={HELDOUT9_ROWS} versions={TESTED_VERSIONS} />
           </ChartCard>
@@ -66,8 +66,8 @@ const PastVersions = () => (
               <h3 className="text-heading-lg text-ink">Held-out set 8</h3>
               <p className="mt-2 text-body text-ink-secondary">
                 32 known-good and 23 known-dirty real exports in CSV, TSV, JSON and JSONL, from 11 industries and 8 languages,
-                labelled before download and scored once on 0.11 and 0.10. 0.11 kept all 23 dirty files under 70 and placed
-                9 of 32 good files at 90 or more. Most good files lost points for blanks that are blank by design, such as
+                labelled before download and scored once on 0.11 and 0.10. 0.11 kept all 23 dirty files under 70 but placed only
+                9 of 32 good files at 90 or more, the same under-rating of good files as on set 9. Most good files lost points for blanks that are blank by design, such as
                 optional fields and footnote columns, and for letters in ID and code columns.
               </p>
             </li>
