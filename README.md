@@ -46,7 +46,6 @@ Cloudflare Pages, project `aseryx-website` (`wrangler.jsonc`). Build command `np
 | `src/entry-server.jsx` | Server rendering entry, used by `scripts/prerender.mjs` |
 | `public/` | Static files, including `robots.txt`, `llms.txt` and redirects |
 | `scripts/` | Prerendering and the data generators |
-| `docs/messaging/` | Copy and messaging drafts |
 
 ## Adding content
 
