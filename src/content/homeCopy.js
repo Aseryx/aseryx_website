@@ -23,7 +23,7 @@ export const HOME_COPY = {
       line: 'of every license. Aseryx earns only when a team pays.',
     },
   ],
-  howTitle: 'Three steps to a paid license',
+  howTitle: 'From assessment to paid license',
   steps: STEPS,
   datasets: {
     title: 'What you can license',

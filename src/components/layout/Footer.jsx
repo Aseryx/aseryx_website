@@ -70,7 +70,7 @@ const Footer = () => (
             <AseryxLogo />
           </Link>
           <p className="mt-4 max-w-xs text-body text-ink-secondary">
-            Aseryx is where owners license their data to AI companies. Nothing is shared until the owner approves.
+            Aseryx is where owners assess their data and license it to AI companies. Nothing is shared until the owner approves.
           </p>
         </div>
 

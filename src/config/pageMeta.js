@@ -24,9 +24,9 @@ const titled = (name) => `${name} | Aseryx`;
 /** Per-route SEO metadata used by usePageMeta and the prerender script */
 export const PAGE_META = {
   '/': {
-    title: 'Aseryx | Secure data licensing for AI',
+    title: 'Aseryx | Dataset assessment and licensing for AI',
     description:
-      'Aseryx is where owners license their data to AI companies. Every table or database gets an Aseryx Dataset Assessment that teams review before anything is shared.',
+      'Aseryx is where owners assess their data and license it to AI companies. Nothing is shared until the owner approves.',
   },
   '/datasets': {
     title: titled('AI training datasets with a profile you can check'),
