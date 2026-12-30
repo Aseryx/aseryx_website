@@ -48,7 +48,7 @@ const KindGuide = ({ kind }) => (
 /**
  * How to get a dataset ready to list: the groundwork every dataset needs,
  * then each kind of data, with formats, layout and what to fix first.
- * Linkable at /appraisal#prepare, and each kind at #prepare-<id>.
+ * Linkable at /assessment#prepare, and each kind at #prepare-<id>.
  */
 const PrepareDataGuide = () => (
   <Section id="prepare" spacing="none" className="scroll-mt-20 pb-16 md:pb-24" aria-labelledby="prepare-title">

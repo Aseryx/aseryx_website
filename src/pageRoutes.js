@@ -23,7 +23,7 @@ export const PAGES = [
   ['/datasets/:slug', DatasetPage],
   ['/benchmarks', BenchmarksPage],
   ['/buyers', BuyersPage],
-  ['/appraisal', AppraisalPage],
+  ['/assessment', AppraisalPage],
   ['/list-your-dataset', ListDatasetPage],
   ['/privacy', PrivacyPolicyPage],
   ['/terms', TermsOfUsePage],

@@ -73,7 +73,7 @@ const headlineFor = (result) => {
 };
 
 const AppraisalPage = () => {
-  usePageMeta({ ...PAGE_META['/appraisal'], path: '/appraisal' });
+  usePageMeta({ ...PAGE_META['/assessment'], path: '/assessment' });
   const [answers, setAnswers] = useState(DEFAULT_ANSWERS);
   // Changed lines settle in only after the first answer, not on page load:
   // every line carries .animate-settle, but its duration stays 0s until then.
@@ -93,7 +93,15 @@ const AppraisalPage = () => {
     <PageLayout>
       <PageHero
         title="See how ready your dataset is"
-        lede="Answer a few questions for a preview of your readiness: what is likely to score well, and what to fix first."
+        lede={
+          <>
+            Answer a few questions for a preview of your readiness: what is likely to score well, and what to fix first.
+            <span className="mt-4 block text-body text-ink-muted">
+              This previews readiness only. The full Aseryx Dataset Assessment is worked out from your data, and adds
+              predictive signal if it has an answer column.
+            </span>
+          </>
+        }
         actions={
           <Button href="#prepare" variant="standard">
             How to prepare your data
@@ -214,9 +222,7 @@ const AppraisalPage = () => {
               )}
               {result.tabular && (
                 <p className="text-body-sm text-ink-muted">
-                  A preview from your answers. It estimates readiness only. Your real readiness is worked out
-                  from the dataset itself, and it never sets a price. A listed table with an answer column, the one a model learns to predict, also gets
-                  predictive signal in its Aseryx Dataset Assessment.
+                  A preview from your answers. It never sets a price.
                 </p>
               )}
               <div className="flex flex-wrap gap-3">

@@ -43,7 +43,7 @@ export const PAGE_META = {
     description:
       "Read the Aseryx Dataset Assessment and run a threshold check, then ask for a license. Your payment is held until 7 days after the owner approves.",
   },
-  '/appraisal': {
+  '/assessment': {
     title: titled('See how ready your dataset is'),
     description: 'See how ready your dataset is, in minutes. A preview of your readiness that never sets a price.',
   },
