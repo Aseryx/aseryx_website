@@ -61,13 +61,13 @@ export const FIRST_V = BOARD_VERSIONS[0].version;
 
 export const LAST_V = BOARD_VERSIONS[BOARD_VERSIONS.length - 1].version;
 
-// The versions the held-out sets, the attack cases and the sample tests below were run on; the newest version has scored no held-out set yet
+// The versions the held-out sets and the attack cases below were run on; the newest version has scored no held-out set yet
 export const HELD_VERSIONS = BOARD_VERSIONS.slice(0, -1);
 
 export const HELD_V = HELD_VERSIONS[HELD_VERSIONS.length - 1].version;
 
-// The versions held-out sets 8 and 9, the attack cases and the sample tests were run on together
-const TESTED_VERSIONS = BOARD_VERSIONS.slice(0, 6);
+// The versions held-out sets 8 and 9 and the attack cases were run on together
+export const TESTED_VERSIONS = BOARD_VERSIONS.slice(0, 6);
 
 export const LAST_TESTED = TESTED_VERSIONS[TESTED_VERSIONS.length - 1].version;
 

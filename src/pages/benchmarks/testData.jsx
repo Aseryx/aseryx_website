@@ -1,5 +1,5 @@
 import { BOARD_VERSIONS } from '../../data/boardVersions.js';
-import { HELDOUT9, HELDOUT8_PAIRS, HELDOUT7_PAIRS, ATTACK_CASES, STABILITY } from '../../data/versionTests.js';
+import { HELDOUT9, ATTACK_CASES } from '../../data/versionTests.js';
 import { HELD_VERSIONS, FIRST_V, LAST_TESTED, HELD_V } from './boardData.js';
 import { pct, of } from './format.js';
 
@@ -11,33 +11,14 @@ export const EVERY_TEST = [
   },
   {
     label: 'Good and dirty pairs in order, on held-out set 9',
-    detail: `${HELDOUT9.good} known-good and ${HELDOUT9.dirty} known-dirty files, unseen by ${FIRST_V} to ${LAST_TESTED}; 0.12 and ${HELD_V} were built after it was seen`,
-    cells: HELDOUT9.marks[2].values,
-  },
-  {
-    label: 'Good and dirty pairs in order, on held-out set 8',
-    detail: 'The 66 real exports that could be rebuilt unchanged, in CSV, TSV, JSON and JSONL',
-    cells: HELDOUT8_PAIRS,
-  },
-  {
-    label: 'Good and dirty pairs in order, on held-out set 7',
-    detail: '10 known-good and 9 known-dirty files, with robustness files',
-    cells: HELDOUT7_PAIRS,
+    detail: `${HELDOUT9.good} known-good and ${HELDOUT9.dirty} known-dirty files, unseen by ${FIRST_V} to ${LAST_TESTED}; ${HELD_V} was built after it was seen`,
+    // 0.12 has no published share
+    cells: [...HELDOUT9.marks[2].values, null, HELDOUT9.laterPairs],
   },
   {
     label: 'Attack cases passed',
     detail: 'Files built to break the score; counted where a version reports what the case checks',
     cells: of(ATTACK_CASES.passed, ATTACK_CASES.judged),
-  },
-  {
-    label: "Samples that keep their full file's score",
-    detail: `${STABILITY.draws} samples of 100 to 10,000 rows, in the same score range and within 5 points`,
-    cells: of(STABILITY.held, STABILITY.draws),
-  },
-  {
-    label: "Samples of 1,000 rows that keep their full file's score",
-    detail: `The ${STABILITY.at1000.draws} of those samples drawn at 1,000 rows`,
-    cells: of(STABILITY.at1000.held, STABILITY.at1000.draws),
   },
 ];
 
