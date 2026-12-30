@@ -29,7 +29,7 @@ export const HOME_COPY = {
   steps: STEPS,
   datasets: {
     title: 'What you can license',
-    lede: 'Tabular data and databases, and text kept as records in CSV, JSON or JSONL, each with an assessment. Documents, footage, audio and 3D can show a profile now; assessments follow.',
+    lede: 'Assessments start with tabular data and databases, and text kept as records in CSV, JSON or JSONL. Documents, footage, audio and 3D can show a profile now; their assessments follow.',
   },
   benchmarks: {
     title: 'How we assess a dataset',

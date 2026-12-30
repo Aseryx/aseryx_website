@@ -10,7 +10,7 @@ import CertificateMark from '../components/motion/certificate/CertificateMark.js
 import { CERTIFICATE } from '../components/datasets/certificate.js';
 import DatasetCard from '../components/datasets/DatasetCard.jsx';
 import OwnerCard from '../components/datasets/OwnerCard.jsx';
-import DATASETS, { MODALITIES } from '../data/datasets.js';
+import DATASETS, { MODALITIES, NONE_ASSESSED } from '../data/datasets.js';
 import OWNERS from '../data/ownerProfiles.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
 import { PAGE_META } from '../config/pageMeta.js';
@@ -63,7 +63,6 @@ const DatasetsView = () => {
         ))}
       </ul>
       <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-body-sm text-ink-muted">
-        <span>Every line is approved by the owner before it is shared.</span>
         <span className="inline-flex items-center gap-2">
           <span className="h-1.5 w-1.5 rounded-full bg-pending" aria-hidden="true" />
           Being confirmed by the owner
@@ -82,8 +81,7 @@ const OwnersView = () => {
   return (
     <>
       <p className="mb-6 max-w-2xl text-body text-ink-secondary">
-        Every dataset on Aseryx comes from the person or company that owns it. Each owner approves every line of their profile
-        before it is shared.
+        Every dataset on Aseryx comes from the person or company that owns it.
       </p>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <Filters filters={OWNER_FILTERS} active={modality} onChange={setModality} label="Filter owners by type of data" />
@@ -119,7 +117,9 @@ const DatasetsPage = () => {
     <PageLayout>
       <PageHero
         title="Datasets with a profile you can check"
-        lede="Each profile shows what the dataset holds, how it was made and whether it carries an Aseryx Dataset Assessment. Its owner approves every line."
+        lede={`These are early profiles, approved line by line by their owners. Each shows what the dataset holds and how it was made. ${
+          NONE_ASSESSED ? 'None carries an Aseryx Dataset Assessment yet.' : 'Each says whether it carries an Aseryx Dataset Assessment.'
+        }`}
         actions={
           <>
             <CtaButton action="requestDataset" />

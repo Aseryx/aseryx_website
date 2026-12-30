@@ -11,7 +11,7 @@ import LoopFrame from '../components/product/LoopFrame.jsx';
 import ClipFrame from '../components/product/ClipFrame.jsx';
 import CertificateMoment from '../components/buyers/CertificateMoment.jsx';
 import ApiKeyMoment from '../components/buyers/ApiKeyMoment.jsx';
-import { FEATURED, SAMPLE_PROFILE } from '../data/datasets.js';
+import { FEATURED, NONE_ASSESSED, SAMPLE_PROFILE } from '../data/datasets.js';
 import { usePageMeta } from '../hooks/usePageMeta.jsx';
 import { PAGE_META } from '../config/pageMeta.js';
 
@@ -65,7 +65,7 @@ const BuyersPage = () => {
     <PageLayout>
       <PageHero
         title="Know what you’re getting before you pay"
-        lede="Read the Aseryx Dataset Assessment and run a threshold check, then ask for a license. Your payment is held until 7 days after the owner approves."
+        lede="For an assessed table or database, read its Aseryx Dataset Assessment, and run a threshold check if the owner allows it, before you ask for a license. Your payment is held until 7 days after the owner approves."
         actions={
           <>
             <CtaButton action="exploreDatasets" />
@@ -180,7 +180,9 @@ const BuyersPage = () => {
         <SectionHeader
           id="featured"
           title="Profiles open now"
-          lede="Owner-approved profiles you can read today. More open as owners finish their review. Each says whether it carries an assessment."
+          lede={`Owner-approved profiles you can read today. More open as owners finish their review. ${
+            NONE_ASSESSED ? 'None carries an assessment yet.' : 'Each says whether it carries an assessment.'
+          }`}
           action={<CtaButton action="exploreDatasets" />}
         />
         <ul className="grid auto-rows-fr gap-6 md:grid-cols-2 xl:grid-cols-4">
