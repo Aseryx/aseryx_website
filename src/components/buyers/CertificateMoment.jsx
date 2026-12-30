@@ -12,7 +12,7 @@ const TABLE = ROWS.find((r) => r.key === 'diabetes_indicators');
 const BAND = bandOf(TABLE.score);
 
 // The same table's predictive signal, as the assessment shows it: 0 to 100 on a sample of up to
-// 20,000 rows, measured in a secure enclave.
+// 20,000 rows, from the board's record.
 const SAMPLE_CAP = 20000;
 const SIGNAL = signalReading(TABLE.key);
 const SIGNAL_SAMPLE = Math.min(TABLE.rows, SAMPLE_CAP).toLocaleString('en-US');
@@ -73,7 +73,7 @@ const CertificateMoment = () => (
     </ul>
     <p className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-border-light px-5 pb-1 pt-4 text-body-sm font-medium text-ink">
       <span>What it can teach a model</span>
-      <span className="font-normal text-ink-muted">Measured in a secure enclave</span>
+      <span className="font-normal text-ink-muted">Measured by training a model</span>
     </p>
     <ul>
       {SIGNAL_LINES.map((line) => (

@@ -14,7 +14,7 @@ export const HOME_COPY = {
   proof: [
     {
       label: 'Dataset Assessment',
-      line: 'Worked out in a secure enclave. AI companies review it before they pay, without seeing the data.',
+      line: 'Worked out from your exact data. AI companies review it before they pay, without seeing the data.',
     },
     { label: 'You approve', line: 'Nothing is shared until you approve a request.' },
     {
@@ -105,7 +105,7 @@ export const HOME_COPY = {
     {
       question: 'Where does my data sit?',
       answer:
-        "When you lock a dataset, Aseryx stores a locked copy of it. Only a team whose request you approve can open it, and Aseryx can’t. Its assessment is worked out in a secure enclave and attested. The proof covers readiness, not predictive signal.",
+        "Your dataset is encrypted on your device before it is uploaded. Aseryx stores only the encrypted copy and can’t open it. You can open it, and so can a team once you approve its request. A secure enclave, a sealed computer that Aseryx can’t see into, opens it only when you allow it to run an assessment or a threshold check.",
     },
     { question: 'When can I start?', answer: 'Aseryx opens in beta soon. List your dataset now and get its profile ready.' },
   ],
