@@ -7,7 +7,7 @@ import { STEPS } from '../data/steps.js';
 export const HOME_COPY = {
   hero: {
     title: 'Assess a dataset before you license or train on it',
-    lede: 'See how ready your table or database is for AI, and what a model can learn from it. When you want to license it, nothing is shared until you approve.',
+    lede: 'Enclave-verified readiness and predictive signal checks, without handing over a single row.',
     // Leads to the datasets from under the buttons
     datasetsPrompt: 'Looking for data?',
   },
