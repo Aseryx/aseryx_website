@@ -6,7 +6,7 @@ import { STEPS } from '../data/steps.js';
  */
 export const HOME_COPY = {
   hero: {
-    title: 'Assess proprietary datasets before you license or train on them',
+    title: 'Assess proprietary datasets before you license them',
     lede: 'See how ready your dataset is for training, and what a model can learn from it, without handing over a single row.',
     // Leads to the datasets from under the buttons
     datasetsPrompt: 'Looking for data?',
