@@ -8,7 +8,7 @@ import AseryxLogo from '../common/AseryxLogo.jsx';
 const COLUMNS = [
   {
     title: 'Product',
-    links: [PAGES.datasets, PAGES.benchmarks, PAGES.scorePreview, PAGES.buyers, CTA.listDataset],
+    links: [PAGES.datasets, PAGES.benchmarks, PAGES.readinessPreview, PAGES.buyers, CTA.listDataset],
   },
   {
     title: 'Resources',
@@ -70,7 +70,7 @@ const Footer = () => (
             <AseryxLogo />
           </Link>
           <p className="mt-4 max-w-xs text-body text-ink-secondary">
-            Aseryx is where owners license their data to AI companies.
+            Aseryx is where owners assess their data and license it to AI companies. Nothing is shared until the owner approves.
           </p>
         </div>
 
@@ -90,11 +90,10 @@ const Footer = () => (
         </nav>
       </div>
 
-      <div className="flex flex-col gap-2 border-t border-border-light py-6 text-body-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-border-light py-6 text-body-sm text-ink-muted">
         {/* The prerender's year can be last year's: let the client correct it
             instead of failing hydration and re-rendering the whole page */}
         <p suppressHydrationWarning>&copy; {new Date().getFullYear()} Aseryx. All rights reserved.</p>
-        <p>Nothing in a profile is shared until its owner approves it.</p>
       </div>
     </div>
   </footer>

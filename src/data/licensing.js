@@ -4,7 +4,7 @@
  * `signs` marks the two parties to the license; Aseryx is not one of them.
  */
 export const LICENSING_STEPS = [
-  { title: 'Owner', signs: true, body: 'Owns the data and approves every offer.' },
-  { title: 'Aseryx', signs: false, body: 'Issues the quality certificate and holds your payment until the owner approves.' },
-  { title: 'Your team', signs: true, body: 'Reads the certificate, runs a threshold check and makes an offer.' },
+  { title: 'Owner', signs: true, body: 'Owns the data and approves every request.' },
+  { title: 'Aseryx', signs: false, body: 'Runs the Aseryx Dataset Assessment on tables and databases, and holds your payment until 7 days after the owner approves.' },
+  { title: 'Your team', signs: true, body: 'Reads the assessment, runs a threshold check if the owner allows it, and asks for a license.' },
 ];

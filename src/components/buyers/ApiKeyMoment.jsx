@@ -5,7 +5,7 @@ import MomentHeader from '../product/MomentHeader.jsx';
 // What a team's key can do, as the app's API keys page lists it.
 const ABILITIES = [
   { action: 'Search the catalog', tone: 'pass', label: 'Allowed' },
-  { action: 'Make an offer', tone: 'pass', label: 'Allowed' },
+  { action: 'Ask for a license', tone: 'pass', label: 'Allowed' },
   { action: 'Pay for access', tone: 'pass', label: 'Allowed' },
   { action: 'Grant access', tone: 'waiting', label: 'Owners, in the app' },
 ];

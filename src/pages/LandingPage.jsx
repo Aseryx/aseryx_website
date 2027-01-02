@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import PageLayout from '../components/layout/PageLayout.jsx';
 import CtaButton from '../components/common/CtaButton.jsx';
-import AseryxHero from '../components/motion/hero/AseryxHero.jsx';
-import HeroCells from '../components/home/HeroCells.jsx';
-import DotField from '../components/motion/canvas/DotField.jsx';
-import HeroVideoBackground from '../components/common/HeroVideoBackground.jsx';
+import { CTA } from '../config/ctas.js';
+import HeroCube from '../components/motion/hero/HeroCube.jsx';
+import { CELL } from '../components/motion/hero/hero-grid.js';
 import { HOME_COPY } from '../content/homeCopy.js';
 import ProofStrip from '../components/home/ProofStrip.jsx';
+import Founders from '../components/home/Founders.jsx';
 import BuiltBy from '../components/home/BuiltBy.jsx';
 import DataKindsTicker from '../components/home/DataKindsTicker.jsx';
 import BenchmarkTeaser from '../components/home/BenchmarkTeaser.jsx';
@@ -279,6 +280,13 @@ function HowPathInteractive({ steps: PATH_STEPS, title }) {
   );
 }
 
+// The hero's ground: the site's cell grid, which HeroCube lights under the pointer
+const HERO_CELLS = {
+  backgroundImage:
+    'linear-gradient(to right, var(--border-light) 1px, transparent 1px), linear-gradient(to bottom, var(--border-light) 1px, transparent 1px)',
+  backgroundSize: `${CELL}px ${CELL}px`,
+};
+
 const LandingPage = () => {
   usePageMeta({ ...PAGE_META['/'], path: '/' });
   const copy = HOME_COPY;
@@ -287,35 +295,27 @@ const LandingPage = () => {
   return (
     <PageLayout>
       {/* ===== HERO ===== */}
-      <section className="relative flex min-h-[88vh] flex-col overflow-hidden">
-        <div className="relative flex flex-1 flex-col px-6 pt-28 pb-10 md:pt-36 md:pb-10 lg:px-10">
-          <HeroVideoBackground src="/hero-bg.mp4" />
-          {/* The hero's motion sits on the grid beside the headline, a generative
-              canvas: the dot field lights up round the pointer and fades out at
-              its edges, so it reads as part of the grid, not a box, and the
-              logo's cube assembles on top of it */}
-          <HeroCells>
-            <div className="absolute inset-0 [mask-image:radial-gradient(closest-side,black_45%,transparent)]">
-              <DotField step={18} radius={120} base={0.12} style={{ position: 'absolute', inset: 0 }} />
-            </div>
-            <AseryxHero className="w-[78%]" />
-          </HeroCells>
-          {/* The headline block is centred in the room above the logos; the logos sit at the foot of the hero, over its divider */}
-          <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center text-center">
-            <h1 className="mx-auto max-w-3xl text-display-lg text-ink [text-wrap:balance] md:text-display-xl">
-              {hero.title}
-            </h1>
-
-            <p className="mx-auto mt-6 max-w-[36rem] text-lede text-ink-soft [text-wrap:balance]">{hero.lede}</p>
-
-            {/* Stacked on phones, both as wide as the wider one; side by side from sm */}
-            <div className="mx-auto mt-10 grid w-fit gap-3 sm:flex sm:w-auto sm:flex-wrap sm:justify-center">
-              <CtaButton action="listDataset" size="lg" />
-              <CtaButton action={hero.secondaryAction} variant="standard" size="lg" />
+      <section className="flex min-h-[88vh] flex-col">
+        {/* The cube's canvas fills this block, behind the words (HeroCube) */}
+        <div className="relative isolate flex flex-1 flex-col overflow-hidden px-6 pb-16 pt-28 md:pt-32 lg:px-10" style={HERO_CELLS}>
+          <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-10 text-center">
+            <HeroCube className="w-[11.5rem] sm:w-52" />
+            <div>
+              <h1 className="mx-auto max-w-3xl text-display-lg text-ink [text-wrap:balance] md:text-display-xl">{hero.title}</h1>
+              <p className="mx-auto mt-6 max-w-[36rem] text-lede text-ink-soft [text-wrap:balance]">{hero.lede}</p>
+              {/* Stacked on phones, both as wide as the wider one; side by side from sm */}
+              <div className="mx-auto mt-10 grid w-fit gap-3 sm:flex sm:w-auto sm:flex-wrap sm:justify-center">
+                <CtaButton action="previewScore" size="lg" />
+                <CtaButton action="listDataset" variant="standard" size="lg" />
+              </div>
+              <p className="mt-5 text-body-sm text-ink-muted">
+                {hero.datasetsPrompt}{' '}
+                <Link to={CTA.exploreDatasets.to} className="font-medium text-ink underline underline-offset-4">
+                  {CTA.exploreDatasets.label}
+                </Link>
+              </p>
             </div>
           </div>
-
-          <BuiltBy title={copy.builtBy.title} places={copy.builtBy.places} className="relative z-10 mx-auto mt-14 w-full max-w-4xl text-center" />
         </div>
         <ProofStrip items={copy.proof} />
       </section>
@@ -355,7 +355,7 @@ const LandingPage = () => {
               className="!mb-0"
             />
           </div>
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <BenchmarkTeaser />
           </div>
         </div>
@@ -365,7 +365,7 @@ const LandingPage = () => {
       <Section aria-labelledby="home-blog">
         <SectionHeader
           id="home-blog"
-          title="Notes on private data licensing"
+          title="Notes on proprietary data licensing"
           action={
             <CtaButton action="readBlog" variant="standard" />
           }
@@ -373,9 +373,17 @@ const LandingPage = () => {
         <BlogIndex posts={BLOG_POSTS.filter((post) => !post.hideOnHome).slice(0, 3)} />
       </Section>
 
+      {/* ===== FOUNDERS ===== */}
+      {/* On the blog's ground, as the questions below are, so each opens with a rule instead of top padding */}
+      <Section aria-labelledby="home-founders" className="!pt-0">
+        <div className="border-t border-border pt-16 md:pt-24">
+          <SectionHeader id="home-founders" title={copy.founders.title} />
+          <Founders people={copy.founders.people} />
+          <BuiltBy title={copy.builtBy.title} places={copy.builtBy.places} className="mx-auto mt-14 w-full max-w-4xl text-center" />
+        </div>
+      </Section>
+
       {/* ===== FAQ ===== */}
-      {/* On the same ground as the blog, so its own rule marks the break: the
-          section's top padding on top of the blog's left an empty band */}
       <Section aria-labelledby="home-faq" className="!pt-0">
         <div className="grid gap-10 border-t border-border pt-16 md:pt-24 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
@@ -399,7 +407,6 @@ const LandingPage = () => {
         id="home-close"
         field
         title={copy.close.title}
-        lede={copy.close.lede}
         actions={
           <>
             <CtaButton action="listDataset" size="lg" />

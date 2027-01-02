@@ -30,7 +30,7 @@ const AttackGrid = ({ property, propertyOf, design, designOf, earlier }) => {
     <div className="grid gap-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <div className="space-y-6">
         <Squares held={property} of={propertyOf} label="property cases held: each must hold for a version to ship" />
-        <Squares held={design} of={designOf} label="design cases found: the score charges what it should" />
+        <Squares held={design} of={designOf} label="design cases found: readiness charges what it should" />
       </div>
       <figure>
         <figcaption className="text-body-sm text-ink-secondary">Earlier versions: cases held, filled, of those judged</figcaption>

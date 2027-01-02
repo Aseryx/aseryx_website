@@ -19,8 +19,8 @@ import PrepareDataGuide from '../components/appraisal/PrepareDataGuide.jsx';
 const SCALE = [...BANDS].reverse();
 
 /**
- * Where the band sits among the four, with a marker that slides when an
- * answer moves it. Decorative: the headline above already says the band.
+ * Where the score range sits among the four, with a marker that slides when an
+ * answer moves it. Decorative: the headline above already says the range.
  */
 const BandScale = ({ band }) => {
   const index = SCALE.findIndex((b) => b.id === band.id);
@@ -73,7 +73,7 @@ const headlineFor = (result) => {
 };
 
 const AppraisalPage = () => {
-  usePageMeta({ ...PAGE_META['/appraisal'], path: '/appraisal' });
+  usePageMeta({ ...PAGE_META['/assessment'], path: '/assessment' });
   const [answers, setAnswers] = useState(DEFAULT_ANSWERS);
   // Changed lines settle in only after the first answer, not on page load:
   // every line carries .animate-settle, but its duration stays 0s until then.
@@ -93,7 +93,15 @@ const AppraisalPage = () => {
     <PageLayout>
       <PageHero
         title="See how ready your dataset is"
-        lede="Answer a few questions for a preview of your quality score: what is likely to score well, and what to fix first."
+        lede={
+          <>
+            Answer a few questions for a preview of your readiness: where your data looks ready, and what to fix first.
+            <span className="mt-4 block text-body text-ink-muted">
+              This previews readiness only. The full Aseryx Dataset Assessment is made in a secure enclave, and adds
+              predictive signal if your data has an answer column.
+            </span>
+          </>
+        }
         actions={
           <Button href="#prepare" variant="standard">
             How to prepare your data
@@ -153,13 +161,13 @@ const AppraisalPage = () => {
               )}
               {result.state === 'insufficient' && (
                 <p className="mt-2 text-body-sm text-ink-secondary">
-                  Under 100 entries, the score is computed but not shown.
+                  Under 100 entries, readiness is worked out but not shown.
                 </p>
               )}
               {result.state === 'unscored' && (
                 <p className="mt-2 text-body-sm text-ink-secondary">
-                  The quality score covers tables: CSV, TSV, JSON and JSONL files. Your dataset is listed with a
-                  profile you approve: what it holds, how it was made, who owns it and its license terms.
+                  {result.note} Your dataset is listed with a profile you approve: what it holds, how it was made,
+                  who owns it and its license terms.
                 </p>
               )}
             </div>
@@ -195,7 +203,7 @@ const AppraisalPage = () => {
                     </ol>
                   ) : (
                     <p className="mt-3 text-body text-ink-secondary">
-                      Nothing stands out. List your dataset to get its quality certificate.
+                      Nothing stands out. List your dataset to get its Aseryx Dataset Assessment.
                     </p>
                   )}
                 </div>
@@ -214,8 +222,7 @@ const AppraisalPage = () => {
               )}
               {result.tabular && (
                 <p className="text-body-sm text-ink-muted">
-                  A preview from your answers. Your real score is worked out from the dataset itself, and it
-                  never sets a price.
+                  A preview from your answers. It never sets a price.
                 </p>
               )}
               <div className="flex flex-wrap gap-3">

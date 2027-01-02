@@ -69,8 +69,7 @@ const RANKED = BOARD_ROWS.filter((r) => r.state === 'ranked');
 const MIN_TO_RANK = 3;
 
 const BAND_SPANS = BANDS.map((b, i) => ({ ...b, max: i === 0 ? 100 : BANDS[i - 1].min }));
-const bandRange = (b) => (b.max === 100 ? `${b.min} and up` : b.min === 0 ? `under ${b.max}` : `${b.min} to ${b.max - 1}`);
-const bandCount = (b) => `${b.n} ${b.label.toLowerCase()}`;
+const bandCount = (b) => `${b.n} ${b.min === 0 ? '' : 'at '}${b.label.toLowerCase()}`;
 const bandsOf = (rows) => BANDS.map((b) => ({ ...b, n: rows.filter((r) => bandOf(r.score).id === b.id).length }));
 
 // Teal for the good bands and coral for the problem bands, deepest at the ends, checked
@@ -135,7 +134,7 @@ const rankGroups = (rows, keyOf, nameOf, minCount = 1) => {
 const LATEST = [
   {
     label: `Frozen ${BOARD.frozen}`,
-    text: `${BOARD_ROWS.length} datasets in ${BOARD_FIELDS.length} industries, scored with appraisal ${BOARD.version}.`,
+    text: `${BOARD_ROWS.length} datasets in ${BOARD_FIELDS.length} industries, scored with assessment ${BOARD.version}.`,
   },
   {
     label: 'Ranked',
@@ -182,9 +181,9 @@ const Key = ({ swatch, children }) => (
   </li>
 );
 
-const BAND_LEGEND = BAND_SPANS.map((b) => (
+const BAND_LEGEND = BANDS.map((b) => (
   <Key key={b.id} swatch={<span className={`h-2.5 w-4 rounded-sm ${BAND_COLOR[b.id].bg}`} />}>
-    {b.label}, {bandRange(b)}
+    {b.label}
   </Key>
 ));
 
@@ -425,7 +424,7 @@ const GroupRanking = ({ groups, label, caption, detail, onPick, picked }) => (
 // Industries across measures, after the source's capability index comparison
 const MEASURES = [
   { key: 'median', label: 'Readiness', unit: 'median score', show: showMedian },
-  { key: 'readyShare', label: 'Ready to use', unit: 'share at 90+', show: pct },
+  { key: 'readyShare', label: '90 and up', unit: 'share of datasets', show: pct },
   { key: 'seriousShare', label: 'Fewest serious', unit: 'share under 50', show: pct, low: true },
   { key: 'rows', label: 'Size', unit: 'median rows', show: compact },
   { key: 'cols', label: 'Width', unit: 'median columns', show: showMedian },
@@ -635,7 +634,7 @@ const SizeScatter = ({ rows }) => {
           viewBox={`0 0 ${SC.W} ${SC.H}`}
           className="block w-full"
           role="img"
-          aria-label={`Quality score against rows for ${rows.length} datasets`}
+          aria-label={`Readiness against rows for ${rows.length} datasets`}
         >
           <rect x={sx(100)} y={SC.t} width={sx(400) - sx(100)} height={sy(0) - SC.t} className="fill-secondary" />
           {SCORE_TICKS.map((s) => (
@@ -840,8 +839,8 @@ const BenchmarksMarketMockPage = () => {
   return (
     <PageLayout>
       <PageHero
-        title="How ready each dataset is for training"
-        lede="One formula scores every dataset in a domain, and datasets are compared only with their own domain. Scores show how ready a dataset is for training."
+        title="How ready each dataset is"
+        lede="One formula scores every dataset in a domain, and datasets are compared only with their own domain. Scores show how ready a dataset is."
         actions={
           <Button href="#method" variant="standard">
             See how the score works
@@ -997,7 +996,7 @@ const BenchmarksMarketMockPage = () => {
         <div className="space-y-6">
           <ChartCard
             id="chart-score"
-            title="Quality score"
+            title="Readiness"
             note={`100 times the product of ${CHECKS.length} checks, rounded down. Lines mark the bands at 50, 70 and 90; low-confidence datasets, under 400 rows, are lighter.`}
             shown={`${charts.length} of ${inView.length} datasets`}
             legend={BAND_LEGEND}

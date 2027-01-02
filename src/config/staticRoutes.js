@@ -4,7 +4,7 @@ export const STATIC_ROUTES = [
   '/datasets',
   '/benchmarks',
   '/buyers',
-  '/appraisal',
+  '/assessment',
   '/list-your-dataset',
   '/blog',
   '/contact',

@@ -48,7 +48,7 @@ const KindGuide = ({ kind }) => (
 /**
  * How to get a dataset ready to list: the groundwork every dataset needs,
  * then each kind of data, with formats, layout and what to fix first.
- * Linkable at /appraisal#prepare, and each kind at #prepare-<id>.
+ * Linkable at /assessment#prepare, and each kind at #prepare-<id>.
  */
 const PrepareDataGuide = () => (
   <Section id="prepare" spacing="none" className="scroll-mt-20 pb-16 md:pb-24" aria-labelledby="prepare-title">
@@ -56,7 +56,7 @@ const PrepareDataGuide = () => (
       <SectionHeader
         id="prepare-title"
         title="How to prepare your data"
-        lede="What you can do now to get a dataset ready to list. Tables and text in CSV, JSON or JSONL can get a quality score today; every other kind lists with a profile you approve."
+        lede="What you can do now to get a dataset ready to list. Tables, and text kept as records in CSV, JSON or JSONL, can get readiness today; document files and every other kind list with a profile you approve."
         className="!mb-10 md:!mb-12"
       />
 

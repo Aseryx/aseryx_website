@@ -6,13 +6,56 @@ import { STEPS } from '../data/steps.js';
  */
 export const HOME_COPY = {
   hero: {
-    // The payoff first; the subhead carries the certificate.
-    title: 'Get paid for your data without handing it over first.',
-    lede: 'License your data to AI companies. Every dataset gets a quality certificate teams review before anything is shared.',
-    // Second door, for AI companies (a key in src/config/ctas.js)
-    secondaryAction: 'exploreDatasets',
+    title: 'Assess proprietary datasets before you license them',
+    lede: 'See how ready your dataset is for training, and what a model can learn from it, without handing over a single row.',
+    // Leads to the datasets from under the buttons
+    datasetsPrompt: 'Looking for data?',
   },
-  // Under the hero buttons: where the people building Aseryx studied or
+  // Assessment, approve, earn. Non-exclusive is answered in the questions.
+  // Earn's heading is its figure, rolling into place: "You keep 80%" of every license.
+  proof: [
+    {
+      label: 'Dataset Assessment',
+      line: 'Made in a secure enclave. AI companies review it before they pay, without seeing the data.',
+    },
+    { label: 'You approve', line: 'You accept or decline each request.' },
+    {
+      label: 'Earn',
+      figure: { value: 80, prefix: 'You keep ', suffix: '%' },
+      line: 'of every license. Aseryx earns only when an AI company pays.',
+    },
+  ],
+  howTitle: 'From assessment to paid license',
+  steps: STEPS,
+  datasets: {
+    title: 'What you can license',
+    lede: 'Assessments start with tabular data and databases, and text kept as records in CSV, JSON or JSONL. Documents, footage, audio and 3D can show a profile now; their assessments follow.',
+  },
+  benchmarks: {
+    title: 'How we assess a dataset',
+    lede: 'Enclave-verified readiness and predictive signal checks. Readiness shows how clean and complete a table is, from 0 to 100. If the table has an answer column, predictive signal shows how well the other columns predict it.',
+  },
+  // photo is a file in public/ and linkedin a full address; each shows once it is set.
+  founders: {
+    title: 'Who builds Aseryx',
+    people: [
+      {
+        name: 'Talabiou Diallo',
+        role: 'Co-founder and CEO',
+        line: 'Previously at EY, working on enterprise data and AI systems.',
+        photo: '/images/team/talabiou-diallo-portrait.jpg',
+        linkedin: 'https://www.linkedin.com/in/thd-link',
+      },
+      {
+        name: 'Austin Faulkner-Pearce',
+        role: 'Co-founder and CTO',
+        line: 'Leads product and engineering. Chainlink hackathon prize winner, building in blockchain and AI since 2023.',
+        photo: '/images/team/austin-faulkner-pearce-portrait.jpg',
+        linkedin: 'https://www.linkedin.com/in/austin-faulkner-pearce',
+      },
+    ],
+  },
+  // Under the founders' cards: where the people building Aseryx studied or
   // worked and the programs they went through, from the founders' LinkedIn
   // profiles. A place shows its logo once the file is in
   // public/images/built-by/ (ratio is the file's width over its height, and
@@ -29,69 +72,48 @@ export const HOME_COPY = {
       { name: 'Founder University', logo: '/images/built-by/founder-university-logo.png', ratio: 404 / 120, height: 34 },
     ],
   },
-  // Earn, approve, certificate. Non-exclusive is answered in the questions.
-  // Earn's heading is its figure, rolling into place: "You keep 80%" of every license.
-  proof: [
-    {
-      label: 'Earn',
-      figure: { value: 80, prefix: 'You keep ', suffix: '%' },
-      line: 'of every license. Aseryx earns only when a team pays.',
-    },
-    { label: 'You approve', line: "Nothing is shared until you approve an offer, and it’s scored in your browser." },
-    { label: 'Quality certificate', line: 'AI companies review it before they pay, without seeing the data.' },
-  ],
-  howTitle: 'Three steps to a paid license',
-  steps: STEPS,
-  datasets: {
-    title: 'What you can license',
-    lede: 'Tabular data and databases, each with a quality certificate. Text, footage, audio and 3D can show a profile now; certificates follow.',
-  },
-  benchmarks: {
-    title: 'Scored the same way, every time',
-    lede: 'One formula per domain, so teams can compare.',
-  },
   // The first four answer what owners ask first; the rest follow.
   faqs: [
     {
       question: 'Who is it for?',
       answer:
-        'Anyone who owns a dataset AI companies need. Certificates work today for companies, labs and founders with tabular data or databases; for text, and for makers, studios and robotics teams with footage, audio or 3D, certificates follow.',
+        'Anyone who owns a dataset AI companies need. Assessments work today for companies, labs and founders with tabular data, databases or text kept as records; for documents, and for makers, studios and robotics teams with footage, audio or 3D, assessments follow.',
     },
-    { question: 'What does it cost?', answer: 'Nothing to list. Aseryx keeps 20% of each license, only when a team pays.' },
+    { question: 'What does it cost?', answer: 'Nothing to list. Aseryx keeps 20% of each license, only when an AI company pays.' },
     {
-      question: "How do teams know it’s good?",
+      question: "How do AI companies know it’s good?",
       answer:
-        'Every dataset gets a quality certificate: what it contains and how clean and well-structured it is, worked out from that exact data. Teams can also run a threshold check before they pay: how much of the data meets their conditions, as a count checked against the data.',
+        'Every table or database gets an assessment: what it contains and how clean and well-structured it is. For a table with an answer column, the one a model learns to predict, the assessment also shows predictive signal: how well its other columns predict it. If you allow it, AI companies can also run a threshold check on 100 rows or more before they pay: roughly what share of the data meets their conditions, and whether it passes.',
     },
     {
       question: 'Who sees my data?',
-      answer: 'Teams see the certificate and their threshold check results. Nothing else is shared until you approve an offer.',
+      answer: 'AI companies see your approved profile, the assessment, and any threshold check results you allow. Nothing else is shared until you approve a request.',
     },
     {
       question: 'How long does a license run?',
       answer:
-        "3, 6, 9 or 12 months, as set in the offer you approve. It’s non-exclusive, so you can license it anywhere else too.",
+        "3, 6, 9 or 12 months, as set in the request you approve. It’s non-exclusive, so you can license it anywhere else too.",
     },
     {
-      question: 'Do teams get a sample?',
-      answer: 'No. They read the certificate and run a threshold check instead, so nothing is handed over before they pay.',
+      question: 'Do AI companies get a sample?',
+      answer:
+        'Not through Aseryx. Some owners publish their own. For a table or database, AI companies read the assessment, and can run a threshold check if the owner allows it.',
     },
     {
       question: 'Can I list footage, audio or 3D?',
       answer:
-        'You can show a profile now. Certificates and full listings follow; they start with tabular data and databases.',
+        'You can show a profile now. Full listings start with tabular data and databases, and other kinds follow.',
     },
-    { question: 'Is a team asking for my data?', answer: "If no team is asking for your kind of data yet, we’ll tell you." },
+    { question: 'Is an AI company asking for my data?', answer: "If no AI company is asking for your kind of data yet, we’ll tell you." },
     {
       question: 'Where does my data sit?',
       answer:
-        "When you lock a dataset, Aseryx stores a locked copy of it. Only a team whose offer you approve can open it, and Aseryx can’t. Its quality score is worked out in your browser.",
+        "Your dataset is encrypted on your device before it is uploaded. Aseryx stores only the encrypted copy and can’t open it. You can open it, and so can an AI company once you approve its request. A secure enclave, a sealed computer that Aseryx can’t see into, opens it only when you allow it to run an assessment or a threshold check.",
     },
     { question: 'When can I start?', answer: 'Aseryx opens in beta soon. List your dataset now and get its profile ready.' },
   ],
   close: {
     title: 'Start with one dataset.',
-    lede: 'Nothing is shared until you approve.',
     secondaryAction: 'previewScore',
   },
 };

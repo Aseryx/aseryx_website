@@ -60,11 +60,11 @@ const PlaceList = ({ places, label, copy }) => (
 );
 
 /**
- * Under the hero: where the people building Aseryx studied, worked or went
+ * Where the people building Aseryx studied, worked or went
  * through a program, as one slow strip of their logos. Moving content needs
  * a way to stop it, so it pauses on hover and has its own pause button, as
  * the data-kinds ticker does (index.css). From sm up an empty first column
- * balances the button, so the strip stays centred under the hero; phones
+ * balances the button, so the strip stays centred; phones
  * give that room to the strip. Renders nothing
  * until the list has places, so it can't ship half-filled.
  *

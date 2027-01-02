@@ -1,9 +1,11 @@
 /**
  * How owners prepare a dataset before they list it, for the guide on the
- * Score preview page. The table and text lines follow what the Aseryx
- * engine reads and scores (appraisal 0.14: CSV, JSON and JSONL, a header
- * row, 100 rows to show a score, 400 to drop the low-confidence mark) and
- * the app's upload limits (about 8 GB a file; JSON over 256 MB as JSONL).
+ * Readiness preview page. The table and text lines follow what the Aseryx
+ * engine reads and scores (assessment 0.14: CSV, JSON and JSONL files read as
+ * tables, a header row, 100 rows to show a score, 400 to drop the
+ * low-confidence mark) and the app's upload limits (about 8 GB a file; JSON
+ * over 256 MB as JSONL). Text kept as records in those files is a table to
+ * the score; document files are not read.
  * The lines for other data name the formats each field already ships in.
  */
 
@@ -19,7 +21,7 @@ export const EVERY_DATASET = [
   },
   {
     title: 'List every file',
-    body: 'One folder per dataset, with a manifest that names each file, its size and its SHA-256 checksum, so a team can check exactly what it received.',
+    body: 'One folder per dataset, with a manifest that names each file, its size and its SHA-256 checksum, so an AI company can check exactly what it received.',
   },
   {
     title: 'Split large collections',
@@ -28,9 +30,9 @@ export const EVERY_DATASET = [
 ];
 
 /**
- * One entry per kind of data: whether it can get a quality score today,
+ * One entry per kind of data: whether it can get readiness today,
  * the formats to ship it in, how to lay it out, and what to fix first.
- * `scored` marks the kinds the quality score reads today, and `status` says
+ * `scored` marks the kinds readiness reads today, and `status` says
  * so on the kind's chip.
  */
 export const KINDS = [
@@ -38,7 +40,7 @@ export const KINDS = [
     id: 'tables',
     title: 'Tables',
     scored: true,
-    status: 'Quality score today',
+    status: 'Readiness today',
     formats: [
       'CSV, JSON or JSONL, up to about 8 GB a file.',
       'A JSON file over 256 MB must be JSONL: one record per line.',
@@ -55,7 +57,7 @@ export const KINDS = [
     fixFirst: [
       'Remove repeated rows.',
       'Leave a missing value blank or mark it NA: honest blanks cost only their share of the cells. Replace placeholders posing as values, such as -9999, with a blank, since those count as errors. Start with the worst column.',
-      'If a column holds the label a model learns from, make identical rows agree on it.',
+      'If a table has an answer column, the one a model learns to predict, make identical rows agree on it.',
       'Aim for at least 400 distinct rows. Under 400 the score is marked low confidence; under 100 it is not shown.',
     ],
   },
@@ -63,10 +65,10 @@ export const KINDS = [
     id: 'text',
     title: 'Text',
     scored: true,
-    status: 'Quality score for CSV or JSONL records',
+    status: 'Readiness for text kept as records',
     formats: [
-      'JSONL, one record per line, in UTF-8: the common way to ship text for training. Records in CSV or JSONL can get a quality score.',
-      'Plain text or Markdown files for long documents, listed in a manifest.',
+      'JSONL, one record per line, in UTF-8: the common way to ship text for training. Text kept as records in CSV, JSON or JSONL is scored as a table, one record per row.',
+      'Plain text or Markdown files for long documents, listed in a manifest. Document files are not scored.',
     ],
     structure: [
       'One record per document, conversation or example, with an ID, the text, and its source, language and date.',
@@ -83,7 +85,7 @@ export const KINDS = [
     id: 'images',
     title: 'Images',
     scored: false,
-    status: 'Profile now, certificate to follow',
+    status: 'Profile now, assessment to follow',
     formats: [
       'JPEG or PNG. TIFF or camera RAW files as masters, if you keep them.',
       'Annotations in a standard format: COCO JSON, Pascal VOC XML or YOLO text files.',
@@ -102,7 +104,7 @@ export const KINDS = [
     id: 'video',
     title: 'Video',
     scored: false,
-    status: 'Profile now, certificate to follow',
+    status: 'Profile now, assessment to follow',
     formats: [
       'MP4 (H.264 or H.265) to deliver. ProRes or the camera’s own files as masters.',
       'State the resolution, frame rate, codec and whether there is audio.',
@@ -122,7 +124,7 @@ export const KINDS = [
     id: 'audio',
     title: 'Audio, speech and music',
     scored: false,
-    status: 'Profile now, certificate to follow',
+    status: 'Profile now, assessment to follow',
     formats: [
       'WAV or FLAC, lossless, at a stated sample rate and bit depth. MP3 only for previews.',
       'Music stems as separate files, aligned to the same start.',
@@ -141,7 +143,7 @@ export const KINDS = [
     id: '3d-motion',
     title: '3D and motion',
     scored: false,
-    status: 'Profile now, certificate to follow',
+    status: 'Profile now, assessment to follow',
     formats: [
       '3D models in glTF or GLB, USD, FBX or OBJ, with their texture and material maps.',
       'Motion capture in BVH, FBX or C3D.',

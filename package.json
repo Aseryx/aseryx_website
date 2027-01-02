@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "knip": "knip --no-progress",
     "board:versions": "node scripts/build-board-versions.mjs",
+    "board:predictive-signal": "node scripts/build-board-predictive-signal.mjs",
     "deploy": "npm run build && wrangler pages deploy dist --project-name=aseryx-website"
   },
   "dependencies": {

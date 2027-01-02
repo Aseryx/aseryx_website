@@ -12,7 +12,6 @@ import OwnerLogo from '../components/datasets/OwnerLogo.jsx';
 import { certificateFor } from '../components/datasets/certificate.js';
 import LicenseParties from '../components/datasets/LicenseParties.jsx';
 import TagList from '../components/datasets/TagList.jsx';
-import { MEDIA_CELLS } from '../components/datasets/mediaCells.js';
 import { STATUS_DOT, STATUS_LABEL } from '../components/datasets/provenanceStatus.js';
 import NotFoundPage from './NotFoundPage.jsx';
 import { OWNER_PENDING, findDataset } from '../data/datasets.js';
@@ -146,7 +145,9 @@ const DatasetPage = () => {
           <p className="mx-auto mt-6 max-w-[38rem] text-lede text-ink-secondary">{profile?.lede ?? summary}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <CtaButton action="registerInterest" href={buyerAccessFor(dataset.slug)} />
-            <CtaButton action="runThresholdCheck" href={buyerAccessFor(dataset.slug)} variant="standard" />
+            {dataset.certificate && (
+              <CtaButton action="runThresholdCheck" href={buyerAccessFor(dataset.slug)} variant="standard" />
+            )}
           </div>
 
           {/* Four facts sit in one row; three or six in rows of three */}
@@ -165,8 +166,8 @@ const DatasetPage = () => {
           <TagList tags={keywords} label="Keywords" className="mt-10 justify-center" />
         </header>
 
-        <div className="relative aspect-[21/9] rounded-2xl border border-border-light bg-secondary" style={MEDIA_CELLS}>
-          <DatasetArt kind={art} className="absolute inset-x-8 top-6 bottom-12 text-ink-secondary md:top-10 md:bottom-16" />
+        <div className="relative aspect-[21/9] rounded-2xl border border-border-light bg-secondary">
+          <DatasetArt kind={art} className="absolute inset-x-8 bottom-12 top-6 md:bottom-16 md:top-12" />
           <p className="absolute inset-x-5 bottom-5 text-body-sm text-ink-muted">{media ?? 'Sample entry preview'}</p>
         </div>
       </Section>
@@ -234,7 +235,7 @@ const DatasetPage = () => {
 
             <section aria-labelledby="licensing" className="border-t border-border py-12 md:py-16">
               <h2 id="licensing" className="max-w-2xl text-display-lg text-ink">
-                The owner approves every offer. Access runs for 3 to 12 months, on the price and term in the offer.
+                The owner approves every request. Access runs for 3 to 12 months, on the price and term in the request.
               </h2>
               <LicenseParties className="mt-12" />
             </section>
@@ -246,7 +247,7 @@ const DatasetPage = () => {
 
             <ProfileSection
               id="certificate"
-              title="Quality certificate"
+              title="Aseryx Dataset Assessment"
               aside={<CertificateMark status={certificate.status} size={84} className="mt-6 text-ink" />}
             >
               <p className="max-w-[40rem] text-body-lg text-ink">{certificate.body}</p>
@@ -282,11 +283,15 @@ const DatasetPage = () => {
 
       <PageClose
         id="ask"
-        title="Check the data before you pay"
-        lede="Run a threshold check to see how much of the data meets your conditions, as a count checked against the data, then make an offer."
+        title={dataset.certificate ? 'Check the data before you pay' : 'Want to license this dataset?'}
+        lede={
+          dataset.certificate
+            ? 'If the owner allows it, run a threshold check to see roughly what share of the data meets your conditions, and whether it passes, then ask for a license.'
+            : 'Register your interest.'
+        }
         actions={
           <>
-            <CtaButton action="runThresholdCheck" href={buyerAccessFor(slug)} />
+            <CtaButton action={dataset.certificate ? 'runThresholdCheck' : 'registerInterest'} href={buyerAccessFor(slug)} />
             <CtaButton action="exploreDatasets" variant="standard" />
           </>
         }

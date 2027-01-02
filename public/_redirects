@@ -6,3 +6,7 @@
 /owners/     /datasets/#owners   301
 /providers   /datasets/#owners   301
 /providers/  /datasets/#owners   301
+
+# The readiness preview lives at /assessment/.
+/appraisal   /assessment/   301
+/appraisal/  /assessment/   301

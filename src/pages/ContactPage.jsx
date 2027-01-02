@@ -17,7 +17,7 @@ const DOORS = [
   {
     id: 'contact-owners',
     title: 'For data owners',
-    body: 'Tell us about your data, or see how it would score first.',
+    body: 'Tell us about your data, or preview its readiness first.',
     actions: ['listDataset', 'previewScore'],
   },
 ];

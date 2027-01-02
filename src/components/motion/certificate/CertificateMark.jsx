@@ -5,8 +5,8 @@ import { prefersReducedMotion } from '../../../hooks/useMediaQuery.jsx';
  * The certificate seal: a ring of 24 dots, an inner ring and a check, drawn in SVG in currentColor,
  * so it takes the text colour of wherever it sits and follows the theme with it.
  *
- *   <CertificateMark label="Quality certificate" />                    // a dataset with a certificate
- *   <CertificateMark status="to-follow" label="Certificate to follow" /> // footage, audio, 3D for now
+ *   <CertificateMark label="Dataset Assessment" />                     // a dataset with an assessment
+ *   <CertificateMark status="to-follow" label="Assessment to follow" /> // footage, audio, 3D for now
  *
  * The first time a certified mark scrolls into view, the ring closes clockwise and the check draws
  * in (about 0.8 s). A mark already on screen when the page loads stays as it is, so nothing flashes;

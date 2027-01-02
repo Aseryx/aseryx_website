@@ -1,14 +1,14 @@
 import ProductClip from '../motion/product/ProductClip.jsx';
 
 // What each clip shows, said for screen readers, since the words on screen are
-// the app's. Recorded from the app's redesign on Nov 3, 2026
-// (aseryx-motion/product); list-certificate is the list clip, then the
-// certificate clip, joined into one file so it loops like the others.
+// the app's. Recorded from the app on Dec 29, 2026 with sample companies and data.
 const LABELS = {
-  'list-certificate': 'An owner lists a dataset in the app, then opens its quality certificate, with its score and checks',
-  offer:
-    'An AI company reads the answer to its threshold check on a dataset, picks a 6-month term and makes an offer, and its payment is held',
-  paid: 'The owner approves the offer and gets paid',
+  'list-and-assess':
+    'An owner lists a dataset at $180 a month, then opens its assessment: predictive signal 54, readiness 98 and the five checks behind readiness',
+  'check-and-request':
+    'An AI company reads a dataset’s two readings, opens its passed threshold check and requests a 6-month license for $1,080, which is held until the owner decides',
+  'grant-and-receipt':
+    'The owner sees a $1,080 request with $864 as their share and grants access. The payment is held for 7 days, then the receipt shows $864 released to them',
 };
 
 /**

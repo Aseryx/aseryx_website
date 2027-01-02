@@ -1,38 +1,38 @@
 # Aseryx
 
-> Get paid for your data without handing it over first. Aseryx licenses data to AI companies. Every dataset gets a quality certificate teams review before anything is shared.
+> Aseryx is where owners assess their data and license it to AI companies. Nothing is shared until the owner approves.
 
 ## How it works
 
-- The owner lists a dataset, and it gets a quality certificate.
-- AI companies review the certificate, run a threshold check and make an offer.
-- The owner approves the offer and gets paid. Nothing else is shared until then.
+- The owner lists a dataset. A table or database gets its assessment.
+- AI companies review the assessment, run a threshold check if the owner allows it, then ask for a license.
+- The owner approves the request and gets paid after the AI company’s 7-day check. Nothing else is shared before the owner approves.
 
 ## Terms for owners
 
-- Nothing to list. Aseryx keeps 20% of each license, only when a team pays.
-- A license runs for 3, 6, 9 or 12 months, as set in the offer the owner approves.
+- Nothing to list. Aseryx keeps 20% of each license, only when an AI company pays.
+- A license runs for 3, 6, 9 or 12 months, as set in the request the owner approves.
 - Licenses are non-exclusive: owners can license the same dataset anywhere else.
 
 ## For AI companies
 
-- The quality certificate shows what a dataset contains and how clean and well-structured it is, worked out from that exact data.
-- Teams can run a threshold check before they pay: how much of the data meets their conditions, as a count checked against the data.
-- Payment is held until the owner approves. After access, teams have 7 days to check the data against the listing and their threshold check results.
+- The assessment is made in a secure enclave. It shows what a dataset contains and gives two readings: readiness from 0 to 100 for how clean and well-structured it is and, for a table with an answer column (the one a model learns to predict), predictive signal, how well its other columns predict it, from 0 (chance) to 100.
+- Where the owner allows it, on 100 rows or more, AI companies can run a threshold check before they pay: roughly what share of the data meets their conditions, and whether it passes.
+- Payment is held until 7 days after the owner approves. In those 7 days AI companies can check the data against the listing and their threshold check results; a dispute keeps the payment held until it is decided.
 
 ## Who it is for
 
-- Anyone who owns a dataset AI companies need. Certificates work today for tabular data and databases; text, footage, audio and 3D can show a profile now, and certificates follow.
+- Anyone who owns a dataset AI companies need. Assessments work today for tabular data, databases and text kept as records in CSV, JSON or JSONL; documents, footage, audio and 3D can show a profile now, and assessments follow.
 - AI companies that need data for training and evaluation.
 
 ## Pages
 
 - [Home](https://aseryx.xyz/)
-- [Datasets](https://aseryx.xyz/datasets): profiles their owners approve, each saying whether it carries a quality certificate
+- [Datasets](https://aseryx.xyz/datasets): profiles their owners approve, each saying whether it carries an assessment
 - [Owners](https://aseryx.xyz/datasets#owners): the people and companies who own the datasets, with every dataset each one lists, on the datasets page
-- [Benchmarks](https://aseryx.xyz/benchmarks): how we test the quality score on both layers, readiness on public datasets labelled good or dirty before scoring and signal against what models learn from damaged tables, with every version from 0.6 to 0.14 on the same files, and 0.6 to 0.13 on held-out files none of them had seen; the full held-out record, with the registrations, results and proofs, is at https://github.com/Aseryx/aseryx_research (archived on Zenodo, DOI 10.5281/zenodo.24117307)
+- [Benchmarks](https://aseryx.xyz/benchmarks): how we test the assessment on both layers, readiness on public datasets labelled good or dirty before scoring and predictive signal against what models learn from damaged tables, with every version from 0.6 to 0.14 on the same files, and 0.6 to 0.13 on held-out files none of them had seen; the full held-out record, with the registrations, results and proofs, is at https://github.com/Aseryx/aseryx_research (archived on Zenodo, DOI 10.5281/zenodo.24117307)
 - [For AI companies](https://aseryx.xyz/buyers)
-- [Score preview](https://aseryx.xyz/appraisal): a preview of a dataset's quality score that never sets a price
+- [Readiness preview](https://aseryx.xyz/assessment): a preview of a dataset's readiness that never sets a price; a listed table with an answer column also gets predictive signal in its assessment
 - [Blog](https://aseryx.xyz/blog)
 
 ## Dataset profiles approved by their owners

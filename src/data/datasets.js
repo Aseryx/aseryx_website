@@ -2637,6 +2637,9 @@ const DATASETS = [...ENTRIES].sort((a, b) => rank(a) - rank(b));
 
 export const FEATURED = DATASETS.slice(0, FEATURED_SLUGS.length);
 
+/** True while no listed dataset carries an assessment, so the pages that list them can say so. */
+export const NONE_ASSESSED = DATASETS.every((dataset) => !dataset.certificate);
+
 export const findDataset = (slug) => DATASETS.find((d) => d.slug === slug);
 
 /** The profile For AI companies opens to show each part of a profile: the first one's. */

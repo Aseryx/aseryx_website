@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../../../hooks/useMediaQuery.jsx';
+import { watchPointerOver } from '../watchPointerOver.js';
 
 /**
  * A slow field of dots on the cube's grid, for a section background.
@@ -16,7 +17,7 @@ import { prefersReducedMotion } from '../../../hooks/useMediaQuery.jsx';
  *
  * Fill the parent: give the parent a size and position: relative, and the field position: absolute; inset: 0.
  */
-// One grid step across the cube's top face, in the logo's units (hero/aseryx-cube.js, axes()).
+// One grid step across the cube's top face, in the logo's units (ACROSS_TOP and ACROSS_FRONT in hero/aseryx-cube.js).
 const A = [38.9414, -37.558];
 const C = [92.1058, 15.8796];
 const DOT_SHARE = 0.35; // dot side as a share of the grid step
@@ -410,14 +411,7 @@ export default function DotField({
       leftAt = performance.now();
       focus.ti = 0;
     }
-    function onPointer(e) {
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
-        leave();
-        return;
-      }
+    function over(x, y) {
       inside = true;
       focus.tx = x * dpr;
       focus.ty = y * dpr;
@@ -454,9 +448,7 @@ export default function DotField({
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
-    window.addEventListener('pointermove', onPointer, { passive: true });
-    document.documentElement.addEventListener('pointerleave', leave);
-    window.addEventListener('blur', leave);
+    const unwatch = watchPointerOver(canvas, over, leave);
     window.addEventListener('scroll', scrollFocus, { passive: true });
 
     return () => {
@@ -467,9 +459,7 @@ export default function DotField({
       scheme.removeEventListener('change', retheme);
       motion.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
-      window.removeEventListener('pointermove', onPointer);
-      document.documentElement.removeEventListener('pointerleave', leave);
-      window.removeEventListener('blur', leave);
+      unwatch();
       window.removeEventListener('scroll', scrollFocus);
     };
   }, [step, radius, coral, base, peak, twinkle, inkVar, signalVar, backgroundVar, reducedMotion]);

@@ -3,9 +3,9 @@ import { BAND_COLOR } from './bandColor.js';
 import { versionStage } from '../../data/benchmarks.js';
 
 /**
- * Every labelled board file under every version of the score: one column per version, known good on the left half
- * and known dirty on the right, each file a dot at its score. A dot's sideways place is a fixed jitter from its key, so
- * a file sits in the same place in every column. Pointing at a dot traces that file across the versions.
+ * Labelled files by score: one column per version, known good on the left half and known dirty on the right, each file
+ * a dot at its score. A dot's sideways place is a fixed jitter from its key, so a file scored in several columns sits in
+ * the same place in each. Pointing at a dot traces that file across them.
  */
 const W = 960;
 const H = 440;
@@ -18,7 +18,7 @@ const hash = (s) => {
   return ((h >>> 0) % 1000) / 1000;
 };
 
-const VersionDots = ({ versions, rows }) => {
+const VersionDots = ({ versions, rows, label, hint, describe }) => {
   const [on, setOn] = useState(null);
   const col = (W - PAD.l - PAD.r) / versions.length;
   const half = col * 0.36;
@@ -32,7 +32,7 @@ const VersionDots = ({ versions, rows }) => {
         viewBox={`0 0 ${W} ${H}`}
         className="block w-full"
         role="img"
-        aria-label={`Scores of ${rows.length} labelled datasets under each version from ${versions[0].version} to ${versions[versions.length - 1].version}, known good against known dirty`}
+        aria-label={label}
         onPointerLeave={() => setOn(null)}
       >
         {[0, 50, 70, 90, 100].map((s) => (
@@ -50,7 +50,7 @@ const VersionDots = ({ versions, rows }) => {
               {v.version}
             </text>
             <text x={PAD.l + col * i + col / 2} y={34} textAnchor="middle" fontSize="11" className="fill-ink-muted">
-              {versionStage(v)}
+              {v.stage ?? versionStage(v)}
             </text>
             <text x={PAD.l + col * i + col / 2} y={51} textAnchor="middle" fontSize="12" fontWeight="600" className="fill-ink">
               {v.goodAboveDirtyPct.toFixed(1)}%
@@ -94,10 +94,10 @@ const VersionDots = ({ versions, rows }) => {
       <p className="mt-2 min-h-[1.5rem] text-body-sm text-ink-secondary" aria-live="polite">
         {hot ? (
           <>
-            <span className="font-medium text-ink">{hot.name}</span>, known {hot.group}: {versions.map((v, i) => `${v.version} ${hot.history[i] ?? 'unread'}`).join(', ')}
+            <span className="font-medium text-ink">{hot.name}</span>, known {hot.group}: {describe(hot)}
           </>
         ) : (
-          'Point at a dot to follow one dataset across the versions.'
+          hint
         )}
       </p>
     </div>

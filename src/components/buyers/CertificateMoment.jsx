@@ -3,12 +3,28 @@ import MomentHeader from '../product/MomentHeader.jsx';
 import ScoreDial from '../motion/certificate/ScoreDial.jsx';
 import { BAND_COLOR } from '../benchmarks/bandColor.js';
 import { bandOf } from '../../data/benchmarks.js';
-import BOARD_ROWS from '../../data/readinessBoard.js';
+import { ROWS } from '../../data/boardRows.js';
+import { signalReading } from '../benchmarks/signalReading.js';
 
-// A public table from the readiness board, so the certificate shows a real 0.14
+// A public table from the readiness board, so the assessment shows a real 0.14
 // result. The board keeps only the weakest check's figure, so that is the one shown.
-const TABLE = BOARD_ROWS.find((r) => r.key === 'diabetes_indicators');
+const TABLE = ROWS.find((r) => r.key === 'diabetes_indicators');
 const BAND = bandOf(TABLE.score);
+
+// The same table's predictive signal, as the assessment shows it: 0 to 100 on a sample of up to
+// 20,000 rows, from the board's record.
+const SAMPLE_CAP = 20000;
+const SIGNAL = signalReading(TABLE.key);
+const SIGNAL_SAMPLE = Math.min(TABLE.rows, SAMPLE_CAP).toLocaleString('en-US');
+
+// What a table with an answer column also shows, in the assessment's own words.
+const SIGNAL_LINES = [
+  {
+    name: 'Predictive signal',
+    counts: `${SIGNAL} of 100: how well the other columns predict the answer column, on a ${SIGNAL_SAMPLE}-row sample`,
+  },
+  { name: 'One column predicts the answer', counts: 'Shown when a single column alone separates the answers. It names that column.' },
+];
 
 // What each check counts, in the score preview's words.
 const CHECKS = [
@@ -19,15 +35,15 @@ const CHECKS = [
   { name: 'Labels', counts: 'Identical entries with different labels' },
 ];
 
-/** Coded moment: a quality certificate, after the demo's certificate page. */
+/** Coded moment: a dataset's assessment, after the demo's certificate page. */
 const CertificateMoment = () => (
   <Card
     lift
     className="overflow-hidden"
     role="figure"
-    aria-label={`A quality certificate for ${TABLE.name}: ${TABLE.score}, ${BAND.label}`}
+    aria-label={`The assessment of ${TABLE.name}: readiness ${TABLE.score}, predictive signal ${SIGNAL} of 100`}
   >
-    <MomentHeader label="Quality certificate" detail={TABLE.source} />
+    <MomentHeader label="Dataset Assessment" detail={TABLE.source} />
     {/* The dial fills to the score the first time it's half on screen, then rests */}
     <div className="flex flex-col gap-5 px-5 py-5 sm:flex-row sm:items-center sm:gap-6">
       <ScoreDial score={TABLE.score} size={128} className="shrink-0 text-ink" />
@@ -38,9 +54,10 @@ const CertificateMoment = () => (
         </p>
         <p className="mt-4 flex items-center gap-1.5 text-body-sm text-ink-secondary">
           <span className={`h-2 w-2 rounded-full ${BAND_COLOR[BAND.id].bg}`} aria-hidden="true" />
-          {BAND.label}
+          Readiness {BAND.label}
         </p>
         <p className="mt-1 text-body-sm text-ink-muted">Lowest check: {TABLE.lowest}</p>
+        <p className="mt-1 text-body-sm text-ink-secondary">Predictive signal: {SIGNAL} of 100</p>
       </div>
     </div>
     <ul className="border-t border-border-light">
@@ -51,6 +68,21 @@ const CertificateMoment = () => (
         >
           <span className="text-body text-ink">{check.name}</span>
           <span className="text-body-sm text-ink-muted sm:text-right">{check.counts}</span>
+        </li>
+      ))}
+    </ul>
+    <p className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-border-light px-5 pb-1 pt-4 text-body-sm font-medium text-ink">
+      <span>What it can teach a model</span>
+      <span className="font-normal text-ink-muted">Measured by training a model</span>
+    </p>
+    <ul>
+      {SIGNAL_LINES.map((line) => (
+        <li
+          key={line.name}
+          className="flex flex-col gap-0.5 border-b border-border-light px-5 py-3 last:border-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+        >
+          <span className="text-body text-ink">{line.name}</span>
+          <span className="text-body-sm text-ink-muted sm:max-w-[20rem] sm:text-right">{line.counts}</span>
         </li>
       ))}
     </ul>

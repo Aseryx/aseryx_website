@@ -36,7 +36,7 @@ const LicenseDiagram = ({ className = '' }) => (
     />
     {/* w-max: from the middle, an absolute line only has half the width to fill, and wrapped */}
     <p className="mx-auto mt-8 w-fit max-w-xs border-t-2 border-brand pt-4 text-body text-ink md:absolute md:left-1/2 md:top-28 md:mt-0 md:w-max md:max-w-none md:-translate-x-1/2 md:-translate-y-1/2 md:border-0 md:bg-page md:px-3 md:pt-0">
-      Access for 3 to 12 months, on the price and term in the offer.
+      Access for 3 to 12 months, on the price and term in the request.
     </p>
   </div>
 );

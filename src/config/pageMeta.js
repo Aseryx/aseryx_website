@@ -24,32 +24,32 @@ const titled = (name) => `${name} | Aseryx`;
 /** Per-route SEO metadata used by usePageMeta and the prerender script */
 export const PAGE_META = {
   '/': {
-    title: 'Aseryx | License your data to AI companies',
+    title: 'Aseryx | Secure dataset assessment and licensing for AI',
     description:
-      "License your data to AI companies. Every dataset gets a quality certificate teams review before anything is shared.",
+      'Aseryx is where owners assess their data and license it to AI companies. Nothing is shared until the owner approves.',
   },
   '/datasets': {
     title: titled('AI training datasets with a profile you can check'),
     description:
-      'Datasets from the people and companies who own them. Each profile is approved by its owner and says whether it carries a quality certificate.',
+      'Datasets from the people and companies who own them. Each profile is approved by its owner and says whether it carries an Aseryx Dataset Assessment.',
   },
   '/benchmarks': {
-    title: titled('How we test the quality score'),
+    title: titled('How we test the Aseryx Dataset Assessment'),
     description:
-      'How we test the quality score on both layers: readiness on datasets labelled before scoring, signal against what models learn from damaged tables, and every version from 0.6 to 0.14 on the same files.',
+      'How we test the assessment on both layers: readiness on datasets labelled before scoring, signal against what models learn from damaged tables, and every version from 0.6 to 0.14 on the same files.',
   },
   '/buyers': {
     title: titled('License AI training data you can check first'),
     description:
-      "Know what you’re getting before you pay. Read the quality certificate, run a threshold check, then make an offer. Payment is held until the owner approves.",
+      "For an assessed table or database, read its Aseryx Dataset Assessment, and run a threshold check if the owner allows it, before you ask for a license. Your payment is held until 7 days after the owner approves.",
   },
-  '/appraisal': {
+  '/assessment': {
     title: titled('See how ready your dataset is'),
-    description: 'See how ready your dataset is, in minutes. A preview of your quality score that never sets a price.',
+    description: 'See how ready your dataset is, in minutes. A preview of your readiness that never sets a price.',
   },
   '/blog': {
-    title: titled('Notes on private data licensing'),
-    description: 'Writing on licensing private data: rights, provenance, quality and who gets paid.',
+    title: titled('Notes on proprietary data licensing'),
+    description: 'Writing on licensing proprietary data: rights, provenance, quality and who gets paid.',
   },
   '/list-your-dataset': {
     title: titled('List your dataset'),
