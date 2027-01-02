@@ -48,8 +48,8 @@ export const PAGE_META = {
     description: 'See how ready your dataset is, in minutes. A preview of your readiness that never sets a price.',
   },
   '/blog': {
-    title: titled('Notes on private data licensing'),
-    description: 'Writing on licensing private data: rights, provenance, quality and who gets paid.',
+    title: titled('Notes on proprietary data licensing'),
+    description: 'Writing on licensing proprietary data: rights, provenance, quality and who gets paid.',
   },
   '/list-your-dataset': {
     title: titled('List your dataset'),

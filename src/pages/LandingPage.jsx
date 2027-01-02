@@ -365,7 +365,7 @@ const LandingPage = () => {
       <Section aria-labelledby="home-blog">
         <SectionHeader
           id="home-blog"
-          title="Notes on private data licensing"
+          title="Notes on proprietary data licensing"
           action={
             <CtaButton action="readBlog" variant="standard" />
           }

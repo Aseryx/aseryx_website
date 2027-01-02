@@ -17,8 +17,8 @@ const BlogPage = () => {
   return (
     <PageLayout>
       <PageHero
-        title="Notes on private data licensing"
-        lede="Writing on licensing private data: rights, provenance, quality and who gets paid."
+        title="Notes on proprietary data licensing"
+        lede="Writing on licensing proprietary data: rights, provenance, quality and who gets paid."
       />
 
       <Section spacing="none" className="pb-16 md:pb-24" aria-label="Posts">
