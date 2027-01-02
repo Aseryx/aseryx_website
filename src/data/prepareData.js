@@ -21,7 +21,7 @@ export const EVERY_DATASET = [
   },
   {
     title: 'List every file',
-    body: 'One folder per dataset, with a manifest that names each file, its size and its SHA-256 checksum, so a team can check exactly what it received.',
+    body: 'One folder per dataset, with a manifest that names each file, its size and its SHA-256 checksum, so an AI company can check exactly what it received.',
   },
   {
     title: 'Split large collections',

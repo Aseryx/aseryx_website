@@ -22,7 +22,7 @@ export const HOME_COPY = {
     {
       label: 'Earn',
       figure: { value: 80, prefix: 'You keep ', suffix: '%' },
-      line: 'of every license. Aseryx earns only when a team pays.',
+      line: 'of every license. Aseryx earns only when an AI company pays.',
     },
   ],
   howTitle: 'From assessment to paid license',
@@ -79,15 +79,15 @@ export const HOME_COPY = {
       answer:
         'Anyone who owns a dataset AI companies need. Assessments work today for companies, labs and founders with tabular data, databases or text kept as records; for documents, and for makers, studios and robotics teams with footage, audio or 3D, assessments follow.',
     },
-    { question: 'What does it cost?', answer: 'Nothing to list. Aseryx keeps 20% of each license, only when a team pays.' },
+    { question: 'What does it cost?', answer: 'Nothing to list. Aseryx keeps 20% of each license, only when an AI company pays.' },
     {
-      question: "How do teams know it’s good?",
+      question: "How do AI companies know it’s good?",
       answer:
-        'Every table or database gets an assessment: what it contains and how clean and well-structured it is. For a table with an answer column, the one a model learns to predict, the assessment also shows predictive signal: how well its other columns predict it. If you allow it, teams can also run a threshold check on 100 rows or more before they pay: roughly what share of the data meets their conditions, and whether it passes.',
+        'Every table or database gets an assessment: what it contains and how clean and well-structured it is. For a table with an answer column, the one a model learns to predict, the assessment also shows predictive signal: how well its other columns predict it. If you allow it, AI companies can also run a threshold check on 100 rows or more before they pay: roughly what share of the data meets their conditions, and whether it passes.',
     },
     {
       question: 'Who sees my data?',
-      answer: 'Teams see your approved profile, the assessment, and any threshold check results you allow. Nothing else is shared until you approve a request.',
+      answer: 'AI companies see your approved profile, the assessment, and any threshold check results you allow. Nothing else is shared until you approve a request.',
     },
     {
       question: 'How long does a license run?',
@@ -95,20 +95,20 @@ export const HOME_COPY = {
         "3, 6, 9 or 12 months, as set in the request you approve. It’s non-exclusive, so you can license it anywhere else too.",
     },
     {
-      question: 'Do teams get a sample?',
+      question: 'Do AI companies get a sample?',
       answer:
-        'Not through Aseryx. Some owners publish their own. For a table or database, teams read the assessment, and can run a threshold check if the owner allows it.',
+        'Not through Aseryx. Some owners publish their own. For a table or database, AI companies read the assessment, and can run a threshold check if the owner allows it.',
     },
     {
       question: 'Can I list footage, audio or 3D?',
       answer:
         'You can show a profile now. Full listings start with tabular data and databases, and other kinds follow.',
     },
-    { question: 'Is a team asking for my data?', answer: "If no team is asking for your kind of data yet, we’ll tell you." },
+    { question: 'Is an AI company asking for my data?', answer: "If no AI company is asking for your kind of data yet, we’ll tell you." },
     {
       question: 'Where does my data sit?',
       answer:
-        "Your dataset is encrypted on your device before it is uploaded. Aseryx stores only the encrypted copy and can’t open it. You can open it, and so can a team once you approve its request. A secure enclave, a sealed computer that Aseryx can’t see into, opens it only when you allow it to run an assessment or a threshold check.",
+        "Your dataset is encrypted on your device before it is uploaded. Aseryx stores only the encrypted copy and can’t open it. You can open it, and so can an AI company once you approve its request. A secure enclave, a sealed computer that Aseryx can’t see into, opens it only when you allow it to run an assessment or a threshold check.",
     },
     { question: 'When can I start?', answer: 'Aseryx opens in beta soon. List your dataset now and get its profile ready.' },
   ],
