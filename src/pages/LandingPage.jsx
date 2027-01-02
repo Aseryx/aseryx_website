@@ -298,12 +298,13 @@ const LandingPage = () => {
       <section className="flex min-h-[88vh] flex-col">
         {/* The cube's canvas fills this block, behind the words (HeroCube) */}
         <div className="relative isolate flex flex-1 flex-col overflow-hidden px-6 pb-16 pt-28 md:pt-32 lg:px-10" style={HERO_CELLS}>
-          <div className="mx-auto grid w-full max-w-7xl flex-1 content-center items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16">
+          <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-10 text-center">
+            <HeroCube className="w-[11.5rem] sm:w-52" />
             <div>
-              <h1 className="max-w-2xl text-display-lg text-ink [text-wrap:balance] md:text-display-xl">{hero.title}</h1>
-              <p className="mt-6 max-w-[34rem] text-lede text-ink-soft [text-wrap:pretty]">{hero.lede}</p>
+              <h1 className="mx-auto max-w-3xl text-display-lg text-ink [text-wrap:balance] md:text-display-xl">{hero.title}</h1>
+              <p className="mx-auto mt-6 max-w-[36rem] text-lede text-ink-soft [text-wrap:balance]">{hero.lede}</p>
               {/* Stacked on phones, both as wide as the wider one; side by side from sm */}
-              <div className="mt-10 grid w-fit gap-3 sm:flex sm:w-auto sm:flex-wrap">
+              <div className="mx-auto mt-10 grid w-fit gap-3 sm:flex sm:w-auto sm:flex-wrap sm:justify-center">
                 <CtaButton action="previewScore" size="lg" />
                 <CtaButton action="listDataset" variant="standard" size="lg" />
               </div>
@@ -314,7 +315,6 @@ const LandingPage = () => {
                 </Link>
               </p>
             </div>
-            <HeroCube className="order-first mx-auto w-[11.5rem] sm:w-56 lg:order-none lg:w-full lg:max-w-[21rem]" />
           </div>
         </div>
         <ProofStrip items={copy.proof} />
